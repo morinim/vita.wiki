@@ -10,7 +10,7 @@ Acknowledgment_
 
 .. _FAQ: faq
 .. _Features: features
-.. _Contributing: contributing
+.. _Contributing: https://github.com/morinim/vita/blob/master/CONTRIBUTING.md
 .. _Acknowledgment: acknowledgment
 .. _TUTORIALS: tutorials
 .. _Anatomy of Vita: anatomy
