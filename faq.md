@@ -40,7 +40,7 @@ Further details [here](features).
 
 # Contributing
 
-## [How can I contribute](contributing)?
+## [How can I contribute](https://github.com/morinim/vita/blob/master/CONTRIBUTING.md)?
 
 ## Why do I need to sign a [Contributor License Agreement](cla) to contribute source code?
 Before we can accept contributions, as an open source project, we're need to ensure there isn't any ambiguity on the ownership of material committed to the project.  Therefore, before we can incorporate your code, we need to have a Contributor License Agreement in place.
