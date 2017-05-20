@@ -33,5 +33,5 @@ Trivial patches like spelling fixes or missing words in the documentation won't 
 
 ## So where do I sign? What's next?
   1. Download a copy of the CLA:
-    * **Individual** Contributor License Agreement ([PDF](https://googledrive.com/host/0B76jq5j4UQEAQWUyb3VPZ3JPOUE/CLA/cla-v1.1.pdf)). If you're working on Vita as an individual, this is the form you should use.
+    * **Individual** [Contributor License Agreement](https://github.com/morinim/vita/blob/master/doc/dev/CLA.md). If you're working on Vita as an individual, this is the form you should use.
     * **Corporate** Contributor License Agreement (PDF). If you're working on Vita as part of your job, you and your employer will need to download and sign this form.
