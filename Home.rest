@@ -16,4 +16,4 @@ Insights_
 .. _Coding style: coding_style
 .. _Development cycle: development_cycle
 .. _Miscellaneous: miscellaneous
-.. _Insights: insights/toc
+.. _Insights: toc
