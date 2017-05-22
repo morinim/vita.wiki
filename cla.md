@@ -32,6 +32,7 @@ No. We will be asking all new contributors and patch submitters to sign before t
 Trivial patches like spelling fixes or missing words in the documentation won't require an agreement, since anybody could do those. However, almost anything will require a CLA.
 
 ## So where do I sign? What's next?
-  1. Download a copy of the Contributor License Agreement:
-    * [Individual](https://github.com/morinim/vita/blob/master/doc/dev/CLA.md). If you're working on Vita as an **individual**, this is the form you should use.
-    * **Corporate**. If you're working on Vita as part of your job, you and your employer will need to download and sign this form.
+Download a copy of the Contributor License Agreement:
+
+* [Individual](https://github.com/morinim/vita/blob/master/doc/dev/CLA.md). If you're working on Vita as an **individual**, this is the form you should use.
+* **Corporate**. If you're working on Vita as part of your job, you and your employer will need to download and sign this form.
