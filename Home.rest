@@ -4,7 +4,7 @@ EVERYONE        USERS              CONTRIBUTORS
 FAQ_            TUTORIALS_         `Coding style`_
 Features_       `Anatomy of Vita`_ `Development cycle`_
 Contributing_   API_               Miscellaneous_
-`Insights`_
+Insights_
 =============== ================== ====================
 
 .. _FAQ: faq
