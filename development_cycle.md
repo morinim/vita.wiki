@@ -1,7 +1,7 @@
 # Introduction
 
 This page details the rules that need to be followed when contributing code or documentation to the project.
-The first requirement is that either you and/or your employer needs to sign the [individual](https://bitbucket.org/morinim/vita/downloads/cla_individual.pdf) or corporate [contributor license agreement](cla). Which one is needed depends on your particular case.
+The first requirement is that either you and/or your employer needs to sign the [individual](cls) or corporate contributor license agreement. Which one is needed depends on your particular case.
 
 Only project members have commit rights to the repository. In order to become a project member, you need to do significant contributions first.
 
