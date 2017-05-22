@@ -2,9 +2,9 @@
 
 We look forward to your patches. Before we can accept them, you must sign a Contributor License Agreement.
 
-Vita's CLA is a copy of the one used by the Apache Software Foundation for all contributions to their projects. This particular agreement has been used by other software projects in addition to Apache and is generally accepted as reasonable within the Open Source community.
+Vita's CLA is a copy of the one used by Github for all contributions to their projects.
 
-Every contributor of non-trivial amounts of code (more than just a line or two) will be required to sign such a document. If somebody is unable to sign the document, their contribution (whether it be code, documentation or string translations) will need to be removed from Vita.
+Every contributor of non-trivial amounts of code (more than just a line or two) will be required to sign such a document.
 
 ## Why is a signed CLA required?
 The license agreement is a legal document in which you state you are entitled to contribute the code/documentation/translation to Vita and are willing to have it used in distributions and derivative works.
@@ -12,7 +12,7 @@ The license agreement is a legal document in which you state you are entitled to
 We wish for Vita to be used and distributed as widely as possible and in order to do this with confidence, we need to be sure about the origins and continuing existence of the code.
 
 ## Am I giving away the copyright to my contributions?
-**No. This is a pure license agreement, not a copyright assignment**. You still maintain the full copyright for your contributions. You are only providing a license to EOS to distribute your code without further restrictions.
+**No. This is a pure license agreement, not a copyright assignment**. You still maintain the full copyright for your contributions. You are only providing a license to distribute your code without further restrictions.
 
 ## What about if I do Vita development as part of my job?
 If any of your contributions to Vita are created as part of your employment by somebody else, the work might not actually belong to you. It may be owned by your employer. In that case, your employer, or somebody able to represent the company as far as licensing goes, needs to sign the corporate version of the Content Licensing Agreement in order for that contribution to be accepted into Vita. They will need to include the names of any developers (you and any others covered by that agreement) who are able to submit contributions on behalf of the employer. That list can be updated as new people are employed or others leave.
@@ -32,6 +32,6 @@ No. We will be asking all new contributors and patch submitters to sign before t
 Trivial patches like spelling fixes or missing words in the documentation won't require an agreement, since anybody could do those. However, almost anything will require a CLA.
 
 ## So where do I sign? What's next?
-  1. Download a copy of the CLA:
-    * **Individual** [Contributor License Agreement](https://github.com/morinim/vita/blob/master/doc/dev/CLA.md). If you're working on Vita as an individual, this is the form you should use.
-    * **Corporate** Contributor License Agreement (PDF). If you're working on Vita as part of your job, you and your employer will need to download and sign this form.
+  1. Download a copy of the Contributor License Agreement:
+    * [Individual](https://github.com/morinim/vita/blob/master/doc/dev/CLA.md). If you're working on Vita as an **individual**, this is the form you should use.
+    * **Corporate**. If you're working on Vita as part of your job, you and your employer will need to download and sign this form.
