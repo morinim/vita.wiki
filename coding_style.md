@@ -26,7 +26,7 @@ We try to follow the [C++ Core Guidelines][2] and the [C++ Coding Standards 101 
 
 * **typedef**: we prefer the new `using` keyword for type alias since it's a superset of `typedef` and, being much more similar to regular variable assignment, it improves readability
 
-* **names in function declaration**: don't use any name in the declaration, unless it adds info, as you don't need to.
+* **parameter names in function declaration**: don't use any name in the declaration, unless it adds info, as you don't need to.
 
 To check part of these guidelines run:
 ```
