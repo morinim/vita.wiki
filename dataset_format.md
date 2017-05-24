@@ -14,7 +14,7 @@ We follow the [CSV standard](https://tools.ietf.org/html/rfc4180) with some addi
 - the column order of features in the table does not weight the results. The first feature is not weighted any more than the last;
 - **TEXT STRINGS**
     - place double quotes around all text strings;
-    - text matching is case-sensitive: "wine" is different from "Wine.";
+    - text matching is case-sensitive: "wine" is different from "Wine";
     - if a string contains a double quote, the double quote must be escaped with another double quote, for example:
     "sentence with a ""double"" quote inside";
 - **NUMERIC VALUES**
