@@ -244,7 +244,7 @@ Now we want a better result. Of course accuracy is just one of many evaluation m
 
 What options do we have? Tweaking the search parameters is the usual first approach.
 
-Searching longer (more generations), increasing the number of runs, increasing the population size are some ways of trading time for quality (this can be done via the [environment](https://bitbucket.org/morinim/vita/src/default/src/kernel/environment.h) struct).
+Searching longer (more generations), increasing the number of runs, increasing the population size are some ways of trading time for quality (this can be done via the [environment](https://github.com/morinim/vita/blob/master/src/kernel/environment.h) struct).
 
 ```C++
 
