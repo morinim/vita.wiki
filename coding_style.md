@@ -36,15 +36,13 @@ make check_cpplint
 
 Also, please consider that *there are situations in which we prefer public data members*. Widespread opinion is that public data members are evil, because if you have to change the way the data is stored in your class you have to break the code accessing it.
 On the other hand code that uses:
-```
-#!c++
+```C++
 x = obj.data_get();
 ...
 obj.data_set(x);
 ```
 is uglier, longer to write and more difficult to read than
-```
-#!c++
+```C++
 x = obj.data;
 ...
 obj.data = x;
@@ -53,13 +51,11 @@ Furthermore, chances that, in future, the implementation will need to be changed
 
 As [Jerry Coffin says](https://groups.google.com/d/msg/comp.lang.c++.moderated/98jefPpsXWY/JqvVLCWe_ooJ), when/if we run into situations in which the public variable must be changed (e.g. calculated or obtained from some database) there is a simple solution: turn the member variable into a class of its own.
 Provide that class with conversion operators to the original type, and voila' the code gets executed as necessary. E.g.:
-```
-#!c++
+```C++
 struct whatever { int x; };
 ```
 turns into:
-```
-#!c++
+```C++
 class X
 {
 public:
@@ -82,8 +78,7 @@ Here are the standards for Vita headers. Many of these are also reasonable guide
   * The preferred ordering for class definitions is public members, protected members and finally private members.
 
 Sample header:
-```
-#!c++
+```C++
 /**
  *  \file
  *  \remark This file is part of VITA.
@@ -118,8 +113,7 @@ namespace vita
 ```
 
 Template source code is similarly organized:
-```
-#!c++
+```C++
 /* ... */
 
 #if !defined(VITA_FOO_H)
@@ -156,8 +150,7 @@ Note the final include directive (the `.tcc` file contains the implementation of
 * The description of a parameter (`\param`) begins with a lowercase letter and do not end with a period.
 * Some operations on a class, particularly arithmetic operators, must be implemented as standalone functions even though they are conceptually part of the class. These functions should have the` \related` tag, followed by the name of the appropriate class.
 
-```
-#!c++
+```C++
 ///
 /// A one sentence description of the function's purpose.
 ///
