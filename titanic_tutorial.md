@@ -50,7 +50,6 @@ All the Vita classes and functions are placed into the _vita_ `namespace`.
 Compiling and executing the example (for your ease the above code is in the [examples/titanic01.cc](https://bitbucket.org/morinim/vita/src/default/src/examples/titanic01.cc) file):
 
 ```Shell
-#!bash
 $ make examples/titanic01
 
 ... compiling ...
@@ -200,7 +199,6 @@ There are three changes:
 So:
 
 ```Shell
-#!bash
 $ make examples/titanic02
 
 ... compiling ...
@@ -280,7 +278,6 @@ _(the above code is in the [examples/titanic03.cc](https://bitbucket.org/morinim
   more time to improve a candidate solution but also higher risk of overfitting and a possible waste of resources in case of premature convergence.
 
 ```Shell
-#!bash
 $ make examples/titanic03
 
 ... compiling ...
