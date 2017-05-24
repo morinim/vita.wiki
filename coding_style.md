@@ -29,7 +29,7 @@ We try to follow the [C++ Core Guidelines][2] and the [C++ Coding Standards 101 
 * **parameter names in function declaration**: don't use any name in the declaration, unless it adds info, as you don't need to.
 
 To check part of these guidelines run:
-```
+```Shell
 make check_cpplint
 ```
 (calls `cpplint.py` with the appropriate switches)
