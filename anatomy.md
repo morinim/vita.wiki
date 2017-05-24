@@ -15,7 +15,7 @@ Vita implements an object oriented layered architecture, built on the base of fi
 * `search` and `evolution`;
 * `population` and `individual`.
 
-![High level class diagram](img/cd_hl.svg)
+![High level class diagram](img/cd_hl.png)
 
 The goal of a layered architecture is to neatly divide base concepts, such as the internal structure of individuals, from higher level concepts, more directly relating to the evolutionary method.
 
@@ -36,7 +36,7 @@ The search of a solution is driven entirely by a specialization of the master `v
 Since Vita is a genetic programming framework, `vita::search` performs its task with the help of the `vita::evolution` and `vita::population` classes.
 
 ### Evolution
-![Evolution flow](img/evolution_flow.svg)
+![Evolution flow](img/evolution_flow.png)
 
 This diagram really simplifies the evolution process. The goal is to evolve successively better individuals with every generation.
 
@@ -46,7 +46,7 @@ Then we enter the genetic programming loop, choosing a genetic operation and the
 
 The offspring can eventually replace (`vita::replacement::strategy`) other individual(s) of the population (_steady state_ population).
 
-![Evolution class diagram](img/cd_evolution.svg)
+![Evolution class diagram](img/cd_evolution.png)
 
 We repeat this process of selecting, copying and modifying until the termination criteria is satisfied.
 
