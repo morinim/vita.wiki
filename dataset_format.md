@@ -12,7 +12,6 @@ We follow the [CSV standard](https://tools.ietf.org/html/rfc4180) with some addi
 
   Each column must describe the same kind of information for that example;
 - the column order of features in the table does not weight the results. The first feature is not weighted any more than the last;
-- as a best practice, remove punctuation (other than apostrophes) from your data. This is because commas, periods and other punctuation rarely add meaning to the training data, but are treated as meaningful elements by the learning engine. For example, "end." is not matched to "end";
 - **TEXT STRINGS**
     - place double quotes around all text strings;
     - text matching is case-sensitive: "wine" is different from "Wine.";
@@ -24,3 +23,5 @@ We follow the [CSV standard](https://tools.ietf.org/html/rfc4180) with some addi
         - Numbers: "2", "12", "236"
         - Strings: "2 12", "a 23"
 - **Test set** can have an empty output value.
+
+As a best practice, remove punctuation (other than apostrophes) from your data. This is because commas, periods and other punctuation rarely add meaning to the training data, but are treated as meaningful elements by the learning engine. For example, "end." is not matched to "end".
