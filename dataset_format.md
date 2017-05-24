@@ -1,6 +1,6 @@
 ## CSV DATASET
 
-Standard [CSV](https://tools.ietf.org/html/rfc4180) file with some additional conventions convention:
+Standard [CSV](https://tools.ietf.org/html/rfc4180) file with some additional conventions:
 
 - NO HEADER ROW is allowed;
 - only one example is allowed per line. A single example cannot contain newlines and cannot span multiple lines. Note than [CSV standard](http://en.wikipedia.org/wiki/Comma-separated_values) allows for the newline character `\n` to be part of a csv field if the field is surrounded by quotes;
