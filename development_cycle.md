@@ -57,29 +57,21 @@ Only project members have commit rights to the repository. In order to become a 
     When you commit formatting changes add the prefix `[FMT]` to the commit message:
 
     ```
-    hg commit -m "[FMT] Removed some whitespace"
+    git commit -m "[FMT] Removed some whitespace"
     ```
 
     Messages with this keyword could then be ignored when generating change logs.
 
-    As a remainder you can compare two revisions `r1` and `r2` and ignore whitespaces with:
+    As a remainder you can compare two revisions and ignore whitespaces with the `-w` switch.
 
-    ```
-    $ hg diff -w -r r1:r2
-    ```
-
-* **Give the issue number** preceded by a number/pound/hash sign (#) if the change you are committing relates to an issue. This convention is interpreted by the commit log to provide a link back to the issue (and [much more](https://confluence.atlassian.com/display/BITBUCKET/Resolve+issues+automatically+when+users+push+code)).
+* **Give the issue number** preceded by a number/pound/hash sign (#) if the change you are committing relates to an issue. This convention is interpreted by the commit log to provide a link back to the issue (and [much more](https://help.github.com/articles/closing-issues-via-commit-messages/)).
 
 ---
 
 # References
 
-* [Standard Branching](http://mercurial.selenic.com/wiki/StandardBranching)
-* [Working Practice](http://mercurial.selenic.com/wiki/CvsLikePractice)
-* [Mercurial Workflows (Steve Losh)](http://stevelosh.com/blog/2010/05/mercurial-workflows-stable-default/)
 * [Software versioning](http://en.wikipedia.org/wiki/Software_versioning)
 * [Commits classification into categories](http://stackoverflow.com/a/8741447)
-
 
 ---
 
