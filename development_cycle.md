@@ -15,6 +15,10 @@ Only project members have commit rights to the repository. In order to become a 
 > - When you need feedback or help, or you think the branch is ready for merging, open a pull request
 > - After someone else has reviewed and signed off on the feature, you can merge it into master
 > - Once it is merged and pushed to `master`, you can and _should_ deploy immediately
+>
+> That is the entire flow. It is very simple, very effective and works for fairly large teams.
+
+(read [Scott Chacon's great article](http://scottchacon.com/2011/08/31/github-flow.html) for further details)
 
 ---
 
