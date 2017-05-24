@@ -1,2 +1,2 @@
-[HOME](Home)
-[TUTORIALS](Tutorials)
+- [HOME](Home)
+- [TUTORIALS](tutorials)
