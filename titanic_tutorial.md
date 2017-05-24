@@ -95,8 +95,7 @@ At last we have a program to classify training examples! Not too difficult, but 
 
 ---
 
-```
-#!c++
+```C++
 vita::src_problem titanic("titanic_train.csv");
 ```
 
@@ -104,8 +103,7 @@ vita::src_problem titanic("titanic_train.csv");
 
 ---
 
-```
-#!c++
+```C++
 if (!titanic)
   return EXIT_FAILURE;
 ```
@@ -114,8 +112,7 @@ We check that the examples are correctly read.
 
 ---
 
-```
-#!c++
+```C++
 vita::src_search<> s(titanic);
 ```
 
@@ -123,8 +120,7 @@ The search of solutions is driven entirely by the master `vita::src_search` clas
 
 ---
 
-```
-#!c++
+```C++
 const auto summary(s.run());
 ```
 
@@ -133,8 +129,7 @@ Since we do not specify any environment parameter (e.g. population size, number 
 
 ---
 
-```
-#!c++
+```C++
 std::cout << summary.best.solution << '\n';
 ```
 
@@ -176,8 +171,7 @@ Is this a good solution? How to improve?
 
 # Some changes to code
 
-```
-#!c++
+```C++
 
 int main()
 {
@@ -256,8 +250,7 @@ What options do we have? Tweaking the search parameters is the usual first appro
 
 Searching longer (more generations), increasing the number of runs, increasing the population size are some ways of trading time for quality (this can be done via the [environment](https://bitbucket.org/morinim/vita/src/default/src/kernel/environment.h) struct).
 
-```
-#!c++
+```C++
 
 int main()
 {
