@@ -135,7 +135,7 @@ If you take a look at the solution you can see terminals (`X1`, `X2`, `X3` are f
 
 The solution can be simplified (e.g. `FABS 6.0` is just `6.0` as well as `SIFE "T" "T" 6.0 X1`). This is typical of evolutionary algorithms (it's a sort of protection against dangerous mutations). The framework provides some functions to carry out part of this simplification but, in general, user intervention is worthwhile before the system is put into production.
 
-The framework has autonomously chosen a basic symbol set for the classification task (see `setup_default_symbols` method in [kernel/src/problem.cc](https://bitbucket.org/morinim/vita/src/default/src/kernel/src/problem.cc)).
+The framework has autonomously chosen a basic symbol set for the classification task (see `setup_default_symbols` method in [kernel/src/problem.cc](https://github.com/morinim/vita/blob/master/src/kernel/src/problem.cc)).
 
 
 ## How good is the candidate solution?
