@@ -20,8 +20,7 @@ Vita implements an object oriented layered architecture, built on the base of fi
 The goal of a layered architecture is to neatly divide base concepts, such as the internal structure of individuals, from higher level concepts, more directly relating to the evolutionary method.
 
 Here is the skeleton of a program using the Vita framework:
-```
-#!c++
+```C++
 vita::src_search<> s(problem_instance);
 s.run();
 ```
@@ -71,15 +70,13 @@ In Vita `symbol` is an abstract class, leaving to `terminal` and `function` clas
 
 If you take a look at the implementation you'll see many pure virtual methods like `arity()`:
 
-```
-#!c++
+```C++
 virtual unsigned arity() const = 0
 ```
 
 We could avoid the virtual interface storing additional information inside `symbol`, e.g.:
 
-```
-#!c++
+```C++
 unsigned arity() const { return arity_; }
 ```
 
