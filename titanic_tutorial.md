@@ -25,8 +25,7 @@ Modifications are due to:
 
 # Start to code
 This is the basic code for a search:
-```
-#!c++
+```C++
 
 #include <cstdlib>
 
