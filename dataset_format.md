@@ -1,9 +1,9 @@
 ## CSV DATASET
 
-Standard [CSV](https://tools.ietf.org/html/rfc4180) file with some additional conventions:
+We follow the [CSV](https://tools.ietf.org/html/rfc4180) standard with some additional conventions (and minor limitations):
 
 - NO HEADER ROW is allowed;
-- only one example is allowed per line. A single example cannot contain newlines and cannot span multiple lines. Note than [CSV standard](http://en.wikipedia.org/wiki/Comma-separated_values) allows for the newline character `\n` to be part of a csv field if the field is surrounded by quotes;
+- only one example is allowed per line. A single example cannot contain newlines and cannot span multiple lines;
 - columns are separated by commas. Commas inside a quoted string aren't column delimiters;
 - THE FIRST COLUMN REPRESENTS THE VALUE (numeric or string) for that example. If the first column is numeric, this model is a REGRESSION model; if the first column is a string, it's a CATEGORIZATION (i.e. classification) model. Each column must describe the same kind of information for that example;
 - the column order of features in the table does not weight the results. The first feature is not weighted any more than the last;
