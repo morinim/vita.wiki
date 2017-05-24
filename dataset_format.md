@@ -1,6 +1,6 @@
 ## CSV DATASET
 
-We follow the [CSV](https://tools.ietf.org/html/rfc4180) standard with some additional conventions (and minor limitations):
+We follow the [CSV standard](https://tools.ietf.org/html/rfc4180) with some additional conventions (and minor limitations):
 
 - NO HEADER ROW is allowed;
 - only one example is allowed per line. A single example cannot contain newlines and cannot span multiple lines;
