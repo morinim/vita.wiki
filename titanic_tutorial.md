@@ -9,7 +9,7 @@ On April 15, 1912, during her maiden voyage, the Titanic sank after colliding wi
 One of the reasons that the shipwreck led to such loss of life was that there were not enough lifeboats for the passengers and crew.  Although there was some element of luck involved in surviving the sinking, some groups of people were more likely to survive than others, such as women, children and the upper-class.
 
 # Dataset
-The original training dataset has 11 features (passenger id, passenger class, name, sex, age, number of siblings/spouses aboard, number of parents/children aboard, ticket number, passenger fare, cabin, port of embarkation) but we are going to use some derived training sets ([titanic_train.csv](https://bitbucket.org/morinim/vita/src/default/src/examples/titanic_train.csv) and `titanic_train_num.csv`).
+The original training dataset has 11 features (passenger id, passenger class, name, sex, age, number of siblings/spouses aboard, number of parents/children aboard, ticket number, passenger fare, cabin, port of embarkation) but we are going to use some derived training sets ([titanic_train.csv](https://github.com/morinim/vita/blob/master/src/examples/titanic_train.csv) and `titanic_train_num.csv`).
 
 Modifications are due to:
 
