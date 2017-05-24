@@ -47,7 +47,7 @@ int main()
 
 All the Vita classes and functions are placed into the _vita_ `namespace`.
 
-Compiling and executing the example (for your ease the above code is in the [examples/titanic01.cc](https://bitbucket.org/morinim/vita/src/default/src/examples/titanic01.cc) file):
+Compiling and executing the example (for your ease the above code is in the [examples/titanic01.cc](https://github.com/morinim/vita/blob/master/src/examples/titanic01.cc) file):
 
 ```Shell
 $ make examples/titanic01
@@ -157,7 +157,7 @@ For example in an optimal control problem, one may be trying to minimize some co
 
 Because raw fitness is so loosely-defined, what is calculated and used in Vita is the **standardized fitness**. The only requirement for standardized fitness is that bigger values represent better individuals (this may differ in other frameworks).
 
-Many of the fitness functions available in Vita (see class `evaluator` and the many specializations) define the optimal fitness as value `0` / vector `(0, ... 0)` and use negative values for suboptimal solutions but this is not mandatory (e.g. see [examples/example6.cc](https://bitbucket.org/morinim/vita/src/default/src/examples/example6.cc) for a different range).
+Many of the fitness functions available in Vita (see class `evaluator` and the many specializations) define the optimal fitness as value `0` / vector `(0, ... 0)` and use negative values for suboptimal solutions but this is not mandatory (e.g. see [examples/example6.cc](https://github.com/morinim/vita/blob/master/src/examples/example6.cc) for a different range).
 
 In the above output, fitness is increasing from `fitness (-163.5)` to `fitness (-123.352)` toward `0`. Well, if you're a keen observer with an eye for details, you'd see that it isn't exactly a steady increase: there are periods of steady increase followed by a 'fall'. This is normal and due to the DSS algorithm (`[INFO] DSS set to 1`).
 
@@ -184,7 +184,7 @@ int main()
             << summary.best.score.accuracy << '\n';             // <-- 3
 }
 ```
-_(the above code is in the [examples/titanic02.cc](https://bitbucket.org/morinim/vita/src/default/src/examples/titanic02.cc) file)_
+_(the above code is in the [examples/titanic02.cc](https://github.com/morinim/vita/blob/master/src/examples/titanic02.cc) file)_
 
 There are three changes:
 
@@ -266,7 +266,7 @@ int main()
             << summary.best.score.accuracy << '\n';
 }
 ```
-_(the above code is in the [examples/titanic03.cc](https://bitbucket.org/morinim/vita/src/default/src/examples/titanic03.cc) file)_
+_(the above code is in the [examples/titanic03.cc](https://github.com/morinim/vita/blob/master/src/examples/titanic03.cc) file)_
 
 1. `titanic.env.code_length = 130;`
   30% longer individuals. There is more space for a complex solution but also a higher risk of overfitting.
