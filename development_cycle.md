@@ -5,85 +5,16 @@ The first requirement is that either you and/or your employer needs to sign the 
 
 Only project members have commit rights to the repository. In order to become a project member, you need to do significant contributions first.
 
-# One-off submission (for occasional contributors)
+# Workflow
 
-[Fork the repository and create a pull request](https://confluence.atlassian.com/display/BITBUCKET/Fork+a+Repo,+Compare+Code,+and+Create+a+Pull+Request).
+[GitHub flow](https://guides.github.com/introduction/flow/)!
 
-A developer will then test the code.
-
-You can also write a message to the [project owner][1] / active developers, ideally with a description what your patch does and why it's important (and the patch file as attachment!).
-
-# Project members
-
-We keep two branches: **default** for new features / functionality and **stable** for bug fixes and documentation improvements that don't pertain to new features.
-
-Each time we make a bug fix in _stable_, we merge it into _default_, so _default_ is always a superset of _stable_.
-
-## Applying bugfixes
-
-Bug fixes should always be committed first to the _stable_ branch. This allows to get maximum advantage out of Mercurial's merge intelligence.
-
-Example:
-
-* A bug is found in the latest release
-
-* Check out the 'stable' branch
-```
-    $ hg update stable
-```
-
-* Develop, test and commit a fix
-```
-      ## Working on a fix ##
-    $ hg commit -m "Fixed bug 1234"
-```
-
-* Increment the bugfix version on _stable_
-```
-    $ hg tag v1.0.1
-```
-
-* Check out the _default_ branch
-```
-    $ hg update default
-```
-
-* Merge with the _stable_ branch, test again and commit
-```
-    $ hg merge stable
-      ## Testing changes ##
-    $ hg commit -m "Merge with stable"
-```
-
-It is not necessary to merge after every fix, but merging regularly reduces the number of merge conflicts and keeps branches more current. When _forward-porting_, most merges should be automatic.
-
-Occasionally, fixes are committed on the _default_ branch before issues are discovered on the _stable_ branch. In this case, we need to first _backport_ change:
-```
-$ hg export 23485 > fix.patch
-$ hg update stable
-$ hg import fix.patch
-  ## Testing changes ##
-$ hg commit -m "Backporting fix 23485"
-```
-
-Backporting a patch is generally not as easy as forward-porting, due to the likelihood of new fixes being dependent on new features. Thus, we may need to handle [some patch rejects](http://mercurial.selenic.com/wiki/HandlingRejects) when backporting.
-
-**DO NOT TRY MERGING THE _DEFAULT_ BRANCH INTO THE _STABLE_ TO BACKPORT A BUGFIX AS IT WILL ALSO MERGE IN ALL NEW FEATURES!**
-
-## Non-bugfix development
-All non-bugfix development is done on the _default_ branch.
-
-When we're ready to release non-bugfix improvements to the general public, we merge _default_ into _stable_.
-```
-$ hg update stable
-$ hg merge default
-$ hg commit -m "Merge with default"
-```
-
-We tag the new release incrementing, as appropriate, the minor / major version of _stable_.
-```
-$ hg tag v1.1.1
-```
+> - Anything in the `master` branch is deployable
+> - To work on something new, create a descriptively named branch off of master (i.e. `new-oauth2-scopes`)
+> - Commit to that branch locally and regularly push your work to the same named branch on the server
+> - When you need feedback or help, or you think the branch is ready for merging, open a pull request
+> - After someone else has reviewed and signed off on the feature, you can merge it into master
+> - Once it is merged and pushed to `master`, you can and _should_ deploy immediately
 
 ---
 
@@ -144,6 +75,4 @@ $ hg tag v1.1.1
 
 # Wiki updates
 
-Wikis can be updated by members directly. Non-members need to send their wanted changes to the [project owner][1].
-
-[1]: https://bitbucket.org/morinim/
+Wikis can be updated by members directly. Non-members need to send their wanted changes via the [issue tracker](https://github.com/morinim/vita/issues).
