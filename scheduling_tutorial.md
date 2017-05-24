@@ -9,9 +9,7 @@ These times are only approximate and moreover we want a schedule that is robust 
 
 Our variables will be the starting times for each job; the total time period will be one day.
 
-```
-#!c++
-
+```C++
 const int n_jobs = 50;
 std::vector<std::chrono::hours> job_duration(n_jobs);
 
@@ -39,9 +37,7 @@ An obvious constraints is that all jobs start at a nonnegative time and that the
 
 So a first approximation of our objective function is:
 
-```
-#!c++
-
+```C++
 double f(std::vector<double> start)
 {
   double ret(0.0);
@@ -64,9 +60,7 @@ Moreover we are not allowed to have more jobs than available machines at any one
 
 This is coded as follows. We have a summation constraint for every job variable. The sum is over all other jobs. Each contributes a value of one precisely if it starts before and ends after the start time of the one under consideration, else zero. It is these sums, one such for each job, that must be at least one less than the total number of machines.
 
-```
-#!c++
-
+```C++
 double f(std::vector<double> start)
 {
   double ret(0.0);
@@ -100,9 +94,7 @@ Another method, the one actually used here, is to explicitly round all (real-val
 
 So after the last touch the objective function is:
 
-```
-#!c++
-
+```C++
 double f(std::vector<double> start)
 {
   double ret(0.0);
@@ -134,14 +126,11 @@ double f(std::vector<double> start)
 
   return ret;
 }
-
 ```
 
 We generated 50 jobs of random time lengths from 1 to 3 hours. We allow five machines and have a full 24 hour period. The scheduling is by no means trivial.
 
-```
-#!c++
-
+```C++
 int main()
 {
   std::generate(job_duration.begin(), job_duration.end(),
@@ -171,10 +160,9 @@ int main()
     std::cout << i << ' ' << std::round(res[i]) << ' '
               << job_duration[i].count() << '\n';
 }
-
 ```
 
-The full source for this example is contained in the [examples/scheduling.cc](https://bitbucket.org/morinim/vita/src/default/src/examples/scheduling.cc) file.
+The full source for this example is contained in the [examples/scheduling.cc](https://github.com/morinim/vita/blob/master/src/examples/scheduling.cc) file.
 
 ![A possible scheduling](img/scheduling01.png)
 
