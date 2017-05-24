@@ -44,7 +44,13 @@ Only project members have commit rights to the repository. In order to become a 
 
     These tags are always the first thing in the commit message and are followed by a brief description and/or the issue-id from the issue tracking system, if it exists.
 
-    `enforce-message.py` in the `tools/` directory contains hooks to check commit messages for adherence to commit message rules (see comments in the file for further details).
+    There is a useful [template for commit messages](https://github.com/morinim/vita/blob/master/misc/gitmessage). Run
+
+    ```Shell
+    git config commit.template <path-to-template-file>
+    ```
+
+    to put commit template for this project only (used every time you do `git commit`).
 
 * **Do not mix formatting changes with code changes**. Some diff tools are sensitive to whitespaces, which makes it difficult to compare files that are formatted differently. For example, every line might be highlighted as changed/new, even though the code is identical. Make two separate commits, one to change the code formatting (i.e. how the code looks) and another to make changes to the code.
 
