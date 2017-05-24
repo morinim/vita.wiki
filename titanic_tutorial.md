@@ -49,7 +49,7 @@ All the Vita classes and functions are placed into the _vita_ `namespace`.
 
 Compiling and executing the example (for your ease the above code is in the [examples/titanic01.cc](https://bitbucket.org/morinim/vita/src/default/src/examples/titanic01.cc) file):
 
-```
+```Shell
 #!bash
 $ make examples/titanic01
 
@@ -86,7 +86,6 @@ Run 0.   100 (  2%): fitness (-123.352)
 [84,0] SIFE "T" "T" 6.0 X1
 [90,0] FMUL [91,0] 3.0
 [91,0] FABS X1
-
 ```
 
 At last we have a program to classify training examples! Not too difficult, but what's going on under the hood?
@@ -172,7 +171,6 @@ Is this a good solution? How to improve?
 # Some changes to code
 
 ```C++
-
 int main()
 {
   vita::src_problem titanic("titanic_train.csv");
@@ -201,7 +199,7 @@ There are three changes:
 
 So:
 
-```
+```Shell
 #!bash
 $ make examples/titanic02
 
@@ -281,7 +279,7 @@ _(the above code is in the [examples/titanic03.cc](https://bitbucket.org/morinim
 3. `titanic.env.generations = 200;`
   more time to improve a candidate solution but also higher risk of overfitting and a possible waste of resources in case of premature convergence.
 
-```
+```Shell
 #!bash
 $ make examples/titanic03
 
