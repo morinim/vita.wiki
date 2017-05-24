@@ -18,9 +18,7 @@ individual = {north, north, west, south, east... }
 
 With Vita this can be done defining a new `move` class that encodes the `i-th` move / step of a path:
 
-```
-#!c++
-
+```C++
 class move : public vita::ga::integer
 {
 public:
@@ -40,9 +38,7 @@ The answer has a direct impact on the size of an individual / chromosome. The op
 
 That, despite being a rough approximation, it's enough for an example:
 
-```
-#!c++
-
+```C++
 const std::size_t sup_length(m.size() * m[0].size());
 
 vita::problem prob;
@@ -53,8 +49,7 @@ for (unsigned step(0); step < sup_length; ++step)
 
 The `run` function performs, on the map/grid, the moves encoded in an individual from a starting point to the final point reached:
 
-```
-#!c++
+```C++
 std::tie(final_cell, length_of_path) = run(individual, maze, start, goal)
 ```
 
@@ -62,8 +57,7 @@ std::tie(final_cell, length_of_path) = run(individual, maze, start, goal)
 
 The fitness function is:
 
-```
-#!c++
+```C++
 auto f = [maze, start, goal](const vita::i_ga &x)
 {
   const auto final(run(x, maze, start, goal));
@@ -83,9 +77,7 @@ Our map is actually a maze:
 
 encoded as a 2D grid (a vector of strings):
 
-```
-#!c++
-
+```C++
 const cell_coord start{0, 0}, goal{16, 8};
 const maze m =
 {
@@ -109,7 +101,7 @@ const maze m =
 };
 ```
 
-The full source for this example is contained in the [examples/pathfinding01.cc](https://bitbucket.org/morinim/vita/src/default/src/examples/pathfinding01.cc) file.
+The full source for this example is contained in the [examples/pathfinding01.cc](https://github.com/morinim/vita/blob/master/src/examples/pathfinding01.cc) file.
 
 As you can see a small population can find, in a few generations, a good solution (it isn't the best one since there is a small detour):
 
@@ -155,8 +147,7 @@ As always a full spectrum of general approaches can be experimented:
 
 However a simple observation is very clarifying: increasing the maximum length of a path up to (at least)
 
-```
-#!c++
+```C++
 const std::size_t sup_length(m.size() * m[0].size() * 4);
 ```
 
@@ -190,4 +181,4 @@ This simple modification is very effective:
 
 As before this isn't the optimal solution but it's good enough.
 
-The full source code for the improved example is contained in the [examples/pathfinding02.cc](https://bitbucket.org/morinim/vita/src/default/src/examples/pathfinding02.cc) file.
+The full source code for the improved example is contained in the [examples/pathfinding02.cc](https://github.com/morinim/vita/blob/master/src/examples/pathfinding02.cc) file.
