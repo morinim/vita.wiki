@@ -12,7 +12,7 @@ We try to follow the [C++ Core Guidelines][2] and the [C++ Coding Standards 101 
 
 * **raw pointers**: every object passed as a raw pointer is assumed to be owned by the caller, so that its lifetime is handled by the caller. Viewed another way: ownership transferring APIs are relatively rare compared to pointer-passing APIs, so the default is "no ownership transfer"
 
-* **unsigned**: C++ standard libraries use `unsigned` and so we use `unsigned` (see also Andrew Koenig's "The Case Against int", `Dr Dobb's` Feb/Mar 2012).
+* **unsigned**: C++ standard libraries use `unsigned` and so we use `unsigned` (see also Andrew Koenig's "The Case Against int", Dr Dobb's Feb/Mar 2012).
 
     Types are much about communication: by using explicitly an `unsigned` you tell that signed values are not valid values. This adds some information when reading the code in addition to the variable name.
 
