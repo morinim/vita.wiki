@@ -106,7 +106,9 @@ Since the project was once a stored in a Mercurial repository, some developers m
 - `hg pull ; hg update` -> `git pull`
 - `hg update tip` -> `git checkout HEAD`
 - `hg merge` -> `git merge`
-- `hg rm` / `hg mv` -> `git rm` / `git mv`
 - `hg backout` -> `git revert`
+- `hg rollback` -> `git reset HEAD~`
+- `hg rm` / `hg mv` -> `git rm` / `git mv`
+- `hg addremove` -> `git add -A`
 - `.hgrc` -> `.gitconfig`
 - `.hgignore` -> `.gitignore`
