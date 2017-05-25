@@ -26,11 +26,13 @@ $ git bisect good
 Bisecting: 675 revisions left to test after this (roughly 10 steps)
 ```
 
-(if `HEAD~100` is known to be good you can directly issue the command `git bisect good HEAD~100`).
+If `HEAD~100` is known to be good you can directly issue the command `git bisect good HEAD~100`.
 
 When you marked it as good, Git updated your working copy to a place roughly in the middle between the good and bad changesets. You now have to test this changeset and mark it good/bad.
 
 ```Shell
+$ make tests
+...
 $ git bisect good
 Bisecting: 337 revisions left to test after this (roughly 9 steps)
 ```
