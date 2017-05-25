@@ -90,11 +90,12 @@ $ make
 Since the project was once a stored in a Mercurial repository, some developers may find useful a [git-hg Rosetta stone](https://github.com/sympy/sympy/wiki/Git-hg-rosetta-stone):
 
 - `hg clone` -> `git clone`
-- `hg diff` -> `git diff HEAD`
+- `hg diff` -> `git diff` shows unstaged changes; `git diff --cached` shows staged changes; `git diff HEAD` shows all changes (both staged and unstaged)
+`git diff HEAD`
 - `hg diff -r A:B` -> `hg diff A B`
 - `hg status` -> `git status`
 - `hg manifest` -> `git ls-tree -r --name-only --full-tree HEAD`
-- `hg commit` -> `git commit -a`
+- `hg commit` -> `git add ; git commit` or `git commit -a`
 - `hg view` -> `gitk` and `git gui`
 - `hg log` -> `git log`
 - `hg add` -> `git add`
