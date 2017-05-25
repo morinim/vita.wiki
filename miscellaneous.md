@@ -104,7 +104,7 @@ Since the project was once a stored in a Mercurial repository, some developers m
 - `hg add` -> `git add`
 - `hg push` -> `git push`
 - `hg pull ; hg update` -> `git pull`
-- `hg update` -> `git checkout`
+- `hg update tip` -> `git checkout HEAD`
 - `hg rm` / `hg mv` -> `git rm` / `git mv`
 - `.hgrc` -> `.gitconfig`
 - `.hgignore` -> `.gitignore`
