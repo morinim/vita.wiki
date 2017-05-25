@@ -6,19 +6,27 @@ It works like this. You start by marking the current revision as bad since it co
 
 ```Shell
 $ git bisect bad
+You need to start by "git bisect start"
+Do you want me to do it for you [Y/n]? y
 ```
 
 You then jump back in history to a point where you hope the bug is not present:
 
 ```Shell
 $ git checkout HEAD~100
+Note: checking out 'HEAD~100'.
 ```
 
 You have to test your software at this revision and if the bug is not present, then you can mark it as good:
 
 ```Shell
+$ make tests
+...
 $ git bisect good
+Bisecting: 675 revisions left to test after this (roughly 10 steps)
 ```
+
+(if `HEAD~100` is known to be good you can directly issue the command `git bisect good HEAD~100`).
 
 When you marked it as good, Git updated your working copy to a place roughly in the middle between the good and bad changesets. You now have to test this changeset and mark it good/bad.
 
