@@ -107,7 +107,7 @@ Since the project was once a stored in a Mercurial repository, some developers m
 - `hg update tip` -> `git checkout HEAD`
 - `hg merge` -> `git merge`
 - `hg backout` -> `git revert`
-- `hg rollback` -> `git reset HEAD~`. With git you may actually prefer to use the `--amend`, e.g.:
+- `hg rollback` -> `git reset HEAD~`. With git you may actually prefer to use `--amend`, e.g.:
   * `git commit "Fixed #123"`
   * remembered that I forgot to do something
   * do something
