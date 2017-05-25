@@ -51,16 +51,16 @@ When you're finished using the `git bisect` command in a repository, you can use
 
 [Cppcheck](http://cppcheck.sourceforge.net/) is a static analysis tool for C/C++ code. Unlike C/C++ compilers and many other analysis tools it does not detect syntax errors in the code. Cppcheck primarily detects the types of bugs that the compilers normally do not detect.
 
-```
-make check_cppcheck 2>&1 | less
+```Shell
+$ make check_cppcheck 2>&1 | less
 ```
 
 ## Cpplint
 
 [Cpplint](https://github.com/google/styleguide/tree/gh-pages/cpplint) is a checker to make sure a C++ file follows Google's C++ style guide.
 
-```
-make check_cpplint 2>&1 | less
+```Shell
+$ make check_cpplint 2>&1 | less
 ```
 
 Note that we follow just a few of Google's recommendations.
@@ -69,18 +69,33 @@ Note that we follow just a few of Google's recommendations.
 
 It's generally best to do an *out of source* build. From the `vita/src` directory:
 
-```
-mkdir release
-cd release
-cmake -DCMAKE_BUILD_TYPE=Release ..
-make
+```Shell
+$ mkdir release
+$ cd release
+$ cmake -DCMAKE_BUILD_TYPE=Release ..
+$ make
 ```
 
 and for Debug:
 
+```Shell
+$ mkdir debug
+$ cd debug
+$ cmake -DCMAKE_BUILD_TYPE=Debug ..
+$ make
 ```
-mkdir debug
-cd debug
-cmake -DCMAKE_BUILD_TYPE=Debug ..
-make
-```
+
+## Git equivalents of most common Mercurial commands
+
+Since the project was once a stored in a Mercurial repository, some developers may find useful a [git-hg Rosetta stone](https://github.com/sympy/sympy/wiki/Git-hg-rosetta-stone):
+
+`hg clone` -> `git clone`
+`hg diff` -> `git diff HEAD`
+`hg diff -r A:B` -> `hg diff A B`
+`hg status` -> `git status`
+`hg manifest` -> `git ls-tree -r --name-only --full-tree HEAD`
+`hg commit` -> `git commit -a`
+`hg view` -> `gitk` and `git gui`
+`.hgrc` -> `.gitconfig`
+`.hgignore` -> `.gitignore`
+`hg add` -> `git add`
