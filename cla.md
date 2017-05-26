@@ -32,7 +32,29 @@ No. We will be asking all new contributors and patch submitters to sign before t
 Trivial patches like spelling fixes or missing words in the documentation won't require an agreement, since anybody could do those. However, almost anything will require a CLA.
 
 ## So where do I sign? What's next?
-Download a copy of the Contributor License Agreement:
 
-* [Individual](https://github.com/morinim/vita/blob/master/doc/dev/CLA.md). _If you're working on Vita as an individual, this is the form you should use_.
-* **Corporate**. _If you're working on Vita as part of your job, you and your employer will need to download and sign this form_.
+1. Read the Contributor License Agreement:
+   * [Individual](https://github.com/morinim/vita/blob/master/doc/dev/CLA.md). _If you're working on Vita as an individual, this is the form you should use_.
+   * **Corporate**. _If you're working on Vita as part of your job, you and your employer will need to download and sign this form_.
+2. Make an account on GitHub if you don't already have one.
+3. File a pull request on this project as outlined below.
+4. Wait for a team member to merge your pull request. You may start opening pull requests for the project you're contributing to but we will only be able to merge your contributions after your signed CLA is merged.
+
+### Filing the Pull Request
+
+If you don't yet know how to file a pull request, read [GitHub's document about it](https://help.github.com/articles/about-pull-requests/).
+
+Make your pull request be the addition of a single file to the `contributors` directory of this project. Name the file with the same name as your GitHub userid, with `.md` appended to the end. For example, for the user *johndoe*, the full path to the file would be `contributors/johndoe.md`.
+
+### Paper CLA
+
+If you wish to, you may also file the CLA in paper form:
+
+* print out a copy of the CLA;
+* sign and date that copy;
+* send it to:
+
+      EOS di Manlio Morini
+      Via dell'Argine, 11
+      56017 San Giuliano Terme (PI)
+      Italy
