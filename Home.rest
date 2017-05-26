@@ -10,6 +10,7 @@ Insights_
 =============== ================== ====================
 
 .. image:: https://img.shields.io/github/tag/morinim/vita.svg
+
 .. image:: https://img.shields.io/github/license/morinim/vita.svg
 
 |CII|_
