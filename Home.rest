@@ -1,3 +1,5 @@
+|Twitter|_
+
 =============== ================== ====================
 EVERYONE        USERS              CONTRIBUTORS
 =============== ================== ====================
@@ -20,3 +22,7 @@ Insights_
 .. _Insights: http://vita.eosdev.it/
 .. _Miscellaneous: miscellaneous
 .. _TUTORIALS: tutorials
+
+.. |Twitter| image:: https://img.shields.io/twitter/url/https/github.com/morinim/vita.svg?style=social
+.. _Twitter: https://twitter.com/intent/tweet?text=%23Vita+genetic+programming:&url=https%3A%2F%2Fgithub.com%2Fmorinim%2Fvita
+
