@@ -8,6 +8,7 @@ Insights_
 =============== ================== ====================
 
 .. image:: https://img.shields.io/github/license/morinim/vita.svg
+.. image:: https://travis-ci.org/morinim/vita.svg?branch=master
 
 .. _Anatomy of Vita: anatomy
 .. _API: http://morinim.bitbucket.org/vita/api/
