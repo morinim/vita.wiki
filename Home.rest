@@ -26,6 +26,7 @@ Insights_
 .. _TUTORIALS: tutorials
 
 .. |CII| image:: https://bestpractices.coreinfrastructure.org/projects/1012/badge
+   :alt: CII Best Practices
 .. _CII: https://bestpractices.coreinfrastructure.org/projects/1012
 
 .. |Twitter| image:: https://img.shields.io/twitter/url/https/github.com/morinim/vita.svg?style=social
