@@ -1,3 +1,5 @@
+.. image:: https://img.shields.io/morinim/v/vita.svg
+
 =============== ================== ====================
 EVERYONE        USERS              CONTRIBUTORS
 =============== ================== ====================
