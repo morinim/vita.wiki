@@ -9,8 +9,10 @@ Contributing_   API_               Miscellaneous_
 Insights_
 =============== ================== ====================
 
-- .. image:: https://img.shields.io/github/tag/morinim/vita.svg .. image:: https://img.shields.io/github/license/morinim/vita.svg
-- .. image:: https://travis-ci.org/morinim/vita.svg?branch=master |CII|_
+- .. image:: https://img.shields.io/github/tag/morinim/vita.svg
+  .. image:: https://img.shields.io/github/license/morinim/vita.svg
+- .. image:: https://travis-ci.org/morinim/vita.svg?branch=master
+  |CII|_
 
 .. _Anatomy of Vita: anatomy
 .. _API: http://morinim.bitbucket.org/vita/api/
