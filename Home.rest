@@ -7,13 +7,15 @@ Contributing_   API_               Miscellaneous_
 Insights_
 =============== ================== ====================
 
-.. _FAQ: faq
-.. _Features: features
-.. _Contributing: https://github.com/morinim/vita/blob/master/CONTRIBUTING.md
-.. _TUTORIALS: tutorials
+.. image:: https://img.shields.io/github/license/morinim/vita.svg
+
 .. _Anatomy of Vita: anatomy
 .. _API: http://morinim.bitbucket.org/vita/api/
 .. _Coding style: coding_style
+.. _Contributing: https://github.com/morinim/vita/blob/master/CONTRIBUTING.md
 .. _Development cycle: development_cycle
-.. _Miscellaneous: miscellaneous
+.. _FAQ: faq
+.. _Features: features
 .. _Insights: http://vita.eosdev.it/
+.. _Miscellaneous: miscellaneous
+.. _TUTORIALS: tutorials
