@@ -3,7 +3,7 @@
 We look forward to your patches. Before we can accept them, you must sign a Contributor License Agreement (a copy of the one used by Github for all contributions to their projects).
 
 ## Why is a signed CLA required?
-The license agreement is a legal document in which you state you are entitled to contribute the code/documentation/translation to Vita and are willing to have it used in distributions and derivative works.
+The license agreement is a legal document in which you state you are entitled to contribute the code /documentation / translation and are willing to have it used in distributions and derivative works.
 
 We wish for Vita to be used and distributed as widely as possible and in order to do this with confidence, we need to be sure about the origins and continuing existence of the code.
 
