@@ -34,7 +34,7 @@ Trivial patches like spelling fixes or missing words in the documentation won't 
 ## So where do I sign? What's next?
 
 1. Read the Contributor License Agreement:
-   * [Individual](https://github.com/morinim/vita/blob/master/doc/dev/CLA.md). _If you're working on Vita as an individual, this is the form you should use_.
+   * [Individual](https://github.com/morinim/vita/blob/master/contributors/CLA.md). _If you're working on Vita as an individual, this is the form you should use_.
    * **Corporate**. _If you're working on Vita as part of your job, you and your employer will need to download and sign this form_.
 2. Make an account on GitHub if you don't already have one.
 3. File a pull request on this project as outlined below.
