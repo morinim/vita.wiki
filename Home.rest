@@ -9,9 +9,9 @@ Contributing_   API_               Miscellaneous_
 Insights_
 =============== ================== ====================
 
-.. image:: https://img.shields.io/github/tag/morinim/vita.svg
-.. image:: https://img.shields.io/github/license/morinim/vita.svg
-.. image:: https://travis-ci.org/morinim/vita.svg?branch=master
+|Version|
+|License|_
+|Travis|
 |CII|_
 
 .. _Anatomy of Vita: anatomy
@@ -29,5 +29,13 @@ Insights_
    :alt: CII Best Practices
 .. _CII: https://bestpractices.coreinfrastructure.org/projects/1012
 
+.. |License| image:: https://img.shields.io/github/license/morinim/vita.svg
+   :alt: MPL v2.0 license
+.. _License: https://github.com/morinim/vita/blob/master/LICENSE
+
+.. |Travis| image:: https://travis-ci.org/morinim/vita.svg?branch=master
+
 .. |Twitter| image:: https://img.shields.io/twitter/url/https/github.com/morinim/vita.svg?style=social
 .. _Twitter: https://twitter.com/intent/tweet?text=%23Vita+genetic+programming:&url=https%3A%2F%2Fgithub.com%2Fmorinim%2Fvita
+
+.. |Version| image:: https://img.shields.io/github/tag/morinim/vita.svg
