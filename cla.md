@@ -44,7 +44,7 @@ Trivial patches like spelling fixes or missing words in the documentation won't 
 
 If you don't yet know how to file a pull request, read [GitHub's document about it](https://help.github.com/articles/about-pull-requests/).
 
-Make your pull request be the addition of a single file to the [`contributors`](https://github.com/morinim/vita/tree/master/contributors) directory of this project. Name the file with the same name as your GitHub userid, with `.md` appended to the end. For example, for the user *johndoe*, the full path to the file would be `contributors/johndoe.md`.
+Make your pull request be the addition of a single file to the [`contributors/`](https://github.com/morinim/vita/tree/master/contributors) directory of this project. Name the file with the same name as your GitHub userid, with `.md` appended to the end. For example, for the user *johndoe*, the full path to the file would be `contributors/johndoe.md`.
 
 Compile the `FULL NAME` and `GITHUB USER ID` fields of the file.
 
