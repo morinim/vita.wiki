@@ -37,7 +37,7 @@ Trivial patches like spelling fixes or missing words in the documentation won't 
    * [Individual](https://github.com/morinim/vita/blob/master/contributors/CLA.md). _If you're working on Vita as an individual, this is the form you should use_.
    * **Corporate**. _If you're working on Vita as part of your job, you and your employer will need to download and sign this form_.
 2. Make an account on GitHub if you don't already have one.
-3. File a pull request on this project as outlined below.
+3. File a pull request on this project as [outlined below](#filing-the-pull-request).
 4. Wait for a team member to merge your pull request. You may start opening pull requests for the project you're contributing to but we will only be able to merge your contributions after your signed CLA is merged.
 
 ### Filing the Pull Request
