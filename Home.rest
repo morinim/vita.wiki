@@ -15,7 +15,7 @@ Insights_
 |CII|_
 
 .. _Anatomy of Vita: anatomy
-.. _API: http://morinim.bitbucket.org/vita/api/
+.. _API: https://morinim.github.io/vita/api/
 .. _Coding style: coding_style
 .. _Contributing: https://github.com/morinim/vita/blob/master/CONTRIBUTING.md
 .. _Development cycle: development_cycle
