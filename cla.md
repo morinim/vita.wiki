@@ -55,7 +55,7 @@ https://github.com/[your github userid]
 Replace the bracketed text as follows:
 
 - `[date]` with today's date, in the unambiguous numeric ISO 8601 calendar date form (`YYYY-MM-DD`).
-- `[your name]` with your name.
+- `[your name]` with your full name.
 - `[your github userid]` with your GitHub *userid*.
 
 ### Paper CLA
