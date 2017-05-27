@@ -43,8 +43,8 @@ Put the following in the file:
 I hereby agree to the terms of the Contributors License Agreement
 (MD5 checksum `871991b76e11a18b8c2c0139d3f4b7d1`).
 
-I furthermore declare that I am authorized and able to make this agreement and sign this declaration.
-
+I furthermore declare that I am authorized and able to make this agreement
+and sign this declaration.
 
 Signed,
 
