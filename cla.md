@@ -46,6 +46,8 @@ If you don't yet know how to file a pull request, read [GitHub's document about 
 
 Make your pull request be the addition of a single file to the `contributors` directory of this project. Name the file with the same name as your GitHub userid, with `.md` appended to the end. For example, for the user *johndoe*, the full path to the file would be `contributors/johndoe.md`.
 
+Compile the `FULL NAME` and `GITHUB USER ID` fields of the file.
+
 ### Paper CLA
 
 If you wish to, you may also file the CLA in paper form:
