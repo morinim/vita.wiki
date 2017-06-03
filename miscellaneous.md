@@ -87,7 +87,7 @@ $ make
 
 # Git equivalents of most common Mercurial commands
 
-Since the project was once a stored in a Mercurial repository, some developers may find useful a [git-hg Rosetta stone](https://github.com/sympy/sympy/wiki/Git-hg-rosetta-stone):
+Since the project was once stored in a Mercurial repository, some developers may find useful a [git-hg Rosetta stone](https://github.com/sympy/sympy/wiki/Git-hg-rosetta-stone):
 
 - `hg clone` -> `git clone`
 - `hg diff` ->
