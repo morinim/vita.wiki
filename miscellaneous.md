@@ -106,6 +106,7 @@ Since the project was once stored in a Mercurial repository, some developers may
 - `hg pull ; hg update` -> `git pull`
 - `hg update tip` -> `git checkout HEAD`
 - `hg merge` -> `git merge`
+- `hg revert filename` -> `git checkout filename`
 - `hg backout` -> `git revert`
 - `hg rollback` -> `git reset --soft HEAD^`. With git you may actually prefer to use `--amend`, e.g.:
   * `git commit "Fixed #123"`
