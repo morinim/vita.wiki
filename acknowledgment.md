@@ -1,6 +1,7 @@
 # Moral support
 
 # Financial support
+  * [EOS](http://www.eosdev.it)
 
 # Editorial support
   * [The Northen Block](http://www.thenorthernblock.co.uk/). Sylar Stencil Font used for Vita logo.
