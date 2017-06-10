@@ -33,15 +33,14 @@ This is the basic code for a search:
 
 int main()
 {
-  vita::src_problem titanic("titanic_train.csv");  // read training set
+  vita::src_problem titanic("../examples/titanic_train.csv");  // training set
 
   if (!titanic)
     return EXIT_FAILURE;
 
   vita::src_search<> s(titanic);
-  const auto summary(s.run());                     // starting search and
-                                                   // getting a summary
-  std::cout << summary.best.solution << '\n';      // print result
+  const auto summary(s.run());  // starting search and getting a summary
+  std::cout << summary.best.solution << '\n';  // print result
 }
 ```
 
@@ -54,7 +53,7 @@ $ make examples/titanic01
 
 ... compiling ...
 
-$ cd examples
+$ cd build
 $ ./titanic01
 ```
 
@@ -94,7 +93,7 @@ At last we have a program to classify training examples! Not too difficult, but 
 ---
 
 ```C++
-vita::src_problem titanic("titanic_train.csv");
+vita::src_problem titanic("../examples/titanic_train.csv");
 ```
 
 `src_problem` class is a specialization of the `problem` class for Symbolic Regression and Classification tasks. The constructor read the dataset (file `titanic_train.csv`) reserving a part of the examples for validation (output line `[INFO] Validation ratio set to 20%`).
@@ -172,7 +171,7 @@ Is this a good solution? How to improve?
 ```C++
 int main()
 {
-  vita::src_problem titanic("titanic_train.csv");
+  vita::src_problem titanic("../examples/titanic_train.csv");
 
   if (!titanic)
     return EXIT_FAILURE;
@@ -203,7 +202,7 @@ $ make examples/titanic02
 
 ... compiling ...
 
-$ cd examples
+$ cd build
 $ ./titanic02
 ```
 
@@ -250,7 +249,7 @@ Searching longer (more generations), increasing the number of runs, increasing t
 
 int main()
 {
-  vita::src_problem titanic("titanic_train.csv");
+  vita::src_problem titanic("../examples/titanic_train.csv");
 
   if (!titanic)
     return EXIT_FAILURE;
@@ -282,7 +281,7 @@ $ make examples/titanic03
 
 ... compiling ...
 
-$ cd examples
+$ cd build
 $ ./titanic03
 ```
 
