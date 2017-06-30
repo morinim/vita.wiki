@@ -6,8 +6,7 @@
 * Parameterless (no mandatory parameters).
 * User programmable instruction set / termination criteria.
 * Constraint handling.
-* Google Prediction API CSV file format compatibility.
-* [Weka XRFF dataset format](http://weka.wikispaces.com/XRFF) compatibility.
+* CSV / [Weka XRFF dataset format](http://weka.wikispaces.com/XRFF) file format compatibility.
 
 ## Algorithms
 
