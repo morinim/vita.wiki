@@ -6,7 +6,7 @@
 * Parameterless (no mandatory parameters).
 * User programmable instruction set / termination criteria.
 * Constraint handling.
-* CSV / [Weka XRFF dataset format](http://weka.wikispaces.com/XRFF) file format compatibility.
+* CSV / [Weka XRFF](http://weka.wikispaces.com/XRFF) dataset file format compatibility.
 
 ## Algorithms
 
