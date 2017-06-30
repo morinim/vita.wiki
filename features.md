@@ -35,4 +35,4 @@
 * Structured object oriented architecture.
 * Strict const-correctness.
 * Limited use of 3rd party libraries.
-* Comprehensive, searchable API documentation generated from the source (Doxygen).
+* Comprehensive, [searchable API documentation](https://morinim.github.io/vita/api/) generated from the source (Doxygen).
