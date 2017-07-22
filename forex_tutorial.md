@@ -53,8 +53,15 @@ bool sell_pattern() {return false;}
 could be replaced with something like:
 
 ```C++
-bool buy_pattern() {return ((low(1,2)<((high(1,2)-open(0,1))-high(1,2)))
- && (close(2,2)<close(2,1))) || (close(2,1)<(low(1,1)+open(1,2)));}
+bool buy_pattern()
+{
+  return (low(1,2) < high(1,2) - open(0,1) - high(1,2) &&
+          close(2,2) < close(2,1)) ||
+         (close(2,1) < low(1,1) + open(1,2));
+}
 
-bool sell_pattern() {return white_candle(0,2)&&long_white_candle(1,2);}
+bool sell_pattern()
+{
+  return white_candle(0,2) && long_white_candle(1,2);
+}
 ```
