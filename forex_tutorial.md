@@ -10,6 +10,8 @@ Here we're going to evolve a simple Expert Advisor (EA) in MQL5 via Genetic Prog
 
 ---
 
+## Environment
+
 Besides the Vita framework we need several additional programs:
 
 - [Metatrader 5](https://www.metatrader5.com/) (MT5) for back-testing. It's a well known trading platform that supports demo-accounts and has a built-in strategy tester;
@@ -20,13 +22,15 @@ Besides the Vita framework we need several additional programs:
   A third option that could be experimented is [WineHQ](https://www.winehq.org/);
 - a working Python v3.6 environment for the driver.
 
+## Evolutionary process
+
 The general idea follows:
 
-1. Vita manages a population of MQL5 EAs;
+1. Vita manages a population of MQL5 advisors;
 2. when the the fitness of an EA is required, Vita passes the EA to the driver;
 3. the driver starts the strategy tester and collects the results.
 
-The general structure of the EA is fixed (see `template.mq5`):
+The general structure of the EA is fixed (see [`template.mq5`](https://github.com/morinim/vita/blob/master/src/examples/forex/template1.mq5)):
 
 - it's based on a [netting system](https://www.mql5.com/en/articles/2299). With this system, you can have only one common position for a symbol at the same time:
   - if there's an open position for a symbol, executing a deal in the same direction increases the volume of this position;
