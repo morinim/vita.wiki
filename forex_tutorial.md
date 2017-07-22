@@ -34,13 +34,15 @@ The general structure of the EA is fixed (see [`template.mq5`](https://github.co
 
 - it's based on a [netting system](https://www.mql5.com/en/articles/2299). With this system, you can have only one common position for a symbol at the same time:
   - if there's an open position for a symbol, executing a deal in the same direction increases the volume of this position;
-  - if a deal is executed in the opposite direction, the volume of the existing position can be decreased,  the position can be closed (when the deal volume is equal to the position volume) or reversed (if the volume of the opposite deal is greater than the current position);
+  - if a deal is executed in the opposite direction, the volume of the existing position can be decreased.
+
+    The position can be closed (when the deal volume is equal to the position volume) or reversed (if the volume of the opposite deal is greater than the current position);
 - the EA is active when a new bar is formed;
-- entry / exit conditions are based on the [Japanese candlesticks](https://en.wikipedia.org/wiki/Candlestick_chart) / candlestick patterns.
+- entry / exit conditions are based on the [Japanese candlesticks](https://en.wikipedia.org/wiki/Candlestick_chart) / [candlestick patterns](https://en.wikipedia.org/wiki/Candlestick_pattern).
 
 It's right to say that Vita evolves a population of entry/exit conditions. These conditions are merged with the `template1.mq5` file to produce the actual EA.
 
-In particular (from `template1.mq5`):
+In particular (code from `template1.mq5`):
 
 ```C++
 bool buy_pattern() {return false;}
