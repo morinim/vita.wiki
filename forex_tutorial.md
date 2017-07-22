@@ -10,7 +10,7 @@ Here we're going to evolve a simple Expert Advisor (EA) in MQL5 via Genetic Prog
 
 ---
 
-Of course we use Vita for the evolutionary process but we also need several additional programs:
+Besides the Vita framework we need several additional programs:
 
 - [Metatrader 5](https://www.metatrader5.com/) (MT5) for back-testing. It's a well known trading platform that supports demo-accounts and has a built-in strategy tester;
 - a driver to interface Vita and Metatrader. Since MT5 is a Windows-only software, at the moment there're two distinct drivers:
