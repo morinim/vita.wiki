@@ -5,7 +5,9 @@
 Here we're going to evolve a simple Expert Advisor (EA) in MQL5 via Genetic Programming.
 
 ---
+
 **NOTE**. This is just an example: GP can produce a robust expert advisor but it's a complex process. The following EAs are **not** production-ready and shouldn't be used for real trading.
+
 ---
 
 Of course we use Vita for the evolutionary process but we also need several additional programs:
