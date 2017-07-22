@@ -2,7 +2,7 @@
 
 ![A genetic programming approach to Forex Expert Advisor generation](img/forex.png)
 
-Here we're going to evolve, via Genetic Programming, a simple Expert Advisor (EA) in [MQL5](https://www.mql5.com/) operating on the [Forex exchange market](https://en.wikipedia.org/wiki/Foreign_exchange_market).
+Here we're going to evolve, via Genetic Programming, a simple [MQL5](https://www.mql5.com/) Expert Advisor (EA) operating on the [Forex exchange market](https://en.wikipedia.org/wiki/Foreign_exchange_market).
 
 ---
 
