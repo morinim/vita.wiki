@@ -1,0 +1,52 @@
+# A genetic programming approach to Forex Expert Advisor generation
+
+![A genetic programming approach to Forex Expert Advisor generation](img/forex.png)
+
+Here we're going to evolve a simple Expert Advisor (EA) in MQL5 via Genetic Programming.
+
+---
+**NOTE**. This is just an example: GP can produce a robust expert advisor but it's a complex process. The following EAs are **not** production-ready and shouldn't be used for real trading.
+---
+
+Of course we use Vita for the evolutionary process but we also need several additional programs:
+
+- [Metatrader 5](https://www.metatrader5.com/) (MT5) for back-testing. It's a well known trading platform that supports demo-accounts and has a built-in strategy tester;
+- a driver to interface Vita and Metatrader. Since MT5 is a Windows-only software, at the moment there're two distinct drivers:
+  - `vboxdriver.py` supports a Virtual Box hosted Metatrader and allows the evolutionary system to be run on any operating system;
+  - `mtdriver.py` is a completely Windows-based solutions (Vita has to be compiled for Windows).
+
+  A third option that could be experimented is [WineHQ](https://www.winehq.org/));
+- a working Python v3.6 environment for the driver.
+
+The general idea follows:
+
+1. Vita manages a population of MQL5 EAs;
+2. when the the fitness of an EA is required, Vita passes the EA to the driver;
+3. the driver starts the strategy tester and collects the results.
+
+The general structure of the EA is fixed (see `template.mq5`):
+
+- it's based on a [netting system](https://www.mql5.com/en/articles/2299). With this system, you can have only one common position for a symbol at the same time:
+  - if there's an open position for a symbol, executing a deal in the same direction increases the volume of this position;
+  - if a deal is executed in the opposite direction, the volume of the existing position can be decreased,  the position can be closed (when the deal volume is equal to the position volume) or reversed (if the volume of the opposite deal is greater than the current position);
+- the EA is active when a new bar is formed;
+- entry / exit conditions are based on the [Japanese candlesticks](https://en.wikipedia.org/wiki/Candlestick_chart) / candlestick patterns.
+
+It's right to say that Vita evolves a population of entry/exit conditions. These conditions are merged with the `template1.mq5` file to produce the actual EA.
+
+In particular (from `template1.mq5`):
+
+```C++
+bool buy_pattern() {return false;}
+
+bool sell_pattern() {return false;}
+```
+
+could be replaced with something like:
+
+```C++
+bool buy_pattern() {return ((low(1,2)<((high(1,2)-open(0,1))-high(1,2)))
+ && (close(2,2)<close(2,1))) || (close(2,1)<(low(1,1)+open(1,2)));}
+
+bool sell_pattern() {return white_candle(0,2)&&long_white_candle(1,2);}
+```
