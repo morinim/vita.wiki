@@ -37,7 +37,7 @@ The sequence and activity diagram of the forex-engine / driver.py / Metatrader s
 
 ![Activity diagram for Vita and driver.py](img/ad_engine_driver.png)
 
-The general structure of the EA is fixed (see [`template.mq5`](https://github.com/morinim/vita/blob/master/src/examples/forex/template1.mq5)):
+The general structure of the EA is fixed (see [`template.mq5`](https://github.com/morinim/vita/blob/master/src/examples/forex/template.mq5)):
 
 - it's based on a [netting system](https://www.mql5.com/en/articles/2299): you can only have one common position for a symbol at the same time:
   - if there's an open position, executing a deal in the same direction increases the volume of the position;
