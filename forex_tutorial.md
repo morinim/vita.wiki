@@ -39,7 +39,7 @@ The sequence and activity diagram of the forex-engine / driver.py / Metatrader s
 
 The general structure of the EA is fixed (see [`template.mq5`](https://github.com/morinim/vita/blob/master/src/examples/forex/template.mq5)):
 
-- it's based on a [netting system](https://www.mql5.com/en/articles/2299): you can only have one common position for a symbol at the same time:
+- it's based on a [netting system](https://www.mql5.com/en/articles/2299), meaning that you can only have one common position for a symbol at the same time:
   - if there's an open position, executing a deal in the same direction increases the volume of the position;
   - if a deal is executed in the opposite direction, the volume of the existing position can be decreased.
 
