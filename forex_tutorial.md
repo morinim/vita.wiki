@@ -2,11 +2,11 @@
 
 ![A genetic programming approach to Forex Expert Advisor generation](img/forex.png)
 
-Here we're going to evolve, via Genetic Programming, a simple [MQL5](https://www.mql5.com/) Expert Advisor (EA) operating on the [Forex exchange market](https://en.wikipedia.org/wiki/Foreign_exchange_market).
+Here we use Genetic Programming to evolve, a simple [MQL5](https://www.mql5.com/) Expert Advisor (EA) operating on the [Forex exchange market](https://en.wikipedia.org/wiki/Foreign_exchange_market).
 
 ---
 
-**NOTE**. This is just an example: GP can produce a robust expert advisor but it's a complex process. The following EAs are **not** production-ready and shouldn't be used for real trading.
+**NOTE**. This is just an example: GP can produce a robust expert advisor but it's a complex task. The following EAs are **not** production-ready and shouldn't be used for real trading.
 
 ---
 
@@ -15,20 +15,21 @@ Here we're going to evolve, via Genetic Programming, a simple [MQL5](https://www
 Besides the Vita framework we need several additional programs:
 
 - [Metatrader 5](https://www.metatrader5.com/) (MT5) for back-testing. It's a well known trading platform that supports demo-accounts and has a built-in strategy tester;
-- a driver to interface Vita and Metatrader. Since MT5 is a Windows-only software, at the moment there're two distinct drivers:
-  - [`vboxdriver.py`](https://github.com/morinim/vita/blob/master/src/examples/forex/vboxdriver.py) supports a Virtual Box hosted Metatrader and allows the evolutionary system to be run on any operating system;
-  - `mtdriver.py` is a completely Windows-based solutions (in this case Vita has to be compiled for Windows).
-
-  A third option that could be experimented is [WineHQ](https://www.winehq.org/);
+- a [`driver.py`](https://github.com/morinim/vita/blob/master/src/examples/forex/driver.py) to interface Vita and Metatrader;
 - a working Python v3.6 environment for the driver.
+
+MetaTrader-5 is a Windows-only software and also `driver.py` has to be run under Windows. The engine can  be executed in a distinct operating system.
 
 ## Evolutionary process
 
 The general idea follows:
 
 1. Vita manages a population of MQL5 advisors;
-2. when the the fitness of an EA is required, Vita passes the EA to the driver;
-3. the driver starts the strategy tester and collects the results.
+2. when the the fitness of an EA is required, Vita writes the EA to a shared folder and enters in a waiting state;
+3. the driver:
+   - polls the shared folder;
+   - starts the strategy tester when a new EA is available;
+   - collects, formats and writes the results of the back-testing in the shared folder.
 
 The general structure of the EA is fixed (see [`template.mq5`](https://github.com/morinim/vita/blob/master/src/examples/forex/template1.mq5)):
 
