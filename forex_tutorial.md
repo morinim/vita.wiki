@@ -31,7 +31,7 @@ The general idea follows:
    - starts the strategy tester when a new EA is available;
    - collects, formats and writes the results of the back-testing in the shared folder.
 
-![](wiki/img/sd_engine_driver_mt.svg)
+![Sequence diagram for Vita/driver.py/Metatrader](img/sd_engine_driver_mt.png)
 
 The general structure of the EA is fixed (see [`template.mq5`](https://github.com/morinim/vita/blob/master/src/examples/forex/template1.mq5)):
 
