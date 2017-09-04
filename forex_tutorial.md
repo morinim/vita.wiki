@@ -16,9 +16,9 @@ Besides the Vita framework we need several additional programs:
 
 - [Metatrader 5](https://www.metatrader5.com/) (MT5) for back-testing. It's a well known trading platform that supports demo-accounts and has a built-in strategy tester;
 - a [`driver.py`](https://github.com/morinim/vita/blob/master/src/examples/forex/driver.py) to interface Vita and Metatrader;
-- a working Python v3.6 environment for the driver.
+- a working [Python v3.6](https://www.python.org/downloads/) environment.
 
-MetaTrader-5 is a Windows-only software and also `driver.py` has to be run under Windows. The engine can  be executed in a distinct operating system.
+MetaTrader-5 is a Windows-only software and this implies that also `driver.py` has to be run under Windows. The engine can be executed in a distinct operating system.
 
 ## Evolutionary process
 
@@ -30,6 +30,8 @@ The general idea follows:
    - polls the shared folder;
    - starts the strategy tester when a new EA is available;
    - collects, formats and writes the results of the back-testing in the shared folder.
+
+![Vita engine - driver.py - Metatrader sequence diagram](img/sd_engine_driver_mt.svg)
 
 The general structure of the EA is fixed (see [`template.mq5`](https://github.com/morinim/vita/blob/master/src/examples/forex/template1.mq5)):
 
