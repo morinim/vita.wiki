@@ -31,7 +31,7 @@ Creating object file for
 
 At the end of a successful compilation process we need to group the core files of the example in an *ad-hoc* directory (e.g. `forex_dir`):
 
-|**Windows**                                     |** Linux**                                    |
+| **Windows**                                    | **Linux**                                    |
 |------------------------------------------------|----------------------------------------------|
 |3. `mkdir c:\forex_dir`                         | 3. `mkdir ~/forex_dir`                       |
 |4. `copy build\forex c:\forex_dir`              | 4. `cp build/forex ~/forex_dir`              |
