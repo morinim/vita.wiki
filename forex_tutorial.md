@@ -29,7 +29,7 @@ Creating object file for ...
 ...
 ```
 
-At the end of a successful compilation process we need to group the core files of the example in an *ad-hoc* directory (e.g. `forex_dir`):
+At the end of a successful compilation process we need to group the core files in an *ad-hoc* directory (e.g. `forex_dir`):
 
 | **Windows**                                    | **Linux**                                    |
 |------------------------------------------------|----------------------------------------------|
