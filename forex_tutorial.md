@@ -45,7 +45,7 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
 
 | **Windows** | **Linux** |
 |-------------|-----------|
-|![Deployment diagram for a Windows-only system](img/forex02.png "Deployment diagram for a Windows-only system")|![Deployment diagram for a mixed system](img/forex03.png "Deployment diagram for a mixed system")|
+|![Deployment diagram for a Windows-only system][02]|![Deployment diagram for a mixed system][03]|
 
 ## Evolutionary process
 
@@ -101,3 +101,5 @@ bool sell_pattern()
 ```
 
 [01]: img/forex01.png "Component diagram of vita-core"
+[02]: img/forex02.png "Deployment diagram for a Windows-only system"
+[03]: img/forex03.png "Deployment diagram for a mixed system"
