@@ -41,6 +41,12 @@ At the end of a successful compilation process we need to group the core files o
 
 ![Component diagram of vita-core](img/forex01.png)
 
+Since Metatrader5 is a Windows program, we have different deployment for Windows-only and mixed systems:
+
+|**Windows**                                         |** Linux**                                    |
+|----------------------------------------------------|----------------------------------------------|
+| ![Component diagram of vita-core](img/forex02.png) | |
+
 ## Evolutionary process
 
 The general idea follows:
