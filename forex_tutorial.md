@@ -43,7 +43,7 @@ At the end of a successful compilation process we need to group the core files i
 
 Since Metatrader5 is a Windows program, we have different deployment for Windows-only vs heterogeneous systems:
 
-| **Windows-only**                                        | **heterogeneous system**                         |
+| **Windows-only**                                        | **Heterogeneous system**                         |
 |---------------------------------------------------------|--------------------------------------------------|
 |[![Deployment diagram for a Windows-only system][02]][02]|[![Deployment diagram for a mixed system][03]][03]|
 
