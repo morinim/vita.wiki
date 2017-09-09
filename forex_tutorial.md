@@ -29,7 +29,7 @@ Creating object file for
 ...
 ```
 
-At the end of a successful compilation process we need to put some files in an *ad-hoc* directory (e.g. `forex_dir`):
+At the end of a successful compilation process we need to group some files in an *ad-hoc* directory (e.g. `forex_dir`):
 
 |**Windows**                                     |** Linux**                                    |
 |------------------------------------------------|----------------------------------------------|
@@ -38,6 +38,8 @@ At the end of a successful compilation process we need to put some files in an *
 |5. `copy examples\forex\driver.py c:\forex_dir` | 5. `cp examples/forex/driver.py ~/forex_dir` |
 |6. `copy examples\forex\forex.xml c:\forex_dir` | 6. `cp examples/forex/forex.xml ~/forex_dir` |
 |7. `copy examples\forex\gpea.ini c:\forex_dir`  | 7. `cp examples/forex/gpea.ini ~/forex_dir`  |
+
+![Component diagram of vita-core](img/forex01.png)
 
 ## Evolutionary process
 
