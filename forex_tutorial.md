@@ -39,7 +39,7 @@ At the end of a successful compilation process we need to group the core files o
 |6. `copy examples\forex\forex.xml c:\forex_dir` | 6. `cp examples/forex/forex.xml ~/forex_dir` |
 |7. `copy examples\forex\gpea.ini c:\forex_dir`  | 7. `cp examples/forex/gpea.ini ~/forex_dir`  |
 
-![Core files of the example: forex, driver.py, forex.xml, gpea.ini][01 "Component diagram of vita-core"]
+![Core files of the example: forex, driver.py, forex.xml, gpea.ini][01]
 
 Since Metatrader5 is a Windows program, we have different deployment for Windows-only vs mixed systems:
 
@@ -100,4 +100,4 @@ bool sell_pattern()
 }
 ```
 
-[01] : img/forex01.png
+[01] : img/forex01.png "Component diagram of vita-core"
