@@ -100,4 +100,4 @@ bool sell_pattern()
 }
 ```
 
-[01] : img/forex01.png "Component diagram of vita-core"
+[01]: img/forex01.png "Component diagram of vita-core"
