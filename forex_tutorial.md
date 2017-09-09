@@ -10,19 +10,34 @@ Here we use Genetic Programming to evolve, a simple [MQL5](https://www.mql5.com/
 
 ---
 
-## How to build and run the example
-
----
-
 ## Environment
 
-Besides the Vita framework we need several additional programs:
+Besides the Vita framework we need two additional programs:
 
 - [Metatrader 5](https://www.metatrader5.com/) (MT5) for back-testing. It's a well known trading platform that supports demo-accounts and has a built-in strategy tester;
-- a [`driver.py`](https://github.com/morinim/vita/blob/master/src/examples/forex/driver.py) to interface Vita and Metatrader;
 - a working [Python v3.6](https://www.python.org/downloads/) environment.
 
-MetaTrader-5 is a Windows-only software and this implies that also `driver.py` has to be run under Windows. The engine can be executed in a distinct operating system.
+## How to build and run the example
+
+1. `cd src`
+2. `make forex`
+
+```shell
+Building: release
+Using: g++
+Creating object file for
+...
+```
+
+At the end of a successful compilation process we need to put some files in an *ad-hoc* directory (e.g. `forex_dir`):
+
+|**Windows**                                     |** Linux**                                    |
+|------------------------------------------------|----------------------------------------------|
+|3. `mkdir c:\forex_dir`                         | 3. `mkdir ~/forex_dir`                       |
+|4. `copy build\forex c:\forex_dir`              | 4. `cp build/forex ~/forex_dir`              |
+|5. `copy examples\forex\driver.py c:\forex_dir` | 5. `cp examples/forex/driver.py ~/forex_dir` |
+|6. `copy examples\forex\forex.xml c:\forex_dir` | 6. `cp examples/forex/forex.xml ~/forex_dir` |
+|7. `copy examples\forex\gpea.ini c:\forex_dir`  | 7. `cp examples/forex/gpea.ini ~/forex_dir`  |
 
 ## Evolutionary process
 
