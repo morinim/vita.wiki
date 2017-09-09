@@ -43,9 +43,13 @@ At the end of a successful compilation process we need to group the core files i
 
 Since Metatrader5 is a Windows program, we have different deployment for Windows-only vs mixed systems:
 
-| **Windows** | **Linux** |
-|-------------|-----------|
+| **Windows**                                             | **Linux**                                        |
+|---------------------------------------------------------|--------------------------------------------------|
 |[![Deployment diagram for a Windows-only system][02]][02]|[![Deployment diagram for a mixed system][03]][03]|
+
+Now edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match Metatrader5 data folder (use the command "Open Data Folder" in the Metatrader 5 File menu to discover the correct value).
+
+If Metatrader5 is installed in the default path this is enough (otherwise check also `metaeditor` and `terminal` paths).
 
 ## Evolutionary process
 
