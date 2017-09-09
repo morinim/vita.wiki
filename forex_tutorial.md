@@ -49,7 +49,7 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
 
 Now edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match Metatrader5 data folder (use the command "Open Data Folder" in the Metatrader 5 File menu to discover the correct value).
 
-If Metatrader5 is installed in the default path this is enough (otherwise check also `metaeditor` and `terminal` paths).
+If Metatrader5 is installed in the default path this is enough (otherwise also check `metaeditor` and `terminal` path).
 
 ## Evolutionary process
 
