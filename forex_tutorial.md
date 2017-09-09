@@ -45,7 +45,7 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
 
 | **Windows** | **Linux** |
 |-------------|-----------|
-|[![Deployment diagram for a Windows-only system][02]][02]|![Deployment diagram for a mixed system][03]|
+|[![Deployment diagram for a Windows-only system][02]][02]|[![Deployment diagram for a mixed system][03]][03]|
 
 ## Evolutionary process
 
