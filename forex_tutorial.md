@@ -57,7 +57,7 @@ If Metatrader5 is installed in the default path this is enough (otherwise also c
 The general idea follows:
 
 1. Vita manages a population of MQL5 advisors;
-2. when the the fitness of an EA is required, Vita writes the EA to a shared folder and enters in a waiting state;
+2. when the the fitness of an EA is required, Vita writes the EA to a shared folder (here called `forex_dir`) and enters in a waiting state;
 3. the driver:
    - polls the shared folder;
    - starts the strategy tester when a new EA is available;
