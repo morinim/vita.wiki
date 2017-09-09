@@ -39,13 +39,13 @@ At the end of a successful compilation process we need to group the core files o
 |6. `copy examples\forex\forex.xml c:\forex_dir` | 6. `cp examples/forex/forex.xml ~/forex_dir` |
 |7. `copy examples\forex\gpea.ini c:\forex_dir`  | 7. `cp examples/forex/gpea.ini ~/forex_dir`  |
 
-![[Component diagram of vita-core]](img/forex01.png)
+![Component diagram of vita-core](img/forex01.png)
 
 Since Metatrader5 is a Windows program, we have different deployment for Windows-only vs mixed systems:
 
 | **Windows** | **Linux** |
 |-------------|-----------|
-|![Deployment diagram for a Windows-only system](img/forex02.png)|![Deployment diagram for a mixed system](img/forex03.png)|
+|![Deployment diagram for a Windows-only system](img/forex02.png "Deployment diagram for a Windows-only system")|![Deployment diagram for a mixed system](img/forex03.png "Deployment diagram for a mixed system")|
 
 ## Evolutionary process
 
