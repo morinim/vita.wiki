@@ -10,6 +10,10 @@ Here we use Genetic Programming to evolve, a simple [MQL5](https://www.mql5.com/
 
 ---
 
+## How to build and run the example
+
+---
+
 ## Environment
 
 Besides the Vita framework we need several additional programs:
