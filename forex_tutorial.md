@@ -56,6 +56,9 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
    ![Open Data Folder in Metatrader5][04]
 
    If Metatrader5 is installed in the default path this is enough (otherwise also check `metaeditor` and `terminal` path).
+10. To start the evolutionary process launch (in this order):
+    1. driver.py
+    2. forex
 
 ## Evolutionary process
 
