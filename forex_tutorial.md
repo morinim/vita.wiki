@@ -79,9 +79,9 @@ The general idea follows:
 
 The sequence and activity diagram of the forex-engine / driver.py / Metatrader system follows:
 
-![Sequence diagram for Vita/driver.py/Metatrader](img/sd_engine_driver_mt.png)
+![Sequence diagram for Vita/driver.py/Metatrader][05]
 
-![Activity diagram for Vita and driver.py](img/ad_engine_driver.png)
+![Activity diagram for Vita and driver.py][06]
 
 The general structure of the EA is fixed (see [`template.mq5`][template]):
 
@@ -123,6 +123,8 @@ bool sell_pattern()
 [02]: img/forex02.png "Deployment diagram for a Windows-only system"
 [03]: img/forex03.png "Deployment diagram for a mixed system"
 [04]: img/forex04.png "Use the 'Open Data Folder' in the Metatrader 5 File menu to discover the right data path"
+[05]: img/forex05.png "Sequence diagram of forex executable / driver.py script"
+[06]: img/forex06.png "Activity diagram of vita-forex subsystem"
 [shared_folders]: https://www.google.com/search?q=Share+Folders+between+Host+and+Guest+OS+in+VirtualBox
 [nuwen]: https://nuwen.net/mingw.html
 [template]: https://github.com/morinim/vita/blob/master/src/examples/forex/template.mq5
