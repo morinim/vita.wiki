@@ -48,9 +48,9 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
 |[![Deployment diagram for a Windows-only system][02]][02]|[![Deployment diagram for a mixed system][03]][03]|
 |*`forex` example compiled for Windows*|*A virtual machine on a single workstation. Nothing prevents the use of two distinct workstations*|
 
-Now edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match Metatrader5 data folder (use the command "Open Data Folder" in the Metatrader 5 File menu to discover the correct value).
+7. Edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match Metatrader5 data folder (use the command "Open Data Folder" in the Metatrader 5 File menu to discover the correct value).
 
-If Metatrader5 is installed in the default path this is enough (otherwise also check `metaeditor` and `terminal` path).
+   If Metatrader5 is installed in the default path this is enough (otherwise also check `metaeditor` and `terminal` path).
 
 ## Evolutionary process
 
