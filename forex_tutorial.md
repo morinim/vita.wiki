@@ -29,7 +29,11 @@ Creating object file for ...
 ...
 ```
 
-At the end of a successful compilation process we need to group the core files in an *ad-hoc* directory (e.g. `forex_dir`). It's easily done through the GUI or the command line:
+At the end of a successful compilation process we need to group the core files in an *ad-hoc* directory (e.g. `forex_dir`).
+
+![Core files of the example: forex, driver.py, forex.xml, gpea.ini][01]
+
+It's easily done through the GUI or the command line:
 
 | **Windows**                                       | **Linux**                                        |
 |---------------------------------------------------|--------------------------------------------------|
@@ -39,8 +43,6 @@ At the end of a successful compilation process we need to group the core files i
 |6. `copy examples\forex\forex.xml c:\forex_dir`    | 6. `cp examples/forex/forex.xml ~/forex_dir`     |
 |7. `copy examples\forex\gpea.ini c:\forex_dir`     | 7. `cp examples/forex/gpea.ini ~/forex_dir`      |
 |8. `copy examples\forex\template.mq5 c:\forex_dir` | 8. `cp examples/forex/template5.mq5 ~/forex_dir` |
-
-![Core files of the example: forex, driver.py, forex.xml, gpea.ini][01]
 
 Since Metatrader5 is a Windows program, we have different deployment for Windows-only vs heterogeneous systems:
 
