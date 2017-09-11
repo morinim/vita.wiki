@@ -99,7 +99,7 @@ The general structure of the EA is fixed (see [`template.mq5`][template]):
 - the EA is active when a new bar is formed;
 - entry / exit conditions are based on the [Japanese candlesticks](https://en.wikipedia.org/wiki/Candlestick_chart) / [candlestick patterns](https://en.wikipedia.org/wiki/Candlestick_pattern).
 
-Vita actually evolves a population of entry/exit conditions. These conditions are merged with the `template.mq5` file to produce the actual EA.
+Vita evolves a population of entry/exit conditions. These conditions are merged with the `template.mq5` file to produce the actual EA.
 
 In particular (code from `template.mq5`):
 
