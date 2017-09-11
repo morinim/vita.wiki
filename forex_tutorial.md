@@ -46,7 +46,9 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
 | **Windows-only** | **Heterogeneous system** |
 |------------------|--------------------------|
 |[![Deployment diagram for a Windows-only system][02]][02]|[![Deployment diagram for a mixed system][03]][03]|
-|*`forex` example compiled for Windows*|*A virtual machine on a single workstation. Nothing prevents the use of two distinct workstations*. How to share folders between Host and Guest OS depends on the VM (e.g. [VirtualBox][l1]). The name of the shared folder / network drive (here `E:`)isn't important. |
+|*`forex` example compiled for Windows*|*A virtual machine on a single workstation.
+Nothing prevents the use of two distinct workstations*. How to share folders between Host and Guest OS depends on the VM (e.g. [VirtualBox][l1]).
+The name of the shared folder / network drive (here `E:`)isn't important. |
 
 8. Edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match Metatrader5 data folder (use the command "Open Data Folder" in the Metatrader 5 File menu to discover the correct value):
 
