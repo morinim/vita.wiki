@@ -66,6 +66,10 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
     |-------------|--------------------------|
     |Both `driver.py` and `forex` run on Windows.|`driver.py` runs on Windows, `forex` is on the host operating system.|
 
+Stop the system:
+- pressing `.` to shutdown `forex` (it may require some time) and
+- <key>CTRL</key> + <key>C</key> to halt `driver.py`
+
 ## Evolutionary process
 
 ### Actors
