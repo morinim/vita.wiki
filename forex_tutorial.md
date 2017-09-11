@@ -48,7 +48,9 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
 |[![Deployment diagram for a Windows-only system][02]][02]|[![Deployment diagram for a mixed system][03]][03]|
 |*`forex` example compiled for Windows*|*A virtual machine on a single workstation. Nothing prevents the use of two distinct workstations*|
 
-7. Edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match Metatrader5 data folder (use the command "Open Data Folder" in the Metatrader 5 File menu to discover the correct value).
+7. Edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match Metatrader5 data folder (use the command "Open Data Folder" in the Metatrader 5 File menu to discover the correct value):
+
+   ![Open Data Folder in Metatrader5][04]
 
    If Metatrader5 is installed in the default path this is enough (otherwise also check `metaeditor` and `terminal` path).
 
@@ -108,3 +110,4 @@ bool sell_pattern()
 [01]: img/forex01.png "Component diagram of vita-core"
 [02]: img/forex02.png "Deployment diagram for a Windows-only system"
 [03]: img/forex03.png "Deployment diagram for a mixed system"
+[04]: img/forex04.png "Use the 'Open Data Folder' in the Metatrader 5 File menu to discover the current data path"
