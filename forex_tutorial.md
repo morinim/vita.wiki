@@ -81,7 +81,7 @@ The sequence and activity diagram of the forex-engine / driver.py / Metatrader s
 
 ![Sequence diagram for Vita/driver.py/Metatrader][05]
 
-![Activity diagram for Vita and driver.py][06]
+[![Activity diagram for Vita and driver.py][06]][6]
 
 The general structure of the EA is fixed (see [`template.mq5`][template]):
 
