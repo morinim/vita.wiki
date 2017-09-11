@@ -71,10 +71,10 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
 The general idea follows:
 
 1. Vita manages a population of MQL5 advisors;
-2. when the the fitness of an EA is required, Vita writes the EA to a shared folder (here called `forex_dir`) and enters in a waiting state;
+2. when the the fitness of an EA is required, Vita pushes the EA into the shared folder (earlier named `forex_dir`) and enters in a waiting state;
 3. the driver:
    - polls the shared folder;
-   - starts the strategy tester when a new EA is available;
+   - pops the EA (when available) and starts the strategy tester;
    - collects, formats and writes the results of the back-testing in the shared folder.
 
 The sequence and activity diagram of the forex-engine / driver.py / Metatrader system follows:
