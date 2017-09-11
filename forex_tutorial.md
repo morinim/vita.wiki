@@ -46,7 +46,7 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
 | **Windows-only** | **Heterogeneous system** |
 |------------------|--------------------------|
 |[![Deployment diagram for a Windows-only system][02]][02]|[![Deployment diagram for a mixed system][03]][03]|
-|**`forex` example compiled for Windows**. *We use the MinGW distribution at [Nuwen.net][l2]*|**A virtual machine on a single workstation. Nothing prevents the use of two distinct workstations**. *How to share folders between Host and Guest OS depends on the VM (e.g. [VirtualBox][l1]). The name of the shared folder / network drive (here `E:`) isn't very important.* |
+|**`forex` example compiled for Windows**. *We use the MinGW distribution at [Nuwen.net][l2].*|**A virtual machine on a single workstation. Nothing prevents the use of two distinct workstations**. *How to share folders between Host and Guest OS depends on the VM (e.g. [VirtualBox][l1]). The name of the shared folder / network drive (here `E:`) isn't very important.* |
 
 8. Edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match Metatrader5 data folder (use the command "Open Data Folder" in the Metatrader 5 File menu to discover the correct value):
 
@@ -81,9 +81,9 @@ The general structure of the EA is fixed (see [`template.mq5`](https://github.co
 - the EA is active when a new bar is formed;
 - entry / exit conditions are based on the [Japanese candlesticks](https://en.wikipedia.org/wiki/Candlestick_chart) / [candlestick patterns](https://en.wikipedia.org/wiki/Candlestick_pattern).
 
-Vita actually evolves a population of entry/exit conditions. These conditions are merged with the `template1.mq5` file to produce the actual EA.
+Vita actually evolves a population of entry/exit conditions. These conditions are merged with the `template.mq5` file to produce the actual EA.
 
-In particular (code from `template1.mq5`):
+In particular (code from `template.mq5`):
 
 ```C++
 bool buy_pattern() {return false;}
