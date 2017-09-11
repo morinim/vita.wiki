@@ -81,9 +81,13 @@ The sequence and activity diagram of the forex-engine / driver.py / Metatrader s
 
 ![Sequence diagram for Vita/driver.py/Metatrader][05]
 
-[![State diagram for the driver.py subsystem][07]][07]
-
 [![Activity diagram for Vita and driver.py][06]][06]
+
+Both the `forex` executable and the `driver.py` script keep polling the shared folder till specific files arrive (and remove them as soon as possible). This isn't the most efficient approach but it doesn't require OS-specific libraries and, considering backtesting times, isn't as bad as it seems.
+
+`driver.py` does the dirty coordination job between `forex` and `metatrader` so some more details can be useful:
+
+[![State diagram for the driver.py subsystem][07]][07]
 
 The general structure of the EA is fixed (see [`template.mq5`][template]):
 
