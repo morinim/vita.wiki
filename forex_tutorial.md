@@ -109,7 +109,7 @@ bool buy_pattern() {return false;}
 bool sell_pattern() {return false;}
 ```
 
-is replaced with something like:
+is replaced / filled with something like:
 
 ```C++
 bool buy_pattern()
