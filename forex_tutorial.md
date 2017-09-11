@@ -46,7 +46,7 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
 | **Windows-only** | **Heterogeneous system** |
 |------------------|--------------------------|
 |[![Deployment diagram for a Windows-only system][02]][02]|[![Deployment diagram for a mixed system][03]][03]|
-|**`forex` example compiled for Windows**. *We use the MinGW distribution at [Nuwen.net][l2].*|**A virtual machine on a single workstation. Nothing prevents the use of two distinct workstations**. *How to share folders between Host and Guest OS depends on the VM (e.g. [VirtualBox][l1]). The name of the shared folder / network drive (here `E:`) isn't very important.* |
+|**`forex` example compiled for Windows**. *We use the MinGW distribution at [Nuwen.net][nuwen].*|**A virtual machine on a single workstation. Nothing prevents the use of two distinct workstations**. *How to share folders between Host and Guest OS depends on the VM (e.g. [VirtualBox][shared_folders]). The name of the shared folder / network drive (here `E:`) isn't very important.* |
 
 8. Edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match Metatrader5 data folder (use the command "Open Data Folder" in the Metatrader 5 File menu to discover the correct value):
 
@@ -71,7 +71,7 @@ The sequence and activity diagram of the forex-engine / driver.py / Metatrader s
 
 ![Activity diagram for Vita and driver.py](img/ad_engine_driver.png)
 
-The general structure of the EA is fixed (see [`template.mq5`](https://github.com/morinim/vita/blob/master/src/examples/forex/template.mq5)):
+The general structure of the EA is fixed (see [`template.mq5`][template]):
 
 - it's based on a [netting system](https://www.mql5.com/en/articles/2299), meaning that you can only have one common position for a symbol at the same time:
   - if there's an open position, executing a deal in the same direction increases the volume of the position;
@@ -111,5 +111,6 @@ bool sell_pattern()
 [02]: img/forex02.png "Deployment diagram for a Windows-only system"
 [03]: img/forex03.png "Deployment diagram for a mixed system"
 [04]: img/forex04.png "Use the 'Open Data Folder' in the Metatrader 5 File menu to discover the current data path"
-[l1]: https://www.google.com/search?q=Share+Folders+between+Host+and+Guest+OS+in+VirtualBox
-[l2]: https://nuwen.net/mingw.html
+[shared_folders]: https://www.google.com/search?q=Share+Folders+between+Host+and+Guest+OS+in+VirtualBox
+[nuwen]: https://nuwen.net/mingw.html
+[template]: https://github.com/morinim/vita/blob/master/src/examples/forex/template.mq5
