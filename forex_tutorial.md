@@ -68,14 +68,14 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
 
 ## Evolutionary process
 
+### Actors
 The general idea follows:
 
-1. Vita manages a population of MQL5 advisors;
-2. when the the fitness of an EA is required, Vita pushes the EA into the shared folder (earlier named `forex_dir`) and enters in a waiting state;
-3. the driver:
-   - polls the shared folder;
-   - pops the EA (when available) and starts the strategy tester;
-   - collects, formats and writes the results of the back-testing in the shared folder.
+* `forex` manages the evolutionary process maintaining a population of expert advisors;
+* fitness evaluation is left to `metatrader`;
+* `driver.py` does the dirty job of coordinating `forex` and `metatrader`.
+
+Both the `forex` executable and the `driver.py` script keep polling the shared folder till specific files arrive (and remove them as soon as possible).
 
 The sequence and activity diagram of the forex-engine / driver.py / Metatrader system follows:
 
@@ -83,19 +83,19 @@ The sequence and activity diagram of the forex-engine / driver.py / Metatrader s
 
 [![Activity diagram for Vita and driver.py][06]][06]
 
-Both the `forex` executable and the `driver.py` script keep polling the shared folder till specific files arrive (and remove them as soon as possible). This isn't the most efficient approach but it doesn't require OS-specific libraries and, considering backtesting times, isn't as bad as it seems.
+Polling isn't the most efficient approach but it doesn't require OS-specific libraries and, considering backtesting times, it isn't as bad as it seems.
 
-`driver.py` does the dirty coordination job between `forex` and `metatrader` so some more details can be useful:
+The state diagram of the `driver.py` subsystem has some more details:
 
 [![State diagram for the driver.py subsystem][07]][07]
+
+### Structure of an expert advisor
 
 The general structure of the EA is fixed (see [`template.mq5`][template]):
 
 - it's based on a [netting system](https://www.mql5.com/en/articles/2299), meaning that you can only have one common position for a symbol at the same time:
-  - if there's an open position, executing a deal in the same direction increases the volume of the position;
-  - if a deal is executed in the opposite direction, the volume of the existing position can be decreased.
-
-    The position can be closed (when the deal volume is equal to the position volume) or reversed (if the volume of the opposite deal is greater than the current position);
+- if there's an open position, executing a deal in the same direction increases the volume of the position;
+- if a deal is executed in the opposite direction, the volume of the existing position can be decreased. The position can be closed (when the deal volume is equal to the position volume) or reversed (if the volume of the opposite deal is greater than the current position);
 - the EA is active when a new bar is formed;
 - entry / exit conditions are based on the [Japanese candlesticks](https://en.wikipedia.org/wiki/Candlestick_chart) / [candlestick patterns](https://en.wikipedia.org/wiki/Candlestick_pattern).
 
