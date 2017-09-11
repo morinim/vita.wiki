@@ -29,15 +29,16 @@ Creating object file for ...
 ...
 ```
 
-At the end of a successful compilation process we need to group the core files in an *ad-hoc* directory (e.g. `forex_dir`):
+At the end of a successful compilation process we need to group the core files in an *ad-hoc* directory (e.g. `forex_dir`). You can do the GUI or the command line:
 
-| **Windows**                                    | **Linux**                                    |
-|------------------------------------------------|----------------------------------------------|
-|3. `mkdir c:\forex_dir`                         | 3. `mkdir ~/forex_dir`                       |
-|4. `copy build\forex c:\forex_dir`              | 4. `cp build/forex ~/forex_dir`              |
-|5. `copy examples\forex\driver.py c:\forex_dir` | 5. `cp examples/forex/driver.py ~/forex_dir` |
-|6. `copy examples\forex\forex.xml c:\forex_dir` | 6. `cp examples/forex/forex.xml ~/forex_dir` |
-|7. `copy examples\forex\gpea.ini c:\forex_dir`  | 7. `cp examples/forex/gpea.ini ~/forex_dir`  |
+| **Windows**                                       | **Linux**                                        |
+|---------------------------------------------------|--------------------------------------------------|
+|3. `mkdir c:\forex_dir`                            | 3. `mkdir ~/forex_dir`                           |
+|4. `copy build\forex c:\forex_dir`                 | 4. `cp build/forex ~/forex_dir`                  |
+|5. `copy examples\forex\driver.py c:\forex_dir`    | 5. `cp examples/forex/driver.py ~/forex_dir`     |
+|6. `copy examples\forex\forex.xml c:\forex_dir`    | 6. `cp examples/forex/forex.xml ~/forex_dir`     |
+|7. `copy examples\forex\gpea.ini c:\forex_dir`     | 7. `cp examples/forex/gpea.ini ~/forex_dir`      |
+|8. `copy examples\forex\template.mq5 c:\forex_dir` | 8. `cp examples/forex/template5.mq5 ~/forex_dir` |
 
 ![Core files of the example: forex, driver.py, forex.xml, gpea.ini][01]
 
@@ -46,9 +47,9 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
 | **Windows-only** | **Heterogeneous system** |
 |------------------|--------------------------|
 |[![Deployment diagram for a Windows-only system][02]][02]|[![Deployment diagram for a mixed system][03]][03]|
-|**`forex` example compiled for Windows**. *We use the MinGW distribution at [Nuwen.net][nuwen].*|**A virtual machine on a single workstation. Nothing prevents the use of two distinct workstations**. *How to share folders between Host and Guest OS depends on the VM (e.g. [VirtualBox][shared_folders]). The name of the shared folder / network drive (here `E:`) isn't very important.* |
+|**`forex` example compiled for Windows**. *We use the MinGW distribution at [Nuwen.net][nuwen].*|**A virtual machine on a single workstation.** *- Nothing prevents the use of two distinct workstations. - How to share folders between Host and Guest OS depends on the VM (e.g. [VirtualBox][shared_folders]). - The name of the shared folder / network drive (here `E:`) isn't very important.* |
 
-8. Edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match Metatrader5 data folder (use the command "Open Data Folder" in the Metatrader 5 File menu to discover the correct value):
+9. Edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match Metatrader5 data folder (use the command "Open Data Folder" in the Metatrader 5 File menu to discover the correct value):
 
    ![Open Data Folder in Metatrader5][04]
 
