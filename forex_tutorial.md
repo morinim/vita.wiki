@@ -68,7 +68,7 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
 
 If you want to stop the system getting the partial results:
 - press `.` to shutdown `forex` (it may require some time) and
-- <key>CTRL</key> + <key>C</key> to halt `driver.py`
+- `CTRL + C` to halt `driver.py`
 
 ## Evolutionary process
 
