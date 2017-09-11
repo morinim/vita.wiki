@@ -122,7 +122,7 @@ bool sell_pattern()
 [01]: img/forex01.png "Component diagram of vita-core"
 [02]: img/forex02.png "Deployment diagram for a Windows-only system"
 [03]: img/forex03.png "Deployment diagram for a mixed system"
-[04]: img/forex04.png "Use the 'Open Data Folder' in the Metatrader 5 File menu to discover the current data path"
+[04]: img/forex04.png "Use the 'Open Data Folder' in the Metatrader 5 File menu to discover the right data path"
 [shared_folders]: https://www.google.com/search?q=Share+Folders+between+Host+and+Guest+OS+in+VirtualBox
 [nuwen]: https://nuwen.net/mingw.html
 [template]: https://github.com/morinim/vita/blob/master/src/examples/forex/template.mq5
