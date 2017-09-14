@@ -23,6 +23,7 @@ There're many possibilities:
    ```Shell
    cd c:\vita\src
    md build
+   cd build
    cmake -G "MinGW Makefiles" ..
    ```
 
