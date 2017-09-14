@@ -27,7 +27,7 @@ There're many possibilities:
    cmake -G "MinGW Makefiles" ..
    ```
 
-   The default generator for Windows seems to be set to `NMake`. The `"MinGW Makefiles"` generator produces makefiles that use `cmd.exe` as shell. They do not require *msys* or a *Unix shell*.
+   The default generator for Windows seems to be set to `NMake`. The `"MinGW Makefiles"` generator produces makefiles that use `cmd.exe` as shell. They do not require *msys* or a Unix shell.
 
 [1]: https://nuwen.net/mingw.html
 [2]: https://cmake.org/download/
