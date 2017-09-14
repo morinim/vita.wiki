@@ -4,7 +4,7 @@
 
 There're many possibilities:
 
-- [MinGW + CMake][mingw-and-cmake]
+- [MinGW + CMake][#mingw-and-cmake]
 - MinGW + MSYS2
 - Visual Studio + CMake
 - MinGW + Windows Subsystem for Linux
