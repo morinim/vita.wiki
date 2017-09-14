@@ -11,8 +11,6 @@ There're many possibilities:
 
 ## MinGW and CMake
 
-You can use the MinGW distribution available at [Nuwen][3]: it's easy to install and up to date. Indeed any other recent distribution is a valid option.
-
 1. Download the full distribution (including `git`) of [MinGW available at nuwens.net][1]. This distribution is easy to install and always up to date but any other recent distribution is a valid option. Install MinGW in a non-system folder (e.g. `C:\MinGW\`).
 3. Download and install [CMake][2] (select the checkbox to add CMake to the system path).
 4. Clone Vita:
