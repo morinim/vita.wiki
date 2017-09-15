@@ -6,7 +6,7 @@ There're many possibilities:
 
 - [MinGW + CMake](#mingw-and-cmake)
 - [MinGW + MSYS2](#mingw-and-msys2)
-- [MinGW + Windows Subsystem for Linux](#mingw-and-windows-subsystem-for-linux)
+- [Windows Subsystem for Linux](#windows-subsystem-for-linux)
 - Visual Studio + CMake
 
 ### Notes
@@ -39,14 +39,27 @@ It can be done (it was the old building environment for Windows) but, at the mom
 
 If you're [experiencing long delays][4] after the `make` command, try `make -r` (avoid implicit rules).
 
-## MinGW and Windows Subsystem for Linux
+## Windows Subsystem for Linux
 
 **This requires Windows 10**
 
 1. [Install][3] the Windows Subsystem for Linux. Choose the Ubuntu distribution and install only the command-line.
-2. [Download][1] the full distribution (including `git`) of MinGW .
-   Install MinGW in a non-system folder (e.g. `C:\MinGW\`).
-3. Make what you need (e.g. ```make forex``` or ```make tests```).
+2. Update your WSL environment to make sure it's pointing to the latest catalog of software:
+   ```Shell
+    sudo apt update
+    sudo apt upgrade
+    ```
+3. Install the developer tools:
+   ```Shell
+   sudo apt install build-essential g++ python-dev autotools-dev libicu-dev libbz2-dev
+   sudo apt install libboost-all-dev
+   sudo apt install git
+   ```
+   possibly also
+   ```Shell
+   sudo apt install cmake
+   ```
+4. Make what you need (e.g. ```make forex``` or ```make tests```).
 
 [1]: https://nuwen.net/mingw.html
 [2]: https://cmake.org/download/
