@@ -26,7 +26,7 @@ This is the way we build and test the framework under Windows.
 5. Run CMake:
    ```Shell
    cd c:\vita\src
-   md build
+   mkdir build
    cd build
    cmake -G "MinGW Makefiles" ..
    ```
@@ -56,7 +56,7 @@ If you're [experiencing long delays][4] after the `make` command, try `make -r` 
    sudo apt install libboost-all-dev
    sudo apt install git
    ```
-   possibly also
+   possibly also:
    ```Shell
    sudo apt install cmake
    ```
