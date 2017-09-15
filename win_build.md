@@ -5,14 +5,17 @@
 There're many possibilities:
 
 - [MinGW + CMake](#mingw-and-cmake)
-- MinGW + MSYS2
-- Visual Studio + CMake
+- [MinGW + MSYS2](#mingw-and-msys2)
 - MinGW + Windows Subsystem for Linux
+- Visual Studio + CMake
+
+### Notes
+- We're using the distribution of MinGW available at *nuwens.net* because it's easy to install and always up to date.
+  It's not mandatory: any **recent** distribution should be a valid option.
 
 ## MinGW and CMake
 
-1. [Download][1] the full distribution (including `git`) of MinGW available at *nuwens.net*. This distribution is easy to install and always up to date but any other recent distribution is a valid option.
-
+1. [Download][1] the full distribution (including `git`) of MinGW .
    Install MinGW in a non-system folder (e.g. `C:\MinGW\`).
 3. Download and install [CMake][2] (when asked select the checkbox to add CMake to the system path).
 4. Clone Vita:
@@ -26,8 +29,17 @@ There're many possibilities:
    cd build
    cmake -G "MinGW Makefiles" ..
    ```
+   The default generator for Windows is set to `NMake`. The `"MinGW Makefiles"` generator produces makefiles that use `cmd.exe` as shell. They don't require a Unix shell.
+6. Make what you need (e.g. ```make forex```) or make all (just ```make```).
 
-   The default generator for Windows seems to be set to `NMake`. The `"MinGW Makefiles"` generator produces makefiles that use `cmd.exe` as shell. They do not require *msys* or a Unix shell.
+## MinGW and MSYS2
+
+1. [Download][1] the full distribution (including `git`) of MinGW.
+   Install MinGW in a non-system folder (e.g. `C:\MinGW\`).
+2.
+
+With MinGW, if you're [experiencing long delays](http://stackoverflow.com/q/8571657/3235496) after the `make` command, try `make -r` (avoid implicit rules).
+
 
 [1]: https://nuwen.net/mingw.html
 [2]: https://cmake.org/download/
