@@ -20,11 +20,11 @@ This is the way we build and test the framework under Windows.
    Install MinGW in a non-system folder (e.g. `C:\MinGW\`).
 3. Download and install [CMake][2] (when asked select the checkbox to add CMake to the system path).
 4. Clone Vita:
-   ```Shell
+   ```PowerShell
    git clone https://github.com/morinim/vita.git
    ```
 5. Run CMake:
-   ```Shell
+   ```PowerShell
    cd c:\vita\src
    mkdir build
    cd build
