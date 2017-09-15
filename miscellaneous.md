@@ -53,13 +53,11 @@ Use
 gitk filename
 ```
 
-or
+or, to follow *filename* past renames:
 
 ```Shell
 gitk --follow filename
 ```
-to follow filename past renames.
-
 Since `gitk` isn't part of the basic git package, you can also consider:
 
 ```Shell
