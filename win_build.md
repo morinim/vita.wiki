@@ -51,7 +51,8 @@ If you're [experiencing long delays][4] after the `make` command, try `make -r` 
     ```
 3. Install the developer tools:
    ```Shell
-   sudo apt install build-essential g++ python-dev autotools-dev libicu-dev libbz2-dev
+   sudo apt install build-essential g++ python-dev autotools-dev
+   sudo apt install libicu-dev
    sudo apt install libboost-all-dev
    sudo apt install git
    ```
