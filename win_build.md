@@ -6,7 +6,7 @@ There're many possibilities:
 
 - [MinGW + CMake](#mingw-and-cmake)
 - [MinGW + MSYS2](#mingw-and-msys2)
-- MinGW + Windows Subsystem for Linux
+- [MinGW + Windows Subsystem for Linux](#mingw-and-windows-subsystem-for-linux)
 - Visual Studio + CMake
 
 ### Notes
@@ -37,8 +37,18 @@ This is the way we build and test the framework under Windows.
 
 It can be done (it was the old building environment for Windows) but, at the moment, it's not documented.
 
-If you're [experiencing long delays](http://stackoverflow.com/q/8571657/3235496) after the `make` command, try `make -r` (avoid implicit rules).
+If you're [experiencing long delays][4] after the `make` command, try `make -r` (avoid implicit rules).
 
+## MinGW and Windows Subsystem for Linux
+
+This requires Windows 10
+
+1. [Install][3] the Windows Subsystem for Linux. Choose the Ubuntu distribution and install just the command-line).
+2. [Download][1] the full distribution (including `git`) of MinGW .
+   Install MinGW in a non-system folder (e.g. `C:\MinGW\`).
+3. Make what you need (e.g. ```make forex``` or ```make tests```).
 
 [1]: https://nuwen.net/mingw.html
 [2]: https://cmake.org/download/
+[3]: https://msdn.microsoft.com/commandline/wsl/install_guide
+[4]: http://stackoverflow.com/q/8571657/3235496
