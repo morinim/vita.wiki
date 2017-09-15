@@ -10,10 +10,11 @@ There're many possibilities:
 - Visual Studio + CMake
 
 ### Notes
-- We're using the distribution of MinGW available at *nuwens.net* because it's easy to install and always up to date.
-  It's not mandatory: any **recent** distribution should be a valid option.
+- The MinGW distribution available at *nuwens.net* is the suggested one because it's easy to install and always up to date. It's not mandatory: any **recent** distribution *should* be enough.
 
 ## MinGW and CMake
+
+This is the way we build and test the framework under Windows.
 
 1. [Download][1] the full distribution (including `git`) of MinGW .
    Install MinGW in a non-system folder (e.g. `C:\MinGW\`).
@@ -34,11 +35,9 @@ There're many possibilities:
 
 ## MinGW and MSYS2
 
-1. [Download][1] the full distribution (including `git`) of MinGW.
-   Install MinGW in a non-system folder (e.g. `C:\MinGW\`).
-2.
+It can be done (it was the old building environment for Windows) but, at the moment, it's not documented.
 
-With MinGW, if you're [experiencing long delays](http://stackoverflow.com/q/8571657/3235496) after the `make` command, try `make -r` (avoid implicit rules).
+If you're [experiencing long delays](http://stackoverflow.com/q/8571657/3235496) after the `make` command, try `make -r` (avoid implicit rules).
 
 
 [1]: https://nuwen.net/mingw.html
