@@ -45,6 +45,29 @@ When you're finished using the `git bisect` command in a repository, you can use
 
 (as a reference the same procedure is described by [Martin Geisler on Stackoverflow](http://stackoverflow.com/users/110204/martin-geisler) for `hg`)
 
+# View the change history of a file
+
+Use
+
+```Shell
+gitk filename
+```
+
+or
+
+```Shell
+gitk --follow filename
+```
+to follow filename past renames.
+
+Since `gitk` isn't part of the basic git package, you can also consider:
+
+```Shell
+git log -p filename
+```
+
+The `-p` option let git generate the patches for each log entry.
+
 # How to use static analysis tools
 
 ## Cppcheck
