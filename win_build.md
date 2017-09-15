@@ -43,7 +43,7 @@ If you're [experiencing long delays][4] after the `make` command, try `make -r` 
 
 **This requires Windows 10**
 
-1. [Install][3] the Windows Subsystem for Linux. Choose the Ubuntu distribution and install just the command-line).
+1. [Install][3] the Windows Subsystem for Linux. Choose the Ubuntu distribution and install only the command-line.
 2. [Download][1] the full distribution (including `git`) of MinGW .
    Install MinGW in a non-system folder (e.g. `C:\MinGW\`).
 3. Make what you need (e.g. ```make forex``` or ```make tests```).
