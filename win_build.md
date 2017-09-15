@@ -61,6 +61,10 @@ If you're [experiencing long delays][4] after the `make` command, try `make -r` 
    ```Shell
    sudo apt install cmake
    ```
+4. Clone Vita:
+   ```Shell
+   git clone https://github.com/morinim/vita.git
+   ```
 4. Make what you need (e.g. ```make forex``` or ```make tests```).
 
 [1]: https://nuwen.net/mingw.html
