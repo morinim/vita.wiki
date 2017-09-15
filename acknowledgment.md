@@ -15,4 +15,5 @@
   * [Boost C++ libraries](http://www.boost.org/).
   * [Clipo](http://code.google.com/p/clipo/) - Jean-Daniel Michaud.
   * [MurmurHash](http://code.google.com/p/smhasher/) - Austin Appleby.
+  * [TinyXML2](http://www.grinninglizard.com/tinyxml2/) - Lee Thomason.
   * [Variadic variant](https://github.com/kmicklas/variadic-variant) - Kenneth Micklas
