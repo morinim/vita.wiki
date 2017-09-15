@@ -42,7 +42,7 @@ If you're [experiencing long delays][4] after the `make` command, try `make -r` 
 ## Windows Subsystem for Linux
 *Thanks to Paolo Ucchino for advising and experimenting this environment*
 
-**This requires Windows 10**.
+**Requires Windows 10**
 
 1. [Install][3] the Windows Subsystem for Linux. Choose the Ubuntu distribution and install only the command-line.
 2. Update your WSL environment to make sure it's pointing to the latest catalog of software:
