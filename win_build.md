@@ -7,7 +7,7 @@ There're many possibilities:
 - [MinGW + CMake](#mingw-and-cmake)
 - [MinGW + MSYS2](#mingw-and-msys2)
 - [Windows Subsystem for Linux](#windows-subsystem-for-linux)
-- Visual Studio + CMake
+- Visual Studio + CMake (TODO)
 
 ### Notes
 - The MinGW distribution available at *nuwens.net* is the suggested one because it's easy to install and always up to date. It's not mandatory: any **recent** distribution *should* be enough.
