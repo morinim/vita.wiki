@@ -37,7 +37,7 @@ This is the way we build and test the framework under Windows.
 
 It can be done (it was the old building environment for Windows) but, at the moment, it's not documented.
 
-If you're [experiencing long delays][4] after the `make` command, try `make -r` (avoid implicit rules).
+If you're [experiencing long delays][4] after the `make` command, try `make -r` (avoids implicit rules).
 
 ## Windows Subsystem for Linux
 *Thanks to Paolo Ucchino for advising and experimenting this environment*
