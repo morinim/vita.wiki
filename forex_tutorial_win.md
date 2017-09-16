@@ -13,6 +13,6 @@
   C:\Users\{user}\AppData\Local\Lxss\home\{username}\gp\test\vita\
   ```
 
-  (**thanks to Paolo Ucchino for discovering this issue**)
+  (*thanks to Paolo Ucchino for discovering this issue*)
 
 [1]: win_build
