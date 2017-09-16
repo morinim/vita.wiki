@@ -33,7 +33,7 @@ Creating object file for ...
 ...
 ```
 
-Take a look at the [specific walkthrough][win_build] for Windows.
+With windows take a look at the [specific walkthrough][win_build].
 
 At the end of a successful compilation process we need to group the core files in an *ad-hoc* directory (e.g. `forex_dir`).
 
@@ -55,7 +55,7 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
 | **Windows-only** | **Heterogeneous system** |
 |------------------|--------------------------|
 |[![Deployment diagram for a Windows-only system][02]][02]|[![Deployment diagram for a mixed system][03]][03]|
-|**`forex` example compiled for Windows**. *We use the MinGW distribution at [Nuwen.net][nuwen].*|**A virtual machine on a single workstation.** *Nothing prevents the use of two distinct workstations. How to share folders between Host and Guest OS depends on the VM (e.g. [VirtualBox][shared_folders]). The name of the shared folder / network drive (here `E:`) isn't very important.* |
+|**`forex` example compiled for Windows**. *Further details [here][win_remark].*|**A virtual machine on a single workstation.** *Nothing prevents the use of two distinct workstations. How to share folders between Host and Guest OS depends on the VM (e.g. [VirtualBox][shared_folders]). The name of the shared folder / network drive (here `E:`) isn't very important.* |
 
 9. Edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match Metatrader5 data folder (use the command "Open Data Folder" in the Metatrader 5 File menu to discover the correct value):
 
@@ -143,6 +143,6 @@ bool sell_pattern()
 [06]: img/forex06.png "Activity diagram of vita-forex subsystem"
 [07]: img/forex07.png "State diagram for the driver.py subsystem"
 [shared_folders]: https://www.google.com/search?q=Share+Folders+between+Host+and+Guest+OS+in+VirtualBox
-[nuwen]: https://nuwen.net/mingw.html
 [template]: https://github.com/morinim/vita/blob/master/src/examples/forex/template.mq5
 [win_build]: win_build
+[win_remark]: forex_tutorial_win
