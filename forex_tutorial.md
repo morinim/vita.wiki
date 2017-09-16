@@ -19,8 +19,12 @@ Besides the Vita framework we need two additional programs:
 
 ## How to build and run the example
 
+With a Unix operating system 
+
 1. `cd src`
 2. `make forex`
+
+should be enough:
 
 ```shell
 Building: release
@@ -28,6 +32,8 @@ Using: g++
 Creating object file for ...
 ...
 ```
+
+Take a look at the [specific walkthrough][win_build] for Windows.
 
 At the end of a successful compilation process we need to group the core files in an *ad-hoc* directory (e.g. `forex_dir`).
 
