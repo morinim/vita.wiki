@@ -145,3 +145,4 @@ bool sell_pattern()
 [shared_folders]: https://www.google.com/search?q=Share+Folders+between+Host+and+Guest+OS+in+VirtualBox
 [nuwen]: https://nuwen.net/mingw.html
 [template]: https://github.com/morinim/vita/blob/master/src/examples/forex/template.mq5
+[win_build]: win_build
