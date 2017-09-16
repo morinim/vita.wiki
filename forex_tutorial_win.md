@@ -1,7 +1,7 @@
 # Scattered remarks for Windows-only environment
 
 - For details about building source code under Windows read the [specific walkthrough][1]
-- If you choose the *Windows Subsystem for Linux* approach put the shared folderoutside the Ubuntu (or other guest OS) filesystem root directory. I.e. use:
+- If you choose the *Windows Subsystem for Linux* approach put the shared folder outside the Ubuntu (or other guest OS) filesystem root directory. I.e. use:
 
   ```Shell
   c:\gp\test\vita\
