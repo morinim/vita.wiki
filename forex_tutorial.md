@@ -146,7 +146,7 @@ The `OnDeinit()` function in the [`template.mq5`][template] file is responsible 
 3. `STAT_LONG_TRADES`: long trades
 4. `STAT_BALANCE_DDREL_PERCENT`: maximum balance drawdown as a percentage
 
-that are used by the engine to calculate a fitness value.
+These values are used by the GP-engine to calculate the fitness value.
 
 [01]: img/forex01.png "Component diagram of vita-core"
 [02]: img/forex02.png "Deployment diagram for a Windows-only system"
