@@ -63,7 +63,9 @@ If you're [experiencing long delays][4] after the `make` command, try `make -r` 
    ```Shell
    git clone https://github.com/morinim/vita.git
    ```
-4. Make what you need (e.g. ```make forex``` or ```make tests```).
+4. Make what you need (e.g. `make forex` or `make sr`).
+
+**NOTE**: testing code (`make test/*` / `make tests`) requires a recent version of the Boost Test Framework (at least v1.6x supporting the new `BOOST_TEST` generic assertion). This isn't an issue for the final users and it's of interest to developers of the framework.
 
 [1]: https://nuwen.net/mingw.html
 [2]: https://cmake.org/download/
