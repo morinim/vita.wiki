@@ -42,6 +42,7 @@ It's easily done through the GUI or the command line:
 | `copy examples\forex\forex.xml c:\forex_dir`    | `cp examples/forex/forex.xml ~/forex_dir`     |
 | `copy examples\forex\gpea.ini c:\forex_dir`     | `cp examples/forex/gpea.ini ~/forex_dir`      |
 | `copy examples\forex\template.mq5 c:\forex_dir` | `cp examples/forex/template5.mq5 ~/forex_dir` |
+Note that, depending on the build system, the `forex` executable is in the `build/examples/` directory (`cmake`) or in the `build/` directory (`make`).
 
 Since Metatrader5 is a Windows program, we have different deployment for Windows-only vs heterogeneous systems:
 
