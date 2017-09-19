@@ -21,8 +21,10 @@ Besides the Vita framework we need two additional programs:
 
 With a Unix operating system 
 
-1. `cd src`
-2. `make forex`
+```Shell
+cd src`
+make forex
+```
 
 should be enough:
 
@@ -41,14 +43,14 @@ At the end of a successful compilation process we need to group the core files i
 
 It's easily done through the GUI or the command line:
 
-| **Windows**                                       | **Linux**                                        |
-|---------------------------------------------------|--------------------------------------------------|
-|3. `mkdir c:\forex_dir`                            | 3. `mkdir ~/forex_dir`                           |
-|4. `copy build\examples\forex.exe c:\forex_dir`    | 4. `cp build/forex ~/forex_dir`                  |
-|5. `copy examples\forex\driver.py c:\forex_dir`    | 5. `cp examples/forex/driver.py ~/forex_dir`     |
-|6. `copy examples\forex\forex.xml c:\forex_dir`    | 6. `cp examples/forex/forex.xml ~/forex_dir`     |
-|7. `copy examples\forex\gpea.ini c:\forex_dir`     | 7. `cp examples/forex/gpea.ini ~/forex_dir`      |
-|8. `copy examples\forex\template.mq5 c:\forex_dir` | 8. `cp examples/forex/template5.mq5 ~/forex_dir` |
+| **Windows**                                     | **Linux**                                     |
+|-------------------------------------------------|-----------------------------------------------|
+| `mkdir c:\forex_dir`                            | `mkdir ~/forex_dir`                           |
+| `copy build\examples\forex.exe c:\forex_dir`    | `cp build/forex ~/forex_dir`                  |
+| `copy examples\forex\driver.py c:\forex_dir`    | `cp examples/forex/driver.py ~/forex_dir`     |
+| `copy examples\forex\forex.xml c:\forex_dir`    | `cp examples/forex/forex.xml ~/forex_dir`     |
+| `copy examples\forex\gpea.ini c:\forex_dir`     | `cp examples/forex/gpea.ini ~/forex_dir`      |
+| `copy examples\forex\template.mq5 c:\forex_dir` | `cp examples/forex/template5.mq5 ~/forex_dir` |
 
 Since Metatrader5 is a Windows program, we have different deployment for Windows-only vs heterogeneous systems:
 
@@ -57,20 +59,22 @@ Since Metatrader5 is a Windows program, we have different deployment for Windows
 |[![Deployment diagram for a Windows-only system][02]][02]|[![Deployment diagram for a mixed system][03]][03]|
 |**`forex` example compiled for Windows**. *Further details [here][win_remark].*|**A virtual machine on a single workstation.** *Nothing prevents the use of two distinct workstations. How to share folders between Host and Guest OS depends on the VM (e.g. [VirtualBox][shared_folders]). The name of the shared folder / network drive (here `E:`) isn't very important.* |
 
-9. Edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match Metatrader5 data folder (use the command "Open Data Folder" in the Metatrader 5 File menu to discover the correct value):
+Edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match Metatrader5 data folder (use the command "Open Data Folder" in the Metatrader 5 File menu to discover the correct value):
 
-   ![Open Data Folder in Metatrader5][04]
+![Open Data Folder in Metatrader5][04]
 
-   If Metatrader5 is installed in the default path this is enough (otherwise also check `metaeditor` and `terminal` path).
-10. To start the evolutionary process launch (in this order):
-    1. `driver.py`
-    2. `forex`
+If Metatrader5 is installed in the default path this is enough (otherwise also check `metaeditor` and `terminal` path).
 
-    Please note that:
+To start the evolutionary process launch (in this order):
 
-    | **Windows** | **Heterogeneous system** |
-    |-------------|--------------------------|
-    |Both `driver.py` and `forex` run on Windows.|`driver.py` runs on Windows, `forex` is on the host operating system.|
+1. `driver.py`
+2. `forex`
+
+Please note that:
+
+| **Windows** | **Heterogeneous system** |
+|-------------|--------------------------|
+|Both `driver.py` and `forex` run on Windows.|`driver.py` runs on Windows, `forex` is on the host operating system.|
 
 If you want to stop the system getting the partial results:
 - press `.` to shutdown `forex` (it may require some time) and
