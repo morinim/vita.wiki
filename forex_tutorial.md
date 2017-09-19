@@ -137,6 +137,18 @@ You can change / adapt the template file to your needs but:
 - do not touch the `buy_pattern()` / `sell_pattern()` functions;
 - use them somewhere!
 
+### Output of an Expert Advisor
+
+After the testing is over, different parameters of the trading results statistics are calculated. The values of the parameters can be obtained using the TesterStatistics() function, by specifying the parameter ID from the ENUM_STATISTICS enumeration.
+
+The `OnDeinit()` function in the [`template.mq5`][template] file is responsible for creating the `result.txt` output file. Each line of this file contains various statistics (see [Testing Statistics][statistics] for further details):
+
+1. `STAT_PROFIT`: net profit after testing
+2. `STAT_SHORT_TRADES`: short trades
+3. `STAT_LONG_TRADES`: long trades
+4. `STAT_BALANCE_DDREL_PERCENT`: maximum balance drawdown as a percentage
+
+that are used by the engine to calculate a fitness value.
 
 [01]: img/forex01.png "Component diagram of vita-core"
 [02]: img/forex02.png "Deployment diagram for a Windows-only system"
@@ -146,6 +158,7 @@ You can change / adapt the template file to your needs but:
 [06]: img/forex06.png "Activity diagram of vita-forex subsystem"
 [07]: img/forex07.png "State diagram for the driver.py subsystem"
 [shared_folders]: https://www.google.com/search?q=Share+Folders+between+Host+and+Guest+OS+in+VirtualBox
+[statistics]: https://www.mql5.com/en/docs/constants/environment_state/statistics
 [template]: https://github.com/morinim/vita/blob/master/src/examples/forex/template.mq5
 [win_build]: win_build
 [win_remark]: forex_tutorial_win
