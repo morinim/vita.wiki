@@ -33,7 +33,7 @@ Creating object file for ...
 ...
 ```
 
-With windows take a look at the [specific walkthrough][win_build].
+With Windows take a look at the [specific walkthrough][win_build].
 
 At the end of a successful compilation process we need to group the core files in an *ad-hoc* directory (e.g. `forex_dir`).
 
