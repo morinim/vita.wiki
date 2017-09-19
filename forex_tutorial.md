@@ -101,7 +101,7 @@ The state diagram of the `driver.py` subsystem has some more details:
 
 ### Structure of an expert advisor
 
-The general structure of the EA is fixed (see [`template.mq5`][template]):
+The general structure of the EA is contained in the [`template.mq5`][template] file:
 
 - it's based on a [netting system](https://www.mql5.com/en/articles/2299), meaning that you can only have one common position for a symbol at the same time:
 - if there's an open position, executing a deal in the same direction increases the volume of the position;
@@ -134,6 +134,12 @@ bool sell_pattern()
   return white_candle(0,2) && long_white_candle(1,2);
 }
 ```
+
+You can change / adapt the template file to your needs but:
+
+- do not touch the `buy_pattern()` / `sell_pattern()` functions;
+- use them somewhere!
+
 
 [01]: img/forex01.png "Component diagram of vita-core"
 [02]: img/forex02.png "Deployment diagram for a Windows-only system"
