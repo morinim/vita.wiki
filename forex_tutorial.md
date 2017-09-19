@@ -44,7 +44,7 @@ It's easily done through the GUI or the command line:
 | **Windows**                                       | **Linux**                                        |
 |---------------------------------------------------|--------------------------------------------------|
 |3. `mkdir c:\forex_dir`                            | 3. `mkdir ~/forex_dir`                           |
-|4. `copy build\forex c:\forex_dir`                 | 4. `cp build/forex ~/forex_dir`                  |
+|4. `copy build\examples\forex.exe c:\forex_dir`    | 4. `cp build/forex ~/forex_dir`                  |
 |5. `copy examples\forex\driver.py c:\forex_dir`    | 5. `cp examples/forex/driver.py ~/forex_dir`     |
 |6. `copy examples\forex\forex.xml c:\forex_dir`    | 6. `cp examples/forex/forex.xml ~/forex_dir`     |
 |7. `copy examples\forex\gpea.ini c:\forex_dir`     | 7. `cp examples/forex/gpea.ini ~/forex_dir`      |
