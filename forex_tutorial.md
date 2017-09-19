@@ -26,16 +26,7 @@ cd src
 make forex
 ```
 
-should be enough:
-
-```shell
-Building: release
-Using: g++
-Creating object file for ...
-...
-```
-
-With Windows take a look at the [specific walkthrough][win_build].
+should be enough. With Windows take a look at the [specific walkthrough][win_build].
 
 At the end of a successful compilation process we need to group the core files in an *ad-hoc* directory (e.g. `forex_dir`).
 
