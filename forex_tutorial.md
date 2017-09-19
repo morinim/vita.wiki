@@ -139,8 +139,6 @@ You can change / adapt the template file to your needs but:
 
 ### Output of an Expert Advisor
 
-After the testing is over, different parameters of the trading results statistics are calculated. The values of the parameters can be obtained using the TesterStatistics() function, by specifying the parameter ID from the ENUM_STATISTICS enumeration.
-
 The `OnDeinit()` function in the [`template.mq5`][template] file is responsible for creating the `result.txt` output file. Each line of this file contains various statistics (see [Testing Statistics][statistics] for further details):
 
 1. `STAT_PROFIT`: net profit after testing
