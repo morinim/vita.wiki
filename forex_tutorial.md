@@ -22,7 +22,7 @@ Besides the Vita framework we need two additional programs:
 With a Unix operating system 
 
 ```Shell
-cd src`
+cd src
 make forex
 ```
 
