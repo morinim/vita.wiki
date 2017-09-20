@@ -141,12 +141,23 @@ You can change / adapt the template file to your needs but:
 
 The `OnDeinit()` function in the [`template.mq5`][template] file is responsible for creating the `result.txt` output file. Each line of this file contains various statistics (see [Testing Statistics][statistics] for further details):
 
-1. `STAT_PROFIT`: net profit after testing
-2. `STAT_SHORT_TRADES`: short trades
-3. `STAT_LONG_TRADES`: long trades
-4. `STAT_BALANCE_DDREL_PERCENT`: maximum balance drawdown as a percentage
+1. net profit after testing (`STAT_PROFIT`)
+2. number of short trades (`STAT_SHORT_TRADES`)
+3. number of long trades (`STAT_LONG_TRADES`)
+4. maximum balance drawdown as a percentage (`STAT_BALANCE_DDREL_PERCENT`)
 
-These values are used by the GP-engine to calculate the fitness value.
+These values are used by the GP-engine to calculate the fitness value (`run()` function inside the [`trade_simulator.cc`][trade_simulator] file):
+
+```C++
+double trade_simulator::run(const vita::team<vita::i_mep> &prg)
+{
+  // ...
+
+  return -std::exp(-profit / 10000.0)
+         - std::max(100.0 - trades, 0.0)
+         - std::max(40.0 - active_symbols, 0.0);
+}
+```
 
 [01]: img/forex01.png "Component diagram of vita-core"
 [02]: img/forex02.png "Deployment diagram for a Windows-only system"
@@ -158,5 +169,6 @@ These values are used by the GP-engine to calculate the fitness value.
 [shared_folders]: https://www.google.com/search?q=Share+Folders+between+Host+and+Guest+OS+in+VirtualBox
 [statistics]: https://www.mql5.com/en/docs/constants/environment_state/statistics
 [template]: https://github.com/morinim/vita/blob/master/src/examples/forex/template.mq5
+[trade_simulator]: https://github.com/morinim/vita/blob/master/src/examples/forex/trade_simulator.cc
 [win_build]: win_build
 [win_remark]: forex_tutorial_win
