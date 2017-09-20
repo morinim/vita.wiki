@@ -146,7 +146,7 @@ The `OnDeinit()` function in the [`template.mq5`][template] file is responsible 
 3. number of long trades (`STAT_LONG_TRADES`)
 4. maximum balance drawdown as a percentage (`STAT_BALANCE_DDREL_PERCENT`)
 
-These values are used by the GP-engine to calculate the fitness value (`run()` function inside the [`trade_simulator.cc`][trade_simulator] file):
+(some of) These values are used by the GP-engine to calculate the fitness value (`run()` function inside the [`trade_simulator.cc`][trade_simulator] file):
 
 ```C++
 double trade_simulator::run(const vita::team<vita::i_mep> &prg)
