@@ -157,6 +157,10 @@ double trade_simulator::run(const vita::team<vita::i_mep> &prg)
 }
 ```
 
+### Overview of the source code
+
+
+
 [01]: img/forex01.png "Component diagram of vita-core"
 [02]: img/forex02.png "Deployment diagram for a Windows-only system"
 [03]: img/forex03.png "Deployment diagram for a mixed system"
