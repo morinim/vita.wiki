@@ -104,9 +104,9 @@ The general structure of the EA is contained in the [`template.mq5`][template] f
 - the EA is active when a new bar is formed;
 - entry / exit conditions are based on the [Japanese candlesticks](https://en.wikipedia.org/wiki/Candlestick_chart) / [candlestick patterns](https://en.wikipedia.org/wiki/Candlestick_pattern).
 
-Vita evolves a population of entry/exit conditions. These conditions are merged with the `template.mq5` file to produce the actual EA.
+Vita evolves a population of entry/exit conditions. These conditions are merged with the [`template.mq5`][template] file to produce the actual EA.
 
-In particular (code from `template.mq5`):
+In particular:
 
 ```C++
 bool buy_pattern() {return false;}
@@ -130,10 +130,10 @@ bool sell_pattern()
 }
 ```
 
-You can change / adapt the template file to your needs but:
+You can change / adapt the template file to your needs but remember:
 
-- do not touch the `buy_pattern()` / `sell_pattern()` functions;
-- use them somewhere!
+- do not touch the `buy_pattern()` / `sell_pattern()` functions: they're placeholder and subject to regular expression replacement;
+- use them somewhere! You can completely change the logic of the expert advisor, nevertheless without calls to `buy_pattern` / `sell_pattern` the entire evolutionary process is meaningless.
 
 ### Output of an Expert Advisor
 
