@@ -34,7 +34,7 @@ At the end of a successful compilation process we need to group the core files i
 
 It's easily done through the GUI or the command line:
 
-| **Windows**                                     | **Linux**                                    |
+| **Windows**                                     | **Unix**                                     |
 |-------------------------------------------------|----------------------------------------------|
 | `mkdir c:\forex_dir`                            | `mkdir ~/forex_dir`                          |
 | `copy build\examples\forex.exe c:\forex_dir`    | `cp build/examples/forex ~/forex_dir`        |
