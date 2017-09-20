@@ -133,7 +133,7 @@ bool sell_pattern()
 You can change / adapt the template file to your needs but remember:
 
 - do not touch the `buy_pattern()` / `sell_pattern()` functions: they're placeholder and subject to regular expression replacement;
-- use them somewhere! You can completely change the logic of the expert advisor, nevertheless without calls to `buy_pattern` / `sell_pattern` the entire evolutionary process is meaningless.
+- use them somewhere! You can completely change the logic of the expert advisor, nevertheless without calls to `buy_pattern()` / `sell_pattern()` the entire evolutionary process is meaningless.
 
 ### Output of an Expert Advisor
 
