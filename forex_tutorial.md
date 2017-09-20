@@ -106,7 +106,7 @@ The general structure of the EA is contained in the [`template.mq5`][template] f
 
 Vita evolves a population of entry/exit conditions. These conditions are merged with the [`template.mq5`][template] file to produce the actual EA.
 
-In particular:
+Specifically:
 
 ```C++
 bool buy_pattern() {return false;}
