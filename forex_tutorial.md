@@ -76,7 +76,7 @@ If you want to stop the system getting the partial results:
 ### Actors
 The general idea follows:
 
-* `forex` manages the evolutionary process maintaining a population of expert advisors;
+* `forex` manages the evolutionary process maintaining a population of EAs;
 * fitness evaluation is left to `metatrader`;
 * `driver.py` does the dirty job of coordinating `forex` and `metatrader`.
 
@@ -94,7 +94,7 @@ The state diagram of the `driver.py` subsystem has some more details:
 
 [![State diagram for the driver.py subsystem][07]][07]
 
-### Structure of an expert advisor
+### Structure of an EA
 
 The general structure of the EA is contained in the [`template.mq5`][template] file:
 
@@ -133,9 +133,9 @@ bool sell_pattern()
 You can change / adapt the template file to your needs but remember:
 
 - do not touch the `buy_pattern()` / `sell_pattern()` functions: they're placeholder and subject to regular expression replacement;
-- use them somewhere! You can completely change the logic of the expert advisor, nevertheless without calls to `buy_pattern()` / `sell_pattern()` the entire evolutionary process is meaningless.
+- use them somewhere! You can completely change the logic of the EA, nevertheless without calls to `buy_pattern()` / `sell_pattern()` the entire evolutionary process is meaningless.
 
-### Output of an Expert Advisor
+### Output of an EA
 
 The `OnDeinit()` function in the [`template.mq5`][template] file is responsible for creating the `result.txt` output file. Each line of this file contains various statistics (see [Testing Statistics][statistics] for further details):
 
