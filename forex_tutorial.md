@@ -34,16 +34,14 @@ At the end of a successful compilation process we need to group the core files i
 
 It's easily done through the GUI or the command line:
 
-| **Windows**                                     | **Linux**                                     |
-|-------------------------------------------------|-----------------------------------------------|
-| `mkdir c:\forex_dir`                            | `mkdir ~/forex_dir`                           |
-| `copy build\examples\forex.exe c:\forex_dir`    | `cp build/forex ~/forex_dir`                  |
-| `copy examples\forex\driver.py c:\forex_dir`    | `cp examples/forex/driver.py ~/forex_dir`     |
-| `copy examples\forex\forex.xml c:\forex_dir`    | `cp examples/forex/forex.xml ~/forex_dir`     |
-| `copy examples\forex\gpea.ini c:\forex_dir`     | `cp examples/forex/gpea.ini ~/forex_dir`      |
-| `copy examples\forex\template.mq5 c:\forex_dir` | `cp examples/forex/template5.mq5 ~/forex_dir` |
-
-Depending on the build system, the `forex` executable could be in the `build/examples/` directory (`cmake`) or in the `build/` directory (`make`).
+| **Windows**                                     | **Linux**                                    |
+|-------------------------------------------------|----------------------------------------------|
+| `mkdir c:\forex_dir`                            | `mkdir ~/forex_dir`                          |
+| `copy build\examples\forex.exe c:\forex_dir`    | `cp build/examples/forex ~/forex_dir`        |
+| `copy examples\forex\driver.py c:\forex_dir`    | `cp examples/forex/driver.py ~/forex_dir`    |
+| `copy examples\forex\forex.xml c:\forex_dir`    | `cp examples/forex/forex.xml ~/forex_dir`    |
+| `copy examples\forex\gpea.ini c:\forex_dir`     | `cp examples/forex/gpea.ini ~/forex_dir`     |
+| `copy examples\forex\template.mq5 c:\forex_dir` | `cp examples/forex/template.mq5 ~/forex_dir` |
 
 Since Metatrader5 is a Windows program, we have different deployment for Windows-only vs heterogeneous systems:
 
