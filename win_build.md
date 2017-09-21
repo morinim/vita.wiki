@@ -35,7 +35,7 @@ This is the way we build and test the framework under Windows.
 
 ## MinGW and MSYS2
 
-It can be done (it was the old building environment for Windows) but, at the moment, it's not documented.
+It can be done (it was the old building environment for Windows) but it's not documented.
 
 If you're [experiencing long delays][4] after the `make` command, try `make -r` (avoids implicit rules).
 
@@ -65,7 +65,7 @@ If you're [experiencing long delays][4] after the `make` command, try `make -r` 
    ```
 4. Make what you need (e.g. `make forex` or `make sr`).
 
-   **NOTE**: testing code needs a recent version of the Boost Test Framework (at least v1.6x supporting the new `BOOST_TEST` generic assertion). At the moment Ubuntu supports a previous version of Boost and you cannot build the tests (`make test/*` / `make tests`) but it's mainly of interest to developers of the framework.
+   **NOTE**: testing code needs a recent version of the Boost Test Framework (at least v1.6x supporting the new `BOOST_TEST` generic assertion) that is not packaged for Ubuntu. So you cannot build the tests (`make test/*` / `make tests`) but it's mainly of concern to the developers of the framework.
 
 [1]: https://nuwen.net/mingw.html
 [2]: https://cmake.org/download/
