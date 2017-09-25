@@ -141,7 +141,7 @@ Since the project was once stored in a Mercurial repository, some developers may
 
 ## Convert Dos to Unix line terminator via Emacs
 
-Since many Vita-developers use Emacs and we prefer the Unix line terminator (`\n`), a useful Emacs command is:
+Since many Vita-developers use Emacs and we prefer the Unix line terminator (`\n`), a useful command to remember is:
 
 ```Emacs
 M-x set-buffer-file-coding-system RET iso-8859-15-unix
