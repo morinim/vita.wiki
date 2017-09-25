@@ -1,5 +1,5 @@
 # Scheduling concurrent jobs for several machines
-*(example from Differential Evolution in Discrete Optimization by Daniel Lichtblau)*
+*(example adapted from Differential Evolution in Discrete Optimization by Daniel Lichtblau)*
 
 ![Scheduling Tasks via Differential Evolution](img/scheduling.png)
 
@@ -25,7 +25,7 @@ int main()
 
   // Problem's parameters.
   for (unsigned i(0); i < n_jobs; ++i)
-    prob.env.sset->insert(vita::ga::parameter(i, -0.5, 23.5));
+    prob.sset.insert(vita::ga::parameter(i, -0.5, 23.5));
 
   return 0;
 }
@@ -150,7 +150,7 @@ int main()
 
   // Problem's parameters.
   for (unsigned i(0); i < n_jobs; ++i)
-    prob.env.sset->insert(vita::ga::parameter(i, -0.5, 23.5));
+    prob.sset.insert(vita::ga::parameter(i, -0.5, 23.5));
 
   vita::ga_search<vita::i_ga, vita::de_es, decltype(&f)> search(prob, &f);
 
