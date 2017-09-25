@@ -146,8 +146,9 @@ Since many Vita-developers use Emacs and we prefer the Unix line terminator (`\n
 ```Emacs
 M-x set-buffer-file-coding-system RET iso-8859-15-unix
 ```
+*(`undecided-unix` is another valid option)*
 
-and now save the file:
+and now save the file with its new buffer coding system:
 
 ```Emacs
 C-x C-s
