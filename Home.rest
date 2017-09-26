@@ -11,7 +11,7 @@ Contributing_   API_               Miscellaneous_
 Insights_
 =============== ================== ====================
 
-|Version|
+|Version|_
 |License|_
 |Travis|
 |CII|_
@@ -43,3 +43,4 @@ Insights_
 .. _Twitter: https://twitter.com/intent/tweet?text=%23Vita+genetic+programming:&url=https%3A%2F%2Fgithub.com%2Fmorinim%2Fvita
 
 .. |Version| image:: https://img.shields.io/github/tag/morinim/vita.svg
+.. _Version: https://github.com/morinim/vita/blob/master/CHANGELOG.md
