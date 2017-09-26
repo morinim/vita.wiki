@@ -1,7 +1,5 @@
 |Logo|
 
-|Twitter|_
-
 =============== ================== ====================
 EVERYONE        USERS              CONTRIBUTORS
 =============== ================== ====================
@@ -38,9 +36,6 @@ Insights_
 .. _License: https://github.com/morinim/vita/blob/master/LICENSE
 
 .. |Travis| image:: https://travis-ci.org/morinim/vita.svg?branch=master
-
-.. |Twitter| image:: https://img.shields.io/twitter/url/https/github.com/morinim/vita.svg?style=social
-.. _Twitter: https://twitter.com/intent/tweet?text=%23Vita+genetic+programming:&url=https%3A%2F%2Fgithub.com%2Fmorinim%2Fvita
 
 .. |Version| image:: https://img.shields.io/github/tag/morinim/vita.svg
 .. _Version: https://github.com/morinim/vita/blob/master/CHANGELOG.md
