@@ -26,13 +26,13 @@ Insights_
 .. _TUTORIALS: tutorials
 
 .. |CII| image:: https://bestpractices.coreinfrastructure.org/projects/1012/badge
-				 :alt: CII Best Practices
+                 :alt: CII Best Practices
 .. _CII: https://bestpractices.coreinfrastructure.org/projects/1012
 
 .. |Logo| image:: img/logo.png
-				  :alt: VITA
-.. |License| image:: https://img.shields.io/github/license/morinim/vita.svg
-					 :alt: MPL v2.0 license
+                  :alt: VITA
+.. |License| image:: https://img.shields.io/badge/license-MPLv2-blue.svg
+                     :alt: MPL v2.0 license
 .. _License: https://github.com/morinim/vita/blob/master/LICENSE
 
 .. |Travis| image:: https://travis-ci.org/morinim/vita.svg?branch=master
