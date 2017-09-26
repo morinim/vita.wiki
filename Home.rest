@@ -1,4 +1,4 @@
-|Logo|
+|Logo| |Version|_
 
 =============== ================== ====================
 EVERYONE        USERS              CONTRIBUTORS
@@ -9,7 +9,6 @@ Contributing_   API_               Miscellaneous_
 Insights_
 =============== ================== ====================
 
-|Version|_
 |License|_
 |Travis|
 |CII|_
