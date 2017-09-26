@@ -1,2 +1,3 @@
 - [HOME](Home)
 - [TUTORIALS](tutorials)
+- [https://img.shields.io/github/issues/morinim/vita.svg](https://github.com/morinim/vita/issues)
