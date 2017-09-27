@@ -43,7 +43,7 @@ It's easily done through the GUI or the command line:
 | `copy examples\forex\gpea.ini c:\forex_dir`     | `cp examples/forex/gpea.ini ~/forex_dir`     |
 | `copy examples\forex\template.mq5 c:\forex_dir` | `cp examples/forex/template.mq5 ~/forex_dir` |
 
-Since MT5 is a Windows program, different deployments for Windows-only vs heterogeneous system are required:
+Since MT5 is a Windows program, different deployments for Windows-only *vs* heterogeneous system are required:
 
 | **Windows-only** | **Heterogeneous system** |
 |------------------|--------------------------|
