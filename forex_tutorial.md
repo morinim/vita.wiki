@@ -242,7 +242,8 @@ there're some that deserve a short description:
 - `p.env.stat.ind_format`. To obtain the fitness value of a team it has to be translated in MQL5 code, merged in the [template.mql][template] and scored by MT5. `vita::out::mql_language_f` is the modifier controlling the translation. For instance:
 
   ```C++
-  std::cout << vita::out::mql_language_f << [lt(sub(open<0,1>(), close<0,1>()), sub(open<0,2>(), close<0,2>()))]
+  std::cout << vita::out::mql_language_f
+            << [lt(sub(open<0,1>(), close<0,1>()), sub(open<0,2>(), close<0,2>()))]
   ```
   *(the expression between square brackets is only for explanatory explanatory purposes, it's not a valid syntax)*
 
