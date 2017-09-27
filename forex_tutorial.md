@@ -157,8 +157,32 @@ double trade_simulator::run(const vita::team<vita::i_mep> &prg)
 }
 ```
 
+As known from the previous examples, Vita uses **standardized fitness** meaning that a greater numerical value is always a **better** value.
+
+Note that the **raw fitness** (the fitness stated in the natural terminology of the problem) is the simple `profit` value which is also a valid standardized fitness (more profit is better!).
+
+So the simple:
+
+```C++
+return profit;
+```
+
+would be enough for starting.
+
 ### Overview of the source code
 
+```C++
+int main()
+{
+  vita::problem p(vita::initialization::standard);
+```
+
+The `problem` class aggregates parameters (`environment`) and symbols (`symbol_set`) relative to the problem (the constructor initializes the environment with standard values).
+
+```C++
+  if (!setup_symbols(&p.sset))
+    return EXIT_FAILURE;
+```
 
 
 [01]: img/forex01.png "Component diagram of vita-core"
