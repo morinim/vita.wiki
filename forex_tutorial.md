@@ -190,7 +190,7 @@ The `problem` class aggregates parameters (`environment`) and symbols (`symbol_s
 
 `setup_symbols` inserts into the symbol set (`p.sset`) the building blocks (**symbols**) of the EA: **terminals** and **functions**.
 
-Examples of the terminal symbols (derived from `vita::terminal`) are:
+Examples of terminal symbols (derived from `vita::terminal`) are:
 
 - `open<short_tf, 0>` is the opening value of the last candle available for the shorter time frame. `close<TF, I>`, `high<TF, I>`, `low<TF, I>` are other terminals with the obvious meaning. Consider that the candle index (`I`) is in the `[1;3]` (only for the `open` terminal it can also be `0`).
 
@@ -198,6 +198,14 @@ Examples of the terminal symbols (derived from `vita::terminal`) are:
 - `black_candle<medium_tf, 1>` is `true` if the last fully formed candle in the medium time frame is a black candle. `white_candle<TF, I>`, `doji<TF, I>`, `bearish_harami<TF, I>`, `bullish_harami<TF, I>` are similar terminals.
 
    These terminals are in the `c_logic` domain (they have boolean value).
+
+Examples of functions are:
+
+- `add` and `sub`. Both are just the standard arithmetic operators taking two `c_money` values and returning a new one.
+- `lt_m` is the "less than" operator. It compares two `c_money` values and returns a `c_logic` value.
+- `l_and` and `l_or` are the standard logic operator (arguments and result of the `c_logic` type).
+
+A simpler implementation could avoid all the type-related difficulties, but we prefer to take advantage of the "strongly typed genetic programming" features of Vita to create a realistic example.
 
 ---
 
