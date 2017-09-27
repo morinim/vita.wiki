@@ -241,7 +241,7 @@ Among the other parameters
 
 there're some that deserve a short description:
 
-- `p.env.stat.ind_format`. To obtain the fitness value, a team has to be translated in MQL5 code, merged in the [template.mql][template] and scored by MT5. `vita::out::mql_language_f` is the modifier controlling the translation. For instance:
+- `p.env.stat.ind_format`. To obtain the fitness value, a team has to be translated in MQL5 code, merged in the [`template.mq5`][template] and scored by MT5. `vita::out::mql_language_f` is the modifier controlling the translation. For instance:
 
   ```C++
   fxs::team t;  
@@ -257,7 +257,7 @@ there're some that deserve a short description:
   open(0,1) - close(0, 1) < open(0,2) - close(0,2)
   ```
 
-  The [`template.mql`][template] contains the implementation of the translation of every symbol used in the engine and... it all hangs together nicely.
+  now [`template.mq5`][template] contains the implementation of the translation of symbols used in the engine and... it all hangs together nicely.
 
 ---
 
