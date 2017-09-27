@@ -261,6 +261,8 @@ there're some that deserve a short description:
 
 - `p.env.misc.serialization_name`. Setting this parameter allows to interrupt the evolution (the user press the `.` key) and resume it without recalculate everything (the library saves the cache in an external file so that almost all the fitness value calculated so far could be reused later).
 
+   CHANGING THE SYMBOLS, THE SIGNATURE OF THE INDIVIDUALS / TEAMS CHANGE AND THE CACHE IS INVALIDATED. THE SAME PROBLEM HAPPENS CHANGING THE EVALUATOR.
+
 ---
 
 [01]: img/forex01.png "Component diagram of vita-core"
