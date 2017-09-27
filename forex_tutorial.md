@@ -209,6 +209,8 @@ A simpler implementation could avoid all the type-related difficulties, but we p
 
 ---
 
+Various evolution-related parameters to play with.
+
 ```C++
   p.env.individuals = 30;
   p.env.min_individuals =  8;
@@ -220,7 +222,7 @@ A simpler implementation could avoid all the type-related difficulties, but we p
   p.env.cache_size = 18;
 ```
 
-Various evolution-related parameters to play with. `p.env.team.individuals` cannot be changed because our population is a collection of teams each made up of two members: the first one codifies the buy-pattern, the second one the sell-pattern. Additional members aren't used in the evaluation function.
+`p.env.team.individuals` cannot be changed because our population is a collection of teams each made up of two members: the first one codifies the buy-pattern, the second one the sell-pattern. Additional members aren't used in the evaluation function.
 
 ---
 
@@ -245,7 +247,7 @@ there're some that deserve a short description:
   std::cout << vita::out::mql_language_f
             << [lt(sub(open<0,1>(), close<0,1>()), sub(open<0,2>(), close<0,2>()))]
   ```
-  *(the expression between square brackets is only for explanatory explanatory purposes, it's not a valid syntax)*
+  *(the expression between square brackets is only for explanatory purposes, it's not a valid syntax)*
 
   produces:
 
@@ -253,7 +255,8 @@ there're some that deserve a short description:
   open(0,1) - close(0, 1) < open(0,2) - close(0,2)
   ```
 
-  
+  The [`template.mql`][template] contains the implementation of the translation of every symbol used in the engine and... it all hangs together nicely.
+
 ---
 
 [01]: img/forex01.png "Component diagram of vita-core"
