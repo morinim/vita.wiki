@@ -205,7 +205,7 @@ Examples of functions are:
 - `lt_m` is the "less than" operator. It compares two `c_money` values and returns a `c_logic` value.
 - `l_and` and `l_or` are the standard logic operator (arguments and result of the `c_logic` type).
 
-A simpler implementation could avoid all the type-related difficulties, but we prefer to take advantage of the *strongly typed genetic programming* features of Vita because they help the search and produce clearer buy/sell patterns.
+A simpler implementation could avoid all the type-related difficulties, but we prefer to take advantage of the [*strongly typed genetic programming*][stgp] features of Vita because they help the search and produce simpler-to-understand buy/sell patterns.
 
 ---
 
@@ -222,3 +222,4 @@ A simpler implementation could avoid all the type-related difficulties, but we p
 [trade_simulator]: https://github.com/morinim/vita/blob/master/src/examples/forex/trade_simulator.cc
 [win_build]: win_build
 [win_remark]: forex_tutorial_win
+[stgp]: http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.92.8077&rep=rep1&type=pdf
