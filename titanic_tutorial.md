@@ -1,6 +1,6 @@
 # Machine learning from disaster
 
-![RMS Titanic departing Southampton on 10 April 1912](img/titanic.jpg)
+![RMS Titanic departing Southampton on 10 April 1912][4]
 
 As a starting point to understand the framework, we'll consider the contest, launched by [Kaggle][2] in 2012, asking to complete the analysis of what sorts of people were likely to survive the sinking of the [RMS Titanic][3].
 
@@ -9,7 +9,7 @@ On April 15, 1912, during her maiden voyage, the Titanic sank after colliding wi
 One of the reasons that the shipwreck led to such loss of life was that there were not enough lifeboats for the passengers and crew.  Although there was some element of luck involved in surviving the sinking, some groups of people were more likely to survive than others, such as women, children and the upper-class.
 
 # Dataset
-The original training dataset has 11 features (passenger id, passenger class, name, sex, age, number of siblings/spouses aboard, number of parents/children aboard, ticket number, passenger fare, cabin, port of embarkation) but we are going to use some derived training sets ([titanic_train.csv](https://github.com/morinim/vita/blob/master/src/examples/titanic_train.csv) and `titanic_train_num.csv`).
+The original training dataset has 11 features (passenger id, passenger class, name, sex, age, number of siblings/spouses aboard, number of parents/children aboard, ticket number, passenger fare, cabin, port of embarkation) but we are going to use some derived training sets ([titanic_train.csv][5] and `titanic_train_num.csv`).
 
 Modifications are due to:
 
@@ -46,7 +46,7 @@ int main()
 
 All the Vita classes and functions are placed into the _vita_ `namespace`.
 
-Compiling and executing the example (for your ease the above code is in the [examples/titanic01.cc](https://github.com/morinim/vita/blob/master/src/examples/titanic01.cc) file):
+Compiling and executing the example (for your ease the above code is in the [examples/titanic01.cc][6] file):
 
 ```Shell
 $ make examples/titanic01
@@ -134,7 +134,7 @@ If you take a look at the solution you can see terminals (`X1`, `X2`, `X3` are f
 
 The solution can be simplified (e.g. `FABS 6.0` is just `6.0` as well as `SIFE "T" "T" 6.0 X1`). This is typical of evolutionary algorithms (it's a sort of protection against dangerous mutations). The framework provides some functions to carry out part of this simplification but, in general, user intervention is worthwhile before the system is put into production.
 
-The framework has autonomously chosen a basic symbol set for the classification task (see `setup_default_symbols` method in [kernel/src/problem.cc](https://github.com/morinim/vita/blob/master/src/kernel/src/problem.cc)).
+The framework has autonomously chosen a basic symbol set for the classification task (see `setup_default_symbols` method in [kernel/src/problem.cc][7]).
 
 
 ## How good is the candidate solution?
@@ -156,7 +156,7 @@ For example in an optimal control problem, one may be trying to minimize some co
 
 Because raw fitness is so loosely-defined, what is calculated and used in Vita is the **standardized fitness**. The only requirement for standardized fitness is that bigger values represent better individuals (this may differ in other frameworks).
 
-Many of the fitness functions available in Vita (see class `evaluator` and the many specializations) define the optimal fitness as value `0` / vector `(0, ... 0)` and use negative values for suboptimal solutions but this is not mandatory (e.g. see [examples/example6.cc](https://github.com/morinim/vita/blob/master/src/examples/example6.cc) for a different range).
+Many of the fitness functions available in Vita (see class `evaluator` and the many specializations) define the optimal fitness as value `0` / vector `(0, ... 0)` and use negative values for suboptimal solutions but this is not mandatory (e.g. see [examples/example6.cc][8] for a different range).
 
 In the above output, fitness is increasing from `fitness (-163.5)` to `fitness (-123.352)` toward `0`. Well, if you're a keen observer with an eye for details, you'd see that it isn't exactly a steady increase: there are periods of steady increase followed by a 'fall'. This is normal and due to the DSS algorithm (`[INFO] DSS set to 1`).
 
@@ -183,7 +183,7 @@ int main()
             << summary.best.score.accuracy << '\n';             // <-- 3
 }
 ```
-_(the above code is in the [examples/titanic02.cc](https://github.com/morinim/vita/blob/master/src/examples/titanic02.cc) file)_
+_(the above code is in the [examples/titanic02.cc][9] file)_
 
 There are three changes:
 
@@ -243,7 +243,7 @@ Now we want a better result. Of course accuracy is just one of many evaluation m
 
 What options do we have? Tweaking the search parameters is the usual first approach.
 
-Searching longer (more generations), increasing the number of runs, increasing the population size are some ways of trading time for quality (this can be done via the [environment](https://github.com/morinim/vita/blob/master/src/kernel/environment.h) struct).
+Searching longer (more generations), increasing the number of runs, increasing the population size are some ways of trading time for quality (this can be done via the [environment][10] class).
 
 ```C++
 
@@ -265,10 +265,10 @@ int main()
             << summary.best.score.accuracy << '\n';
 }
 ```
-_(the above code is in the [examples/titanic03.cc](https://github.com/morinim/vita/blob/master/src/examples/titanic03.cc) file)_
+_(the above code is in the [examples/titanic03.cc][11] file)_
 
 1. `titanic.env.code_length = 130;`
-  30% longer individuals. There is more space for a complex solution but also a higher risk of overfitting.
+  30% longer individuals. There is more space for a complex solution but also a higher risk of over-fitting.
 
 2. `titanic.env.individuals = 1000;`
   a three-times larger population. Probably a better exploration of the search space (more computing power / memory are required to support a larger population).
@@ -318,3 +318,11 @@ It seems a marginally better model (accuracy is now 83.71%, anyway further analy
 [1]: dataset_format
 [2]: http://www.kaggle.com/
 [3]: http://en.wikipedia.org/wiki/RMS_Titanic
+[4]: img/titanic.jpg
+[5]: https://github.com/morinim/vita/blob/master/src/examples/titanic_train.csv
+[6]: https://github.com/morinim/vita/blob/master/src/examples/titanic01.cc
+[7]: https://github.com/morinim/vita/blob/master/src/kernel/src/problem.cc
+[8]: https://github.com/morinim/vita/blob/master/src/examples/example6.cc
+[9]: https://github.com/morinim/vita/blob/master/src/examples/titanic02.cc
+[10]: https://github.com/morinim/vita/blob/master/src/kernel/environment.h
+[11]: https://github.com/morinim/vita/blob/master/src/examples/titanic03.cc
