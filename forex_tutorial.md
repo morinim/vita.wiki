@@ -245,7 +245,8 @@ there're some that deserve a short description:
 
   ```C++
   fxs::team t;  
-  // say t[0] contains [lt(sub(open<0,1>(), close<0,1>()), sub(open<0,2>(), close<0,2>()))]
+  // say t[0] contains:
+  // lt( sub(open<0,1>(), close<0,1>()), sub(open<0,2>(), close<0,2>()) )
 
   std::cout << vita::out::mql_language_f << t[0];
   ```
