@@ -205,7 +205,7 @@ Examples of functions are:
 - `lt_m` is the "less than" operator. It compares two `c_money` values and returns a `c_logic` value.
 - `l_and` and `l_or` are the standard logic operator (arguments and result of the `c_logic` type).
 
-A simpler implementation could avoid all the type-related difficulties, but we prefer to take advantage of the "strongly typed genetic programming" features of Vita to create a realistic example.
+A simpler implementation could avoid all the type-related difficulties, but we prefer to take advantage of the "strongly typed genetic programming" features of Vita because they help the search and produce clearer pattern.
 
 ---
 
