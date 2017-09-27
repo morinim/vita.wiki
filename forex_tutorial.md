@@ -43,18 +43,18 @@ It's easily done through the GUI or the command line:
 | `copy examples\forex\gpea.ini c:\forex_dir`     | `cp examples/forex/gpea.ini ~/forex_dir`     |
 | `copy examples\forex\template.mq5 c:\forex_dir` | `cp examples/forex/template.mq5 ~/forex_dir` |
 
-Since Metatrader5 is a Windows program, we have different deployment for Windows-only vs heterogeneous systems:
+Since MT5 is a Windows program, we have different deployment for Windows-only vs heterogeneous systems:
 
 | **Windows-only** | **Heterogeneous system** |
 |------------------|--------------------------|
 |[![Deployment diagram for a Windows-only system][02]][02]|[![Deployment diagram for a mixed system][03]][03]|
 |**`forex` example compiled for Windows**. *Further details [here][win_remark].*|**A virtual machine on a single workstation.** *Nothing prevents the use of two distinct workstations. How to share folders between Host and Guest OS depends on the VM (e.g. [VirtualBox][shared_folders]). The name of the shared folder / network drive (here `E:`) isn't very important.* |
 
-Edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match Metatrader5 data folder (use the command "Open Data Folder" in the Metatrader 5 File menu to discover the correct value):
+Edit the `data_dir` parameter of the [`forex.xml`](https://github.com/morinim/vita/blob/master/src/examples/forex/forex.xml) configuration file to match MT5 data folder (use the command "Open Data Folder" in the MT5 File menu to discover the correct value):
 
-![Open Data Folder in Metatrader5][04]
+![Open Data Folder in Metatrader 5][04]
 
-If Metatrader5 is installed in the default path this is enough (otherwise also check `metaeditor` and `terminal` path).
+If MT5 is installed in the default path this is enough (otherwise also check `metaeditor` and `terminal` path).
 
 To start the evolutionary process launch (in this order):
 
