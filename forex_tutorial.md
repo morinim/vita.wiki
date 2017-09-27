@@ -28,7 +28,7 @@ make forex
 
 should be enough. With Windows take a look at the [specific walkthrough][win_build].
 
-At the end of a successful compilation process we need to group the core files in an *ad-hoc* directory (e.g. `forex_dir`).
+At the end of a successful compilation process group the core files in an *ad-hoc* directory (e.g. `forex_dir`).
 
 ![Core files of the example: forex, driver.py, forex.xml, gpea.ini][01]
 
