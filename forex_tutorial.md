@@ -209,6 +209,22 @@ A simpler implementation could avoid all the type-related difficulties, but we p
 
 ---
 
+```C++
+  p.env.individuals = 30;
+  p.env.min_individuals =  8;
+  p.env.code_length = 200;
+  p.env.generations = 400;
+  p.env.layers = 6;
+  p.env.team.individuals = 2;  // DO NOT CHANGE
+  p.env.alps.age_gap = 10;
+
+  // A hash table of `2^18 = 262144` elements. Considering the speed of the
+  // Metatrader back-tester this should ensure a very low hash collision rate.
+  p.env.cache_size = 18;
+```
+
+---
+
 [01]: img/forex01.png "Component diagram of vita-core"
 [02]: img/forex02.png "Deployment diagram for a Windows-only system"
 [03]: img/forex03.png "Deployment diagram for a mixed system"
