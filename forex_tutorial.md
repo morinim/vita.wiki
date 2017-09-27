@@ -261,7 +261,7 @@ there're some that deserve a short description:
 
 - `p.env.misc.serialization_name`. Setting this parameter allows to interrupt the evolution (the user press the `.` key) and resume it without recalculate everything (the library saves the cache in an external file so that almost all the fitness value calculated so far could be reused later).
 
-   **WARNING**. Mutating the symbol set, the signature of the individuals / teams changes. Alterning the evaluator the fitness changes. IN BOTH CASES FILE CONTAINING THE CACHE CANNOT BE USED ANYMORE.
+   **WARNING**. Mutating the symbol set, the signature of the individuals / teams changes. Alterning the evaluator the fitness changes. IN BOTH CASES THE FILE CONTAINING THE CACHE CANNOT BE USED ANYMORE.
 
 ---
 
