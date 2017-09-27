@@ -220,8 +220,37 @@ A simpler implementation could avoid all the type-related difficulties, but we p
   p.env.cache_size = 18;
 ```
 
-Various evolution-related parameters to play with. `p.env.team.individuals` cannot be changed because our population is a collection of teams and where the first member codifies the buy-pattern and the second member the sell-pattern.
+Various evolution-related parameters to play with. `p.env.team.individuals` cannot be changed because our population is a collection of teams each made up of two members: the first one codifies the buy-pattern, the second one the sell-pattern. Additional members aren't used in the evaluation function.
 
+---
+
+```C++
+  p.env.stat.dynamic = true;
+  p.env.stat.layers = true;
+  p.env.stat.population = true;
+  p.env.stat.summary = true;
+  p.env.stat.dir = "./";
+  p.env.stat.ind_format = vita::out::mql_language_f;
+
+  p.env.misc.serialization_name = "cache.txt";
+```
+
+Among the other parameters there're some that deserve a short description:
+
+- `p.env.stat.ind_format`. To obtain the fitness value of a team it has to be translated in MQL5 code, merged in the [template.mql][template] and scored by MT5. `vita::out::mql_language_f` is the modifier controlling the translation. For instance:
+
+  ```C++
+  std::cout << vita::out::mql_language_f << [lt(sub(open<0,1>(), close<0,1>()), sub(open<0,2>(), close<0,2>()))]
+  ```
+  *(the expression between square brackets is only for explanatory explanatory purposes, it's not a valid syntax)
+
+  produces:
+
+  ```
+  open(0,1) - close(0, 1) < open(0,2) - close(0,2)
+  ```
+
+  
 ---
 
 [01]: img/forex01.png "Component diagram of vita-core"
