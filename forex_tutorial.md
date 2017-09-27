@@ -67,8 +67,8 @@ Please note that:
 |-------------|--------------------------|
 |Both `driver.py` and `forex` run on Windows.|`driver.py` runs on Windows, `forex` is on the host operating system.|
 
-If you want to stop the system getting the partial results:
-- press `.` to shutdown `forex` (it may require some time) and
+If you want to stop the system, getting the partial results, press:
+- `.` to shutdown `forex` (**it may require some time**) and
 - `CTRL + C` to halt `driver.py`
 
 ## Evolutionary process
