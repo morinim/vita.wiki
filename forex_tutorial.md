@@ -217,11 +217,10 @@ A simpler implementation could avoid all the type-related difficulties, but we p
   p.env.layers = 6;
   p.env.team.individuals = 2;  // DO NOT CHANGE
   p.env.alps.age_gap = 10;
-
-  // A hash table of `2^18 = 262144` elements. Considering the speed of the
-  // Metatrader back-tester this should ensure a very low hash collision rate.
   p.env.cache_size = 18;
 ```
+
+Various evolution-related parameters to play with. `p.env.team.individuals` cannot be changed because our population is a collection of teams and where the first member codifies the buy-pattern and the second member the sell-pattern.
 
 ---
 
