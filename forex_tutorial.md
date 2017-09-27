@@ -177,13 +177,21 @@ int main()
   vita::problem p(vita::initialization::standard);
 ```
 
-The `problem` class aggregates parameters (`environment`) and symbols (`symbol_set`) relative to the problem (the constructor initializes the environment with standard values).
+The `problem` class aggregates parameters (`environment`) and symbols (`symbol_set`) relative to the problem. The constructor initializes the environment (`p.env`) with standard values.
 
 ```C++
   if (!setup_symbols(&p.sset))
     return EXIT_FAILURE;
 ```
 
+`setup_symbols` inserts into the symbol set (`p.sset`) the building blocks (**symbols**) of the EA: **terminals** and **functions**.
+
+Examples of the terminal symbols (derived from `vita::terminal`) are:
+
+- `open<short_tf, 0>` is the opening value of the last candle available for the shorter time frame. `close<TF, I>`, `high<TF, I>`, `low<TF, I>` are other terminals with the obvious meaning. Consider that the candle index (`I`) is in the `[1;3]` (only for the `open` terminal it can also be `0`).
+
+  These terminals are in the `c_money` domain (they have real values).
+- `black_candle<medium_tf, 1>` is `true` if the last fully formed candle in the medium time frame is a black candle. `white_candle<TF, I>`, `doji<TF, I>`, `bearish_harami<TF, I>`, `bullish_harami<TF, I>` are other terminals in the `c_logic` domain (they have boolean value).
 
 [01]: img/forex01.png "Component diagram of vita-core"
 [02]: img/forex02.png "Deployment diagram for a Windows-only system"
