@@ -171,6 +171,8 @@ would be enough for starting.
 
 ### Overview of the source code
 
+---
+
 ```C++
 int main()
 {
@@ -178,6 +180,8 @@ int main()
 ```
 
 The `problem` class aggregates parameters (`environment`) and symbols (`symbol_set`) relative to the problem. The constructor initializes the environment (`p.env`) with standard values.
+
+---
 
 ```C++
   if (!setup_symbols(&p.sset))
@@ -192,6 +196,8 @@ Examples of the terminal symbols (derived from `vita::terminal`) are:
 
   These terminals are in the `c_money` domain (they have real values).
 - `black_candle<medium_tf, 1>` is `true` if the last fully formed candle in the medium time frame is a black candle. `white_candle<TF, I>`, `doji<TF, I>`, `bearish_harami<TF, I>`, `bullish_harami<TF, I>` are other terminals in the `c_logic` domain (they have boolean value).
+
+---
 
 [01]: img/forex01.png "Component diagram of vita-core"
 [02]: img/forex02.png "Deployment diagram for a Windows-only system"
