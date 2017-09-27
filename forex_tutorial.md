@@ -259,7 +259,7 @@ there're some that deserve a short description:
 
   now [`template.mq5`][template] contains the implementation of the translation of symbols used in the engine and... it all hangs together nicely.
 
-- `p.env.misc.serialization_name`. Setting this parameter allows to interrupt the evolution (the user press the `.` key) and resume it without recalculate everything (the library saves the `cache` / hash table in an external file. Almost all the fitness value calculated so far can be reused later).
+- `p.env.misc.serialization_name`. Setting this parameter allows to interrupt the evolution (the user press the `.` key) and resume it without recalculate everything (the library saves the cache in an external file so that almost all the fitness value calculated so far could be reused later).
 
 ---
 
