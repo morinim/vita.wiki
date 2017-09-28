@@ -265,6 +265,34 @@ there're some that deserve a short description:
 
 ---
 
+```C++
+  fxs::search engine(p);
+```
+
+`fxs::search` is just a shortcut for `vita::search<team, vita::alps_es>`:
+
+```C++
+class search : public vita::search<team, vita::alps_es>
+{
+public:
+  using vita::search<team, vita::alps_es>::search;
+};
+```
+
+The search of solutions is driven by the `vita::search` class that uses `p` to access problem-specific parameters. The two template arguments specify:
+
+- `team` the type of individuals making up the managed population. `fxs::team` is just:
+
+  ```C++
+  using team = vita::team<vita::i_mep>;
+  ```
+
+  in other words a [`team`][team] of (two) [`i_mep`][i_mep] members.
+
+- [`vita::alps_es`][es] is the evolutionary strategy. The ALPS (*Age Layered Population Structure*) paradigm is a metaheuristic for overcoming premature convergence.
+
+---
+
 [01]: img/forex01.png "Component diagram of vita-core"
 [02]: img/forex02.png "Deployment diagram for a Windows-only system"
 [03]: img/forex03.png "Deployment diagram for a mixed system"
@@ -272,10 +300,13 @@ there're some that deserve a short description:
 [05]: img/forex05.png "Sequence diagram of forex executable / driver.py script"
 [06]: img/forex06.png "Activity diagram of vita-forex subsystem"
 [07]: img/forex07.png "State diagram for the driver.py subsystem"
+[es]: https://github.com/morinim/vita/blob/master/src/kernel/evolution_strategy.h
+[i_mep]: https://github.com/morinim/vita/blob/master/src/kernel/i_mep.h
 [shared_folders]: https://www.google.com/search?q=Share+Folders+between+Host+and+Guest+OS+in+VirtualBox
 [statistics]: https://www.mql5.com/en/docs/constants/environment_state/statistics
+[stgp]: http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.92.8077&rep=rep1&type=pdf
+[team]: https://github.com/morinim/vita/blob/master/src/kernel/team.h
 [template]: https://github.com/morinim/vita/blob/master/src/examples/forex/template.mq5
 [trade_simulator]: https://github.com/morinim/vita/blob/master/src/examples/forex/trade_simulator.cc
 [win_build]: win_build
 [win_remark]: forex_tutorial_win
-[stgp]: http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.92.8077&rep=rep1&type=pdf
