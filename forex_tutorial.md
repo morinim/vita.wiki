@@ -293,6 +293,15 @@ The search of solutions is driven by the `vita::search` class that uses `p` to a
 
 ---
 
+```C++
+  trade_simulator ts;
+  engine.set_evaluator<fxs::evaluator>(&ts);
+```
+
+`trade_simulator` is the problem-specific [`evaluator`][evaluator]: it calculates the fitness of an individual (how good he is). Effectively the real job is performed by MT5 and `trade_simulator` acts as an [adapter / wrapper][adapter].
+
+---
+
 [01]: img/forex01.png "Component diagram of vita-core"
 [02]: img/forex02.png "Deployment diagram for a Windows-only system"
 [03]: img/forex03.png "Deployment diagram for a mixed system"
@@ -300,7 +309,9 @@ The search of solutions is driven by the `vita::search` class that uses `p` to a
 [05]: img/forex05.png "Sequence diagram of forex executable / driver.py script"
 [06]: img/forex06.png "Activity diagram of vita-forex subsystem"
 [07]: img/forex07.png "State diagram for the driver.py subsystem"
+[adapter]: https://en.wikipedia.org/wiki/Adapter_pattern
 [es]: https://github.com/morinim/vita/blob/master/src/kernel/evolution_strategy.h
+[evaluator]: https://github.com/morinim/vita/blob/master/src/kernel/evaluator.h
 [i_mep]: https://github.com/morinim/vita/blob/master/src/kernel/i_mep.h
 [shared_folders]: https://www.google.com/search?q=Share+Folders+between+Host+and+Guest+OS+in+VirtualBox
 [statistics]: https://www.mql5.com/en/docs/constants/environment_state/statistics
