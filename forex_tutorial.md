@@ -298,7 +298,9 @@ The search of solutions is driven by the `vita::search` class that uses `p` to a
   engine.set_evaluator<fxs::evaluator>(&ts);
 ```
 
-`trade_simulator` is the problem-specific [`evaluator`][evaluator]: it calculates the fitness of an individual (how good he is). Effectively the real job is performed by MT5 and `trade_simulator` acts as an [adapter / wrapper][adapter].
+`trade_simulator` is the problem-specific [`evaluator`][evaluator] (fitness function).
+
+Actually it acts as an [adapter / wrapper][adapter] and the real job is performed by MT5.
 
 ---
 
