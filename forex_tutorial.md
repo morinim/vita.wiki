@@ -229,17 +229,17 @@ Various evolution-related parameters to play with.
 Among the other parameters
 
 ```C++
-  p.env.stat.dynamic = true;
-  p.env.stat.layers = true;
-  p.env.stat.population = true;
-  p.env.stat.summary = true;
-  p.env.stat.dir = "./";
+  p.env.stat.dynamic_file    = "dynamic.txt";
+  p.env.stat.layers_file     = "layers.txt";
+  p.env.stat.population_file = "population.txt";
+  p.env.stat.summary_file    = "summary.txt";
+
   p.env.stat.ind_format = vita::out::mql_language_f;
 
   p.env.misc.serialization_name = "cache.txt";
 ```
 
-there're some that deserve a short description:
+some deserve a short description:
 
 - `p.env.stat.ind_format`. To obtain the fitness value, a team has to be translated in MQL5 code, merged in the [`template.mq5`][template] and scored by MT5. `vita::out::mql_language_f` is the modifier controlling the translation. For instance:
 
