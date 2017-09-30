@@ -161,7 +161,7 @@ double trade_simulator::run(const vita::team<vita::i_mep> &prg)
 
 As known from the previous examples, Vita uses **standardized fitness** meaning that a greater numerical value is always a **better** value.
 
-It's interesting to observe that the `profit` value is the **raw fitness** (the fitness stated in the natural terminology of the problem) and it's also a valid standardized fitness (more profit is better!).
+It's interesting to observe that the `profit` value is both the **raw fitness** (the fitness stated in the natural terminology of the problem) and a valid standardized fitness (more profit is better!).
 
 So the simple:
 
