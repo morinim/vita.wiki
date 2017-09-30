@@ -142,7 +142,8 @@ The `OnDeinit()` function in the [`template.mq5`][template] file is responsible 
 1. net profit after testing (`STAT_PROFIT`)
 2. number of short trades (`STAT_SHORT_TRADES`)
 3. number of long trades (`STAT_LONG_TRADES`)
-4. maximum balance drawdown as a percentage (`STAT_BALANCE_DDREL_PERCENT`)
+4. maximum balance drawdown in monetary terms (`STAT_BALANCE_DD`)
+5. maximum balance drawdown as a percentage (`STAT_BALANCE_DDREL_PERCENT`)
 
 (some of) These values are used by the GP-engine to calculate the fitness value (`run()` function inside the [`trade_simulator.cc`][trade_simulator] file):
 
@@ -151,23 +152,30 @@ double trade_simulator::run(const vita::team<vita::i_mep> &prg)
 {
   // ...
 
-  return -std::exp(-profit / 10000.0)
-         - std::max(100.0 - trades, 0.0)
-         - std::max(40.0 - active_symbols, 0.0);
+  double fit(profit - drawdown + std::sqrt(std::min(trades, 100.0)));
+  vita::fitness_t ret({fit, profit, drawdown, trades});
+
+  return ret;
 }
 ```
 
 As known from the previous examples, Vita uses **standardized fitness** meaning that a greater numerical value is always a **better** value.
 
-Note that the **raw fitness** (the fitness stated in the natural terminology of the problem) is the simple `profit` value which is also a valid standardized fitness (more profit is better!).
+The `profit` value is the **raw fitness** (the fitness stated in the natural terminology of the problem) of this problem and it's also a valid standardized fitness (more profit is better!).
 
 So the simple:
 
 ```C++
-return profit;
+  return {profit};
 ```
 
-would be enough for starting.
+would be enough for starting but a better expression is:
+
+```C++
+  return {profit - drawdown};
+```
+
+which creates more of an aversion to loss than raw profit evaluation.
 
 ### Overview of the source code
 
