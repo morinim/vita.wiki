@@ -161,7 +161,7 @@ double trade_simulator::run(const vita::team<vita::i_mep> &prg)
 
 As known from the previous examples, Vita uses **standardized fitness** meaning that a greater numerical value is always a **better** value.
 
-The `profit` value is the **raw fitness** (the fitness stated in the natural terminology of the problem) of this problem and it's also a valid standardized fitness (more profit is better!).
+It's interesting to observe that the `profit` value is the **raw fitness** (the fitness stated in the natural terminology of the problem) and it's also a valid standardized fitness (more profit is better!).
 
 So the simple:
 
@@ -169,13 +169,21 @@ So the simple:
   return {profit};
 ```
 
-would be enough for starting but a better expression is:
+would be enough for starting but
 
 ```C++
   return {profit - drawdown};
 ```
 
-which creates more of an aversion to loss than raw profit evaluation.
+is a better expression because it creates more of an aversion to loss than raw profit evaluation.
+
+The function returns:
+
+```C++
+  return {fit, profit, drawdown, trades};
+```
+
+but, actually, the only important component is the first (`fit`); the other components are just informative indicators printed during the evolution.
 
 ### Overview of the source code
 
