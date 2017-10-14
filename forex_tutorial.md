@@ -182,7 +182,7 @@ int main()
   vita::problem p(vita::initialization::standard);
 ```
 
-The `problem` class aggregates parameters (`environment`) and symbols (`symbol_set`) relative to the problem. The constructor initializes the environment (`p.env`) with standard values.
+The `problem` class aggregates parameters (`environment`) and symbols (`symbol_set`) relative to the problem. The constructor initializes the environment (`p.env`) with common values (`vita::initialization::standard`).
 
 ---
 
@@ -195,9 +195,10 @@ The `problem` class aggregates parameters (`environment`) and symbols (`symbol_s
 
 Examples of terminal symbols (derived from `vita::terminal`) are:
 
-- `open<short_tf, 0>` is the opening value of the last candle available for the shorter time frame. `close<TF, I>`, `high<TF, I>`, `low<TF, I>` are other terminals with the obvious meaning. Consider that the candle index (`I`) is in the `[1;3]` (only for the `open` terminal it can also be `0`).
+- `open<short_tf, 0>` is the opening value of the last candle available for the shorter time frame. `close<TF, I>`, `high<TF, I>`, `low<TF, I>` are other terminals with the obvious meaning.
 
   These terminals are in the `c_money` domain (they have real values).
+  **NOTE**: the candle index (`I`) is in the `[1;3]` range. Only for the `open` terminal it can also be `0`.
 - `black_candle<medium_tf, 1>` is `true` if the last fully formed candle in the medium time frame is a black candle. `white_candle<TF, I>`, `doji<TF, I>`, `bearish_harami<TF, I>`, `bullish_harami<TF, I>` are similar terminals.
 
    These terminals are in the `c_logic` domain (they have boolean value).
