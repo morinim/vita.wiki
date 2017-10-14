@@ -19,7 +19,7 @@ Besides the Vita framework we need two additional programs:
 
 ## How to build and run the example
 
-With a Unix operating system 
+With a Unix operating system
 
 ```Shell
 cd src
@@ -30,7 +30,7 @@ should be enough. With Windows take a look at the [specific walkthrough][win_bui
 
 At the end of a successful compilation process group the core files in an *ad-hoc* directory (e.g. `forex_dir`).
 
-![Core files of the example: forex, driver.py, forex.xml, gpea.ini][01]
+![Core files of the example: forex, driver.py, forex.xml][01]
 
 It's easily done through the GUI or the command line:
 
@@ -40,7 +40,6 @@ It's easily done through the GUI or the command line:
 | `copy build\examples\forex.exe c:\forex_dir`    | `cp build/examples/forex ~/forex_dir`        |
 | `copy examples\forex\driver.py c:\forex_dir`    | `cp examples/forex/driver.py ~/forex_dir`    |
 | `copy examples\forex\forex.xml c:\forex_dir`    | `cp examples/forex/forex.xml ~/forex_dir`    |
-| `copy examples\forex\gpea.ini c:\forex_dir`     | `cp examples/forex/gpea.ini ~/forex_dir`     |
 | `copy examples\forex\template.mq5 c:\forex_dir` | `cp examples/forex/template.mq5 ~/forex_dir` |
 
 Since MT5 is a Windows program, different deployments for Windows-only *vs* heterogeneous system are required:
@@ -260,7 +259,7 @@ some deserve a short description:
 - `p.env.stat.ind_format`. To obtain the fitness value, a team has to be translated in MQL5 code, merged in the [`template.mq5`][template] and scored by MT5. `vita::out::mql_language_f` is the modifier controlling the translation. For instance:
 
   ```C++
-  fxs::team t;  
+  fxs::team t;
   // say t[0] contains:
   // lt_m( sub(open<0,1>(), close<0,1>()), sub(open<0,2>(), close<0,2>()) )
 
