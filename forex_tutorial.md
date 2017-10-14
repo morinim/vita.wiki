@@ -290,9 +290,9 @@ The search of solutions is driven by the `vita::search` class that uses `p` to a
   using team = vita::team<vita::i_mep>;
   ```
 
-  in other words a [`team`][team] of (two) [`i_mep`][i_mep] members.
+  in other words a [`team`][team] of (two) [`i_mep`][i_mep] individuals.
 
-- [`vita::alps_es`][es] is the evolutionary strategy. The ALPS (*Age Layered Population Structure*) paradigm is a metaheuristic for overcoming premature convergence.
+- [`vita::alps_es`][es] is the evolutionary strategy. The [ALPS][alps] (*Age Layered Population Structure*) paradigm is a metaheuristic for overcoming premature convergence.
 
 ---
 
@@ -313,6 +313,7 @@ Actually it acts as an [adapter / wrapper][adapter] and the real job is performe
 [04]: img/forex04.png "Use the 'Open Data Folder' in the Metatrader 5 File menu to discover the right data path"
 [actors_details]: forex_actors
 [adapter]: https://en.wikipedia.org/wiki/Adapter_pattern
+[alps]: http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.153.1516
 [es]: https://github.com/morinim/vita/blob/master/src/kernel/evolution_strategy.h
 [evaluator]: https://github.com/morinim/vita/blob/master/src/kernel/evaluator.h
 [i_mep]: https://github.com/morinim/vita/blob/master/src/kernel/i_mep.h
