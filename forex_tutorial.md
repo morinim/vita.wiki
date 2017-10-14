@@ -198,6 +198,7 @@ Examples of terminal symbols (derived from `vita::terminal`) are:
 - `open<short_tf, 0>` is the opening value of the last candle available for the shorter time frame. `close<TF, I>`, `high<TF, I>`, `low<TF, I>` are other terminals with the obvious meaning.
 
   These terminals are in the `c_money` domain (they have real values).
+
   **NOTE**: the candle index (`I`) is in the `[1;3]` range. Only for the `open` terminal it can also be `0`.
 - `black_candle<medium_tf, 1>` is `true` if the last fully formed candle in the medium time frame is a black candle. `white_candle<TF, I>`, `doji<TF, I>`, `bearish_harami<TF, I>`, `bullish_harami<TF, I>` are similar terminals.
 
@@ -223,7 +224,7 @@ Various evolution-related parameters to play with.
   p.env.layers = 6;
   p.env.team.individuals = 2;  // DO NOT CHANGE
   p.env.alps.age_gap = 10;
-  p.env.cache_size = 18;
+  p.env.cache_size = 19;
 ```
 
 `p.env.team.individuals` cannot be changed because our population is a collection of teams each made up of two members: the first one codifies the buy-pattern, the second one the sell-pattern. Additional members aren't used in the evaluation function.
@@ -237,9 +238,7 @@ Among the other parameters
   p.env.stat.layers_file     = "layers.txt";
   p.env.stat.population_file = "population.txt";
   p.env.stat.summary_file    = "summary.txt";
-
   p.env.stat.ind_format = vita::out::mql_language_f;
-
   p.env.misc.serialization_file = "cache.txt";
 ```
 
