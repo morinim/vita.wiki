@@ -75,23 +75,11 @@ If you want to stop the system, getting the partial results, press:
 ### Actors
 The general idea follows:
 
-* `forex` manages the evolutionary process maintaining a population of EAs;
+* `forex` manages the evolutionary process and maintains a population of EAs;
 * fitness evaluation is left to `metatrader`;
 * `driver.py` does the dirty job of coordinating `forex` and `metatrader`.
 
-Both the `forex` executable and the `driver.py` script keep polling the shared folder till specific files arrive (and remove them as soon as possible).
-
-The sequence and activity diagram of the forex-engine / driver.py / Metatrader system follows:
-
-![Sequence diagram for Vita/driver.py/Metatrader][05]
-
-[![Activity diagram for Vita and driver.py][06]][06]
-
-Polling isn't the most efficient approach but it doesn't require OS-specific libraries and, considering backtesting times, it isn't as bad as it seems.
-
-The state diagram of the `driver.py` subsystem has some more details:
-
-[![State diagram for the driver.py subsystem][07]][07]
+Both the `forex` executable and the `driver.py` script keep polling the shared folder till specific files arrive (and remove them as soon as possible). [Details...][actors_details]
 
 ### Structure of an EA
 
@@ -323,9 +311,7 @@ Actually it acts as an [adapter / wrapper][adapter] and the real job is performe
 [02]: img/forex02.png "Deployment diagram for a Windows-only system"
 [03]: img/forex03.png "Deployment diagram for a mixed system"
 [04]: img/forex04.png "Use the 'Open Data Folder' in the Metatrader 5 File menu to discover the right data path"
-[05]: img/forex05.png "Sequence diagram of forex executable / driver.py script"
-[06]: img/forex06.png "Activity diagram of vita-forex subsystem"
-[07]: img/forex07.png "State diagram for the driver.py subsystem"
+[actors_details]: forex_actors
 [adapter]: https://en.wikipedia.org/wiki/Adapter_pattern
 [es]: https://github.com/morinim/vita/blob/master/src/kernel/evolution_strategy.h
 [evaluator]: https://github.com/morinim/vita/blob/master/src/kernel/evaluator.h
