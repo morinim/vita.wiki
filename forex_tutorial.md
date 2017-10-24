@@ -135,14 +135,13 @@ The `OnDeinit()` function in the [`template.mq5`][template] file is responsible 
 (some of) These values are used by the GP-engine to calculate the fitness value (`run()` function inside the [`trade_simulator.cc`][trade_simulator] file):
 
 ```C++
-double trade_simulator::run(const vita::team<vita::i_mep> &prg)
+vita::fitness_t trade_simulator::run(const vita::team<vita::i_mep> &prg)
 {
   // ...
 
   double fit(profit - drawdown + std::sqrt(std::min(trades, 100.0)));
-  vita::fitness_t ret({fit, profit, drawdown, trades});
 
-  return ret;
+  return {fit, profit, drawdown, trades};
 }
 ```
 
