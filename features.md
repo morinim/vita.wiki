@@ -12,7 +12,7 @@
 
 * ALPS ([Steady-State ALPS for Real-Valued Problems](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.210.850) - Gregory S. Hornby - 2009).
 * ARL (Adaptive Representation through Learning - Justinian P. Rosca, Dana H. Ballard - 1996).
-* Brood recombination ("Greedy recombination and genetic search on the space of computer programs" - Walter Alden Tackett - 1995).
+* Brood recombination (Greedy recombination and genetic search on the space of computer programs - Walter Alden Tackett - 1995).
 * Cache for improving performance.
 * Constraint Handling ([An Efficient Constraint Handling Method for Genetic Algorithms](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.33.7291) - Kalyanmoy Deb - 1999).
 * Demetic grouping ([Trivial Geography in Genetic Programming](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.67.9636) - Lee Spector, Jon Klein - 2005).
