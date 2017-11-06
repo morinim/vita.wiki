@@ -254,9 +254,9 @@ int main()
   if (!titanic)
     return EXIT_FAILURE;
 
-  titanic.env.code_length =  130;  // <-- 1
-  titanic.env.individuals = 1000;  // <-- 2
-  titanic.env.generations =  200;  // <-- 3
+  titanic.env.mep.code_length = 130;  // <-- 1
+  titanic.env.individuals = 1000;     // <-- 2
+  titanic.env.generations =  200;     // <-- 3
 
   vita::src_search<> s(titanic, vita::metric_flags::accuracy);
   const auto summary(s.run(10));
@@ -267,7 +267,7 @@ int main()
 ```
 _(the above code is in the [examples/titanic03.cc][11] file)_
 
-1. `titanic.env.code_length = 130;`
+1. `titanic.env.mep.code_length = 130;`
   30% longer individuals. There is more space for a complex solution but also a higher risk of over-fitting.
 
 2. `titanic.env.individuals = 1000;`
