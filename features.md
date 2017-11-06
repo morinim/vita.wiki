@@ -20,7 +20,7 @@
 * Dynamic subset selection ([Dynamic Training Subset Selection for Supervised Learning in Genetic Programming](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.55.1161) - Chris Gathercole, Peter Ross - 1994).
 * FUSS ([Fitness Uniform Optimization](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.137.2999) - Marcus Hutter, Shane Legg - 2006).
 * Gaussian Distribution for Multiclass Object Classification ("Using Gaussian Distribution to Construct Fitnesss Functions in Genetic Programming for Multiclass Object Classification" - Mengjie Zhang, Will Smart - 2005).
-* [MEP](http://www.mepx.org/)-like genotype.
+* [MEP](http://www.mepx.org/about.html)-like genotype.
 * Self-adaptive crossover operator ([Adapting Crossover in Evolutionary Algorithms](https://www.semanticscholar.org/paper/Adapting-Crossover-in-Evolutionary-Algorithms-Spears/140f17b71477b733bda7f3fdf2cfc4c56a5a8b94) - William M. Spears - 1995).
 * Slotted Dynamic Class Boundary Determination ([Multiclass Object Classification Using Genetic Programming](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.153.738) - Mengjie Zhang, Will Smart).
 * Steady state kernel.
