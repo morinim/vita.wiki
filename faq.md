@@ -1,7 +1,7 @@
 # General #
 
 ## Why is this project called Vita? ##
-Vita is the Italian for _life_, a good name for an evolutionary algorithm-based project inspired by biological evolution.
+Vita is the Italian for _life_, a good name for an evolutionary based framework.
 
 ## Who's behind this?
 Vita was originally developed as a closed source project by [EOS](http://www.eosdev.it/) (Pisa - Italy). Although the core development team is still anchored at EOS, Vita is now open source and we would like it to be run by an international team of AI enthusiasts.
