@@ -10,8 +10,8 @@
 
 ## Algorithms
 
-* ALPS [[2](https://github.com/morinim/vita/wiki/bibliography#2)].
-* ARL (Adaptive Representation through Learning - Justinian P. Rosca, Dana H. Ballard - 1996).
+* ALPS [[2](https://github.com/morinim/vita/wiki/bibliography#2)]
+* ARL [[3](https://github.com/morinim/vita/wiki/bibliography#3)]
 * Brood recombination (Greedy recombination and genetic search on the space of computer programs - Walter Alden Tackett - 1995).
 * Cache for improving performance.
 * Constraint Handling ([An Efficient Constraint Handling Method for Genetic Algorithms](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.33.7291) - Kalyanmoy Deb - 1999).
