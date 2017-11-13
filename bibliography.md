@@ -10,7 +10,7 @@ M. Oltean, 2006-06-04, "Multi Expression Programming"
 ```
 G.S. Hornby, 2009, "Steady-State ALPS for Real-Valued Problems"
 Proceedings of the 11th Annual conference on Genetic and evolutionary computation, pp. 795-802
-DOI: http://dx.doi.org/10.1145/1569901.1570011
+DOI: https://doi.org/10.1145/1569901.1570011
 ```
 
 > The objectives of this paper are to describe a steady-state version of the Age-Layered Population Structure (ALPS) Evolutionary Algorithm (EA) and to compare it against other GAs on real-valued problems. Motivation for this work comes from our previous success in demonstrating that a generational version of ALPS greatly improves search performance on a Genetic Programming problem. In making steady-state ALPS, some modifications were made to the method for calculating age and the method for moving individuals up age layers. To demonstrate that ALPS works well on real-valued problems we compare it against CMA-ES and Differential Evolution (DE) on five challenging, real-valued functions and on one real-world problem. While CMA-ES and DE outperform ALPS on the two unimodal test functions, ALPS is much better on the three multimodal test problems and on the real-world problem. Further examination shows that, unlike the other GAs, ALPS maintains a genotypically diverse population throughout the entire search process. These findings strongly suggest that the ALPS paradigm is better able to avoid premature convergence then the other GAs.
@@ -27,7 +27,7 @@ Technical Report University of Rochester, Rochester, NY, USA
 ```
 W.A. Tackett, 1994-01, "Greedy Recombination and Genetic Search on the Space of Computer Programs"
 Proceedings of the Third Workshop on Foundations of Genetic Algorithms. Estes Park, Colorado, USA, July 31 - August 2 1994
-DOI: 10.1016/B978-1-55860-356-1.50017-0
+DOI: https://doi.org/10.1016/B978-1-55860-356-1.50017-0
 ```
 
 > Many natural organisms overproduce zygotes and subsequently decimate the ranks of offspring at some later stage of development. The basic purpose of this behavior is the reduction of parental resource investment in offspring which are less fit than others according to some metabolically cheap fitness measure. An important insight into this process is that for single-pair matings all offspring are products of the same parental genotypes: the selection taking place therefore seeks the most fit recombination of parental traits. This paper presents the Greedy Recombination operator RB(n) for genetic programming, which performs greedy selection among potential crossover sites of a mating pair. The properties of RB(n) are described both from a statistical standpoint and in terms of their effect upon search; comparisons are drawn to existing methods. We formulate the class of constructional problems, which allow precise control over the fitness structure in the space of expressions being searched. The constructional approach is used to create simple GP analogies of the “Royal Road” problems used to study classical GA. The effects of RB(n) upon search properties, fitness distributions, and genotypic variations are examined and contrasted with effects of selection and recombination methods.
