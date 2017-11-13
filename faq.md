@@ -7,6 +7,9 @@ Vita is the Italian for _life_, a good name for an evolutionary based framework.
 Vita was originally developed as a closed source project at [EOS](http://www.eosdev.it/) (Pisa - Italy). Although the core development team is still anchored at EOS, Vita is now open source and we would like it to be run by an international team of AI enthusiasts.
 
 ### _\<Framework X\>_ does _\<feature Y\>_ – why doesn't Vita?
+
+> I don't know the key to success, but the key to failure is trying to please everyone. Plato
+
 We're well aware that there are other awesome frameworks out there and we're not averse to borrowing ideas where appropriate. However, Vita was developed precisely because we were unhappy with the _status quo_, so please be aware that "because \<Framework X\> does it" is not going to be sufficient reason to add a given feature to Vita.
 
 ### Which is the official repository
@@ -37,6 +40,8 @@ The Vita framework provides machine learning (symbolic regression, automatic cla
 * MUCH MORE!
 
 Further details [here](features).
+
+----
 
 ## Contributing
 
