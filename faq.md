@@ -10,7 +10,7 @@ Vita was originally developed as a closed source project at [EOS](http://www.eos
 
 > I don't know the key to success, but the key to failure is trying to please everyone. Plato
 
-We're well aware that there are other awesome frameworks out there and we're not averse to borrowing ideas where appropriate. However, Vita was developed precisely because we were unhappy with the _status quo_, so please be aware that "because \<Framework X\> does it" is not going to be sufficient reason to add a given feature to Vita.
+We're well aware that there are other awesome frameworks out there and we're not averse to borrowing ideas where appropriate. However, Vita was developed precisely because we were unhappy with the _status quo_, so please be aware that "because \<Framework X\> does it" isn't going to be sufficient reason to add a given feature to Vita.
 
 ### Which is the official repository
 https://github.com/morinim/vita/
