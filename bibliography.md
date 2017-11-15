@@ -32,7 +32,7 @@ DOI: https://doi.org/10.1016/B978-1-55860-356-1.50017-0
 
 > Many natural organisms overproduce zygotes and subsequently decimate the ranks of offspring at some later stage of development. The basic purpose of this behavior is the reduction of parental resource investment in offspring which are less fit than others according to some metabolically cheap fitness measure. An important insight into this process is that for single-pair matings all offspring are products of the same parental genotypes: the selection taking place therefore seeks the most fit recombination of parental traits. This paper presents the Greedy Recombination operator RB(n) for genetic programming, which performs greedy selection among potential crossover sites of a mating pair. The properties of RB(n) are described both from a statistical standpoint and in terms of their effect upon search; comparisons are drawn to existing methods. We formulate the class of constructional problems, which allow precise control over the fitness structure in the space of expressions being searched. The constructional approach is used to create simple GP analogies of the “Royal Road” problems used to study classical GA. The effects of RB(n) upon search properties, fitness distributions, and genotypic variations are examined and contrasted with effects of selection and recombination methods.
 
-#### 5 [&rarr;](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.67.9636)
+#### 5[&rarr;](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.67.9636)
 ```
 L. Spector and J. Klein, 2006, "Trivial Geography in Genetic Programming"
 Genetic Programming Theory and Practice III. Genetic Programming, vol 9. Springer, Boston, MA
