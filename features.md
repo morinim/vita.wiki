@@ -15,7 +15,7 @@
 * Brood recombination [[4](https://github.com/morinim/vita/wiki/bibliography#4)]
 * Cache for improving performance.
 * Constraint Handling ([An Efficient Constraint Handling Method for Genetic Algorithms](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.33.7291) - Kalyanmoy Deb - 1999).
-* Demetic grouping ([Trivial Geography in Genetic Programming](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.67.9636) - Lee Spector, Jon Klein - 2005).
+* Demetic grouping - Trivial Geography in Genetic Programming [[5](https://github.com/morinim/vita/wiki/bibliography#5)]
 * Differential evolution ("Differential Evolution - A Practical Approach to Global Optimization" - Ken Price, Rainer Storn, Jouni Lampinen).
 * Dynamic subset selection ([Dynamic Training Subset Selection for Supervised Learning in Genetic Programming](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.55.1161) - Chris Gathercole, Peter Ross - 1994).
 * FUSS ([Fitness Uniform Optimization](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.137.2999) - Marcus Hutter, Shane Legg - 2006).
