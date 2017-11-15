@@ -12,7 +12,7 @@
 
 * ALPS [[2](https://github.com/morinim/vita/wiki/bibliography#2)]
 * ARL [[3](https://github.com/morinim/vita/wiki/bibliography#3)]
-* Brood recombination [[4](https://github.com/morinim/vita/wiki/bibliography#3)]
+* Brood recombination [[4](https://github.com/morinim/vita/wiki/bibliography#4)]
 * Cache for improving performance.
 * Constraint Handling ([An Efficient Constraint Handling Method for Genetic Algorithms](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.33.7291) - Kalyanmoy Deb - 1999).
 * Demetic grouping ([Trivial Geography in Genetic Programming](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.67.9636) - Lee Spector, Jon Klein - 2005).
