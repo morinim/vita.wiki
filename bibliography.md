@@ -25,7 +25,7 @@ Technical Report University of Rochester, Rochester, NY, USA
 
 #### 4
 ```
-W.A. Tackett, 1994-01, "Greedy Recombination and Genetic Search on the Space of Computer Programs"
+W.A. Tackett, 1994, "Greedy Recombination and Genetic Search on the Space of Computer Programs"
 Proceedings of the Third Workshop on Foundations of Genetic Algorithms. Estes Park, Colorado, USA, July 31 - August 2 1994
 DOI: https://doi.org/10.1016/B978-1-55860-356-1.50017-0
 ```
