@@ -17,7 +17,7 @@
 * Constraint Handling ([An Efficient Constraint Handling Method for Genetic Algorithms](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.33.7291) - Kalyanmoy Deb - 1999).
 * Demetic grouping - Trivial Geography in Genetic Programming [[5](https://github.com/morinim/vita/wiki/bibliography#5)]
 * Differential evolution ("Differential Evolution - A Practical Approach to Global Optimization" - Ken Price, Rainer Storn, Jouni Lampinen).
-* Dynamic subset selection [[7](https://github.com/morinim/vita/wiki/bibliography#7)]
+* DSS (Dynamic subset selection) [[7](https://github.com/morinim/vita/wiki/bibliography#7)]
 * FUSS ([Fitness Uniform Optimization](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.137.2999) - Marcus Hutter, Shane Legg - 2006).
 * Gaussian Distribution for Multiclass Object Classification ("Using Gaussian Distribution to Construct Fitnesss Functions in Genetic Programming for Multiclass Object Classification" - Mengjie Zhang, Will Smart - 2005).
 * [MEP](http://www.mepx.org/about.html)-like genotype [[1](https://github.com/morinim/vita/wiki/bibliography#1)]
