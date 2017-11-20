@@ -29,7 +29,7 @@ Later it was migrated to Github (since many people prefer to make contributions 
 
 The Vita framework provides machine learning (symbolic regression, automatic classification, pattern-matching) and agent control capabilities. Given a set of data examples to train against or a simulated environment, you can create applications that can perform many tasks:
 
-* evolve [software agents](https://en.wikipedia.org/wiki/Software_agent) (e.g. human-like artificial players for video games or expert advisors for trading);
+* evolve [software agents](https://en.wikipedia.org/wiki/Software_agent) (e.g. human-like artificial players for video games or [expert advisors for trading](https://github.com/morinim/vita/wiki/forex_tutorial));
 * predict products a user might like given a his past viewing habits;
 * categorize data priority;
 * analyze posted comments to determine whether they have a positive or negative tone;
@@ -38,7 +38,7 @@ The Vita framework provides machine learning (symbolic regression, automatic cla
 * identify patterns in an image;
 * robot design optimization;
 * set-up intrusion detection systems;
-* resolve complex scheduling task,
+* resolve complex [scheduling task](https://github.com/morinim/vita/wiki/scheduling_tutorial),
 * MUCH MORE!
 
 Further details [here](features).
