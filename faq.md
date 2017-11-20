@@ -27,16 +27,18 @@ Later it was migrated to Github (since many people prefer to make contributions 
 
 ### What can Vita do?
 
-The Vita framework provides machine learning (symbolic regression, automatic classification, pattern-matching) and agent control capabilities. Given a set of data examples to train against, you can create applications that can perform many tasks:
+The Vita framework provides machine learning (symbolic regression, automatic classification, pattern-matching) and agent control capabilities. Given a set of data examples to train against or a simulated environment, you can create applications that can perform many tasks:
 
-* evolve human-like artificial players for video games;
+* evolve [software agents](https://en.wikipedia.org/wiki/Software_agent) (e.g. human-like artificial players for video games or expert advisors for trading);
 * predict products a user might like given a his past viewing habits;
-* categorize emails as spam or non-spam;
+* categorize data priority;
 * analyze posted comments to determine whether they have a positive or negative tone;
 * distinguish ads from content;
 * guess how much a user might spend on a given day, given his spending history;
-* extract text from images (OCR);
+* identify patterns in an image;
 * robot design optimization;
+* set-up intrusion detection systems;
+* resolve complex scheduling task,
 * MUCH MORE!
 
 Further details [here](features).
