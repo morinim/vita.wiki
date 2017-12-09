@@ -25,7 +25,7 @@ int main()
 
   // Problem's parameters.
   for (unsigned i(0); i < n_jobs; ++i)
-    prob.sset.insert(vita::ga::parameter(i, -0.5, 23.5));
+    prob.sset.insert(vita::ga::parameter(i, {-0.5, 23.5}));
 
   return 0;
 }
