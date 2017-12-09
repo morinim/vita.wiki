@@ -13,7 +13,7 @@ The problem we want to solve is to get from a starting point to a goal point avo
 The general idea is to consider an individual as a sequence of moves an a grid:
 
 ```
-individual = {north, north, west, south, east... }
+individual = {north, north, west, south, east, south... }
 ```
 
 With Vita this can be done defining a new `move` class that encodes the `i-th` move / step of a path:
@@ -24,27 +24,27 @@ class move : public vita::ga::integer
 public:
   enum cardinal_dir {north, south, west, east};
 
-  explicit move(unsigned step) : vita::ga::integer(step, 0, 4)  {}
+  move() : vita::ga::integer({0, 4})  {}
 
   /* ... */
 };
 ```
 
-A `move` is just an integer terminal (`vita::ga::integer` with four distinct value) and, essentially, it's syntactic sugar.
+A `move` is just an integer terminal (`vita::ga::integer` with four distinct value) and, essentially, it's just syntactic sugar.
 
-Having established a one-to-one relationship between a *locus* of an individual and a step of the path (the entire genome codifies a path on the grid) the next question is about the maximum path length.
+The chromosome/individual will contain a sequence of `move`s (with a one-to-one relationship between a *locus* of an individual and a step of the path).
+
+Now the question is: what is the maximum path length?
 
 The answer has a direct impact on the size of an individual / chromosome. The optimal solution cannot be longer than the number of cells on the grid (`m.size() * m[0].size()`).
 
 That, despite being a rough approximation, it's enough for an example:
 
 ```C++
-const std::size_t sup_length(m.size() * m[0].size());
-
 vita::problem prob;
 
-for (unsigned step(0); step < sup_length; ++step)
-  prob.sset.insert<move>(step);
+const std::size_t length(m.size() * m[0].size());
+prob.chromosome<move>(length);
 ```
 
 The `run` function performs, on the map/grid, the moves encoded in an individual from a starting point to the final point reached:
