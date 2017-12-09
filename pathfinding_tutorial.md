@@ -30,7 +30,7 @@ public:
 };
 ```
 
-A `move` is just an integer terminal (`vita::ga::integer` with four distinct value) and, essentially, it's just syntactic sugar.
+A `move` is an integer terminal (`vita::ga::integer` with four distinct value) and, essentially, it's just syntactic sugar.
 
 The chromosome/individual will contain a sequence of `move`s (with a one-to-one relationship between a *locus* of an individual and a step of the path).
 
@@ -43,11 +43,11 @@ That, despite being a rough approximation, it's enough for an example:
 ```C++
 vita::problem prob;
 
-const std::size_t length(m.size() * m[0].size());
+const auto length(m.size() * m[0].size());
 prob.chromosome<move>(length);
 ```
 
-The `run` function performs, on the map/grid, the moves encoded in an individual from a starting point to the final point reached:
+The `run` function performs, on the map/grid, the moves encoded in an individual (from a starting point to the final point reached):
 
 ```C++
 std::tie(final_cell, length_of_path) = run(individual, maze, start, goal)
