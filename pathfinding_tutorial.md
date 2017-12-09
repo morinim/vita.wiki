@@ -41,7 +41,7 @@ The answer has a direct impact on the size of an individual / chromosome. The op
 That, despite being a rough approximation, it's enough for an example:
 
 ```C++
-vita::problem prob;
+problem prob;
 
 const auto length(m.size() * m[0].size());
 prob.chromosome<move>(length);
@@ -58,7 +58,7 @@ std::tie(final_cell, length_of_path) = run(individual, maze, start, goal)
 The fitness function is:
 
 ```C++
-auto f = [maze, start, goal](const vita::i_ga &x)
+auto f = [maze, start, goal](const i_ga &x)
 {
   const auto final(run(x, maze, start, goal));
 
