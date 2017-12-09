@@ -153,7 +153,7 @@ const std::size_t sup_length(m.size() * m[0].size() * 4);
 
 allows GA to consistently find a solution. So the real problem is in the adopted encoding scheme.
 
-To take advantage of the nature of the maze we change the `move` class to a `direction` class. Now `direction::west` means (to the `run` function): "walk westbound till hitting a wall / reaching a crossing". This allows to store in a single locus what previously required multiple steps (*loci*).
+To take advantage of the nature of the maze we change the `move` class to a `direction` class. Now `direction::west` means (to the `run` function): *walk westbound till hitting a wall / reaching a crossing*. This allows to store in a single locus what previously required multiple steps (*loci*).
 
 This simple modification is very effective:
 
