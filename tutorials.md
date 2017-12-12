@@ -1,7 +1,7 @@
 Level            | Genetic Programming            | Genetic Algorithms   | Differential Evolution |
 -----------------|--------------------------------|----------------------|------------------------|
 **Introductory** | [Classification - Titanic][1]  | [String guessing][5] | [Scheduling][3]        |
-                 |                                | [Pathfinding][2]     |                        |
+a                 |  v                              | [Pathfinding][2]     |                        |
 **Advanced**     | [Software agent - Forex EA][4] |                      |                        |
 
 [1]: titanic_tutorial
