@@ -83,3 +83,10 @@ As you can see running the code, a small population can find, in a few generatio
 ---
 
 The full source for this example is contained in the [examples/string_guess.cc](https://github.com/morinim/vita/blob/master/src/examples/string_guess.cc) file.
+
+---
+
+Further readings:
+
+- the Hacker News [discussion](https://news.ycombinator.com/item?id=3047046)
+- [string guessing from scratch](https://github.com/morinim/documents/blob/master/ga_string_guessing/article.md) in Python
