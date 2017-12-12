@@ -50,7 +50,7 @@ public:
 };
 ```
 
-The important thing to remember is that the building blocks of an individual must be terminal symbols ([`vita::terminal`](https://github.com/morinim/vita/blob/master/src/kernel/terminal.h)). Here we use a predefined specialization for integers ([`vita::ga::integer`)](https://github.com/morinim/vita/blob/master/src/kernel/ga/primitive.h)).
+The important thing to remember is that the building blocks of an individual must be terminal symbols ([`vita::terminal`](https://github.com/morinim/vita/blob/master/src/kernel/terminal.h)). Here we use a predefined specialization for integers ([`vita::ga::integer`](https://github.com/morinim/vita/blob/master/src/kernel/ga/primitive.h)).
 
 Last but not least the fitness function:
 
