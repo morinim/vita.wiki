@@ -24,7 +24,7 @@ The ingredients of a genetic algorithm are:
 
 So let's see how to specify them in Vita.
 
-The size of population, as well as many other parameters, is controlled via the `environment` structure (part of the `problem class). `300` individuals are probably enough:
+The size of population, as well as many other parameters, is controlled via the `environment` structure (part of the `problem` class). `300` individuals are probably enough:
 
 ```C++
 problem prob;
