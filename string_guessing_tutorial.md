@@ -8,7 +8,7 @@ We want to guess a secret phrase by evolving a random set of initial guesses.
 
 The problem is somewhat similar to:
 
-- [Hangman](https://en.wikipedia.org/wiki/Hangman_(game)): you pass a letter sequence to the person who knows the target word, and the only feedback you get is how many of your letters are correct
+- [Hangman](https://en.wikipedia.org/wiki/Hangman_(game)): you pass a letter sequence to the person who knows the target word and the only feedback you get is how many of your letters are correct
 - [Mastermind](https://en.wikipedia.org/wiki/Mastermind_(board_game)) / [Bulls and Cows](https://en.wikipedia.org/wiki/Bulls_and_cows) using only the white key pegs
 
 and is related to the [Dawkins' weasel](https://en.wikipedia.org/wiki/Weasel_program) thought experiment.
