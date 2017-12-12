@@ -89,4 +89,4 @@ The full source for this example is contained in the [examples/string_guess.cc](
 Further readings:
 
 - the Hacker News [discussion](https://news.ycombinator.com/item?id=3047046)
-- [string guessing from scratch](https://github.com/morinim/documents/blob/master/ga_string_guessing/article.md) in Python
+- [string guessing doesn't work](https://github.com/morinim/documents/blob/master/ga_string_guessing/article.md) (in Python)
