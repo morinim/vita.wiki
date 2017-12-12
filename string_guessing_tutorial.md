@@ -22,7 +22,7 @@ The ingredients of a genetic algorithm are:
 - a fitness function;
 - the evolution strategy.
 
-So let's see hot to specify them in Vita.
+So let's see how to specify them in Vita.
 
 The size of population, as well as many other parameters are controlled by parameters of the `environment` structure (part of the `problem class). `300` individuals are probably enough:
 
