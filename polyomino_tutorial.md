@@ -10,17 +10,17 @@ The puzzle in the picture comes from a [Stackoverflow's question](https://stacko
 
 ## Generalities
 
-A **polyomino** is a simply connected tile obtained by gluing toghether rookwise connected unit squares.
+A **polyomino** is a simply connected tile obtained by gluing together rookwise connected unit squares.
 
-[Examples of polyomino](img/polyomino01.png)
+![Examples of polyomino](img/polyomino01.png)
 
 A **tiling** of a region by a set of polyominoes is a partition of the region into images of the tiles by isometries.
 
-[Examples of tiling](img/polyomino01.png).
+![Examples of tiling](img/polyomino01.png).
 
 A **tiling by transposition** is a tiling where isometries are restricted to translations.
 
-[Other examples of polyomino](img/polyomino03.png).
+![Other examples of polyomino](img/polyomino03.png).
 
 Our puzzle has 13 polyominoes (which can be rotated and reflected) and a 8x8 board.
 
