@@ -1,6 +1,6 @@
 # Polyomino puzzle
 
-<img src="img/polyomino.jpg" width="200" alt="Solving polyomino puzzle via genetic algorithms" />
+<img src="img/polyomino.jpg" width="200" align="left" alt="Solving polyomino puzzle via genetic algorithms" />
 
 The general challenge posed is to tile a given region with a given set of [polyominoes](https://en.wikipedia.org/wiki/Polyomino).
 
@@ -12,11 +12,11 @@ The puzzle in the picture comes from a [Stackoverflow's question](https://stacko
 
 A **polyomino** is a simply connected tile obtained by gluing together rookwise connected unit squares.
 
-<img src="img/polyomino01.png" width="400" alt="Examples of polyomino" />
+<img src="img/polyomino01.png" width="400" align="center" alt="Examples of polyomino" />
 
 A **tiling** of a region by a set of polyominoes is a partition of the region into images of the tiles by isometries.
 
-![Examples of tiling](img/polyomino01.png).
+<img src="img/polyomino02.png" align="center" alt="Examples of tiling" />
 
 A **tiling by transposition** is a tiling where isometries are restricted to translations.
 
