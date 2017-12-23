@@ -24,7 +24,7 @@ A **tiling by transposition** is a tiling where isometries are restricted to tra
 
 Our puzzle has 13 polyominoes (which can be rotated and reflected) and a 8x8 board.
 
-## First approach
+## First idea
 
 In this case the classical binary encoding is quite straight, a piece can be:
 
@@ -53,6 +53,13 @@ It sums up to 9 bits for a piece. Since we have 13 pieces a total of `117` bits 
 ```
 
 The fitness can be calculated by placing each piece in the frame, ignoring any parts that lie out of the frame, and then adding up the number of empty squares. When that hits zero, we have a solution.
+
+The model is simple but there are some questionable aspects:
+
+1. > The user should select the **smallest** alphabet that permits a natural expression of the problem.
+
+## Start coding
+
 
 
 The full source code for the improved example is contained in the [examples/pathfinding02.cc](https://github.com/morinim/vita/blob/master/src/examples/pathfinding02.cc) file.
