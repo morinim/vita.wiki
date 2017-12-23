@@ -1,0 +1,58 @@
+# Polyomino puzzle
+
+![Solving polyomino puzzle via genetic algorithms](img/polyomino.jpg)
+
+The general challenge posed is to tile a given region with a given set of [polyominoes](https://en.wikipedia.org/wiki/Polyomino).
+
+The puzzle in the picture comes from a [Stackoverflow's question](https://stackoverflow.com/q/47858717/3235496) and is used extensively in the examples.
+
+---
+
+## Generalities
+
+A **polyomino** is a simply connected tile obtained by gluing toghether rookwise connected unit squares.
+
+[Examples of polyomino](img/polyomino01.png)
+
+A **tiling** of a region by a set of polyominoes is a partition of the region into images of the tiles by isometries.
+
+[Examples of tiling](img/polyomino01.png).
+
+A **tiling by transposition** is a tiling where isometries are restricted to translations.
+
+[Other examples of polyomino](img/polyomino03.png).
+
+Our puzzle has 13 polyominoes (which can be rotated and reflected) and a 8x8 board.
+
+## First approach
+
+In this case the classical binary encoding is quite straight, a piece can be:
+
+- the original way up or flipped (1 bit);
+- rotated by 0 (i.e. none), 90, 180 or 270 degs (2 bits);
+- at position `(x, y)`, where `x` and `y` go from `0` to `7` (3 bits for each coordinate).
+
+It sums up to 9 bits for a piece. Since we have 13 pieces a total of `117` bits is required.
+
+```
+     ***         ***
+      *          * *
+  1st piece    2nd piece
+ F R   Y   X  F R   Y   X
+|0 00 010 010|1 01 101 100| ...
+ ^ ^   ^   ^  ^ ^   ^   ^
+ | |   |   |  | |   |   +---- x position 4         **
+ | |   |   |  | |   +-------- y position 5          *
+ | |   |   |  | +------------ rotated by 90 deg    **
+ | |   |   |  +-------------- flipped
+ | |   |   |
+ | |   |   +----------------- x position 2
+ | |   +--------------------- y position 2         ***
+ | +------------------------- not rotated           *
+ +--------------------------- not flipped
+```
+
+The fitness can be calculated by placing each piece in the frame, ignoring any parts that lie out of the frame, and then adding up the number of empty squares. When that hits zero, we have a solution.
+
+
+The full source code for the improved example is contained in the [examples/pathfinding02.cc](https://github.com/morinim/vita/blob/master/src/examples/pathfinding02.cc) file.
