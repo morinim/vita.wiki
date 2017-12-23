@@ -4,7 +4,7 @@
 
 The general challenge posed is to tile a given region with a given set of [polyominoes](https://en.wikipedia.org/wiki/Polyomino).
 
-The puzzle in the picture comes from a [Stackoverflow's question](https://stackoverflow.com/q/47858717/3235496) and is used extensively in the examples.
+The puzzle in the picture comes from a [Stackoverflow's question](https://stackoverflow.com/q/47858717/3235496) and is used extensively in the tutorial.
 
 ---
 
@@ -163,6 +163,18 @@ There are two interesting points:
 - configurations are initially inserted in a set (`std::set<shape> ms`) and then in the effectively used data structure (`piece_masks`);
 - the `put` function tries to place a piece on the board at position `(y, x)`. If parts of the piece lie out of the frame the placement is not considered (`put` returns `empty`).
 
-These expediences reduce the search space from `2^117` to about `6.19E28 ≈ 2^95.6` elements (still giant).
+These expediences reduce the search space from `2^117` to about `6.19E28 ≈ 2^95.6` elements.
+
+Now the GAs related coding:
+
+```C++
+  problem prob;
+  prob.env.individuals = 500;
+  prob.env.generations = 1000;
+
+  for (std::size_t i(0); i < piece_masks.size(); ++i)
+    prob.sset.insert(ga::parameter<ga::integer>(i, {0, piece_masks[i].size()}));
+```
+
 
 The full source code for the improved example is contained in the [examples/polyomino01.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino01.cc) file.
