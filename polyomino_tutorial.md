@@ -28,8 +28,8 @@ Our reference puzzle has 13 polyominoes (which can be rotated and reflected) and
 
 In this case the classical binary encoding is quite straight, a piece can be:
 
-- the original way up or flipped (1 bit);
-- rotated by 0 (i.e. none), 90, 180 or 270 degrees (2 bits);
+- the original way or flipped left-right(1 bit);
+- rotated counterclockwise by 0 (i.e. none), 90, 180 or 270 degrees (2 bits);
 - at position `(x, y)`, where `x` and `y` go from `0` to `7` (3 bits for each coordinate).
 
 It sums up to 9 bits for a piece. Since we have 13 pieces a total of `117` bits is required.
@@ -63,9 +63,17 @@ The model is simple but there are some questionable aspects:
    Our approach allows the same configuration to be expressed in multiple ways. E.g.
 
    ```
+   PIECE   EQUIVALENT CODINGS
    ***     0 00 ...
     *      1 00 ...
+
+   ---
+
+   **      0 00 ...
+   *       1 10 ...
+   **
    ```
+
 
 ## Start coding
 
