@@ -16,7 +16,7 @@ A **polyomino** is a simply connected tile obtained by gluing together rookwise 
 
 A **tiling** of a region by a set of polyominoes is a partition of the region into images of the tiles by isometries.
 
-<img src="img/polyomino02.png" width="350" alt="Examples of tiling" />
+<img src="img/polyomino02.png" width="200" alt="Examples of tiling" />
 
 A **tiling by transposition** is a tiling where isometries are restricted to translations.
 
