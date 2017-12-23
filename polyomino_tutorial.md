@@ -12,7 +12,7 @@ The puzzle in the picture comes from a [Stackoverflow's question](https://stacko
 
 A **polyomino** is a simply connected tile obtained by gluing together rookwise connected unit squares.
 
-![Examples of polyomino](img/polyomino01.png)
+<img src="img/polyomino01.png" width="400" alt="Examples of polyomino" />
 
 A **tiling** of a region by a set of polyominoes is a partition of the region into images of the tiles by isometries.
 
