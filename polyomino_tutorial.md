@@ -89,7 +89,7 @@ We can make up for these issue by:
 
 ## Start coding
 
-A piece, a single piece on the board or the full configuration of a board can be represented using integer matrices:
+A piece, a single-piece-on-the-board or the full configuration of a board can be represented using integer matrices:
 
 ```C++
 using shape = vita::matrix<int>;
@@ -110,7 +110,7 @@ shape t_tetromino = { {'T', 'T', 'T'},
                       { 0 , 'T',  0 } };
 ```
 
-(using a different character for distinct pieces allows to recognize pieces when placed side by side on the board).
+(using different characters for distinct pieces allows piece recognition when pieces are placed side by side on the board).
 
 The configuration in the first picture is expressed as:
 
@@ -125,7 +125,7 @@ shape solution = { {'T', 'T', 'T', 'C', 'C', 'C', 'Q', 'Q'},
                    {'R', 'R', 'R', '>', 't', 't', 't', 't'} };
 ```
 
-The code for the enumeration of valid configuration is:
+The code for the enumeration of valid configurations is:
 
 ```C++
 
@@ -163,4 +163,6 @@ There are two interesting points:
 - configurations are initially inserted in a set (`std::set<shape> ms`) and then in the effectively used data structure (`piece_masks`);
 - the `put` function tries to place a piece on the board at position `(y, x)`. If parts of the piece lie out of the frame the placement is not considered (`put` returns `empty`).
 
-The full source code for the improved example is contained in the [examples/pathfinding02.cc](https://github.com/morinim/vita/blob/master/src/examples/pathfinding02.cc) file.
+These expediences reduce the search space from `2^117` to about `6.19E28 ≈ 2^95.6` elements (still giant).
+
+The full source code for the improved example is contained in the [examples/polyomino01.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino01.cc) file.
