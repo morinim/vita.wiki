@@ -35,21 +35,21 @@ In this case the classical binary encoding is quite straight, a piece can be:
 It sums up to 9 bits for a piece. Since we have 13 pieces a total of `117` bits is required.
 
 ```
-     ***         ***
-      *          * *
-  1st piece    2nd piece
- F R   Y   X  F R   Y   X
-|0 00 010 010|1 01 101 100| ...
- ^ ^   ^   ^  ^ ^   ^   ^
- | |   |   |  | |   |   +---- x position 4         **
- | |   |   |  | |   +-------- y position 5          *
- | |   |   |  | +------------ rotated by 90 deg    **
- | |   |   |  +-------------- flipped
- | |   |   |
- | |   |   +----------------- x position 2
- | |   +--------------------- y position 2         ***
- | +------------------------- not rotated           *
- +--------------------------- not flipped
+     ***           ***
+      *            * *
+  1st piece      2nd piece
+ F R   Y   X    F R   Y   X
+| 0 00 010 010 | 1 01 101 100 | ...
+  ^ ^   ^   ^    ^ ^   ^   ^
+  | |   |   |    | |   |   +---- x position 4         **
+  | |   |   |    | |   +-------- y position 5          *
+  | |   |   |    | +------------ rotated by 90 deg    **
+  | |   |   |    +-------------- flipped
+  | |   |   |
+  | |   |   +------------------- x position 2
+  | |   +----------------------- y position 2         ***
+  | +--------------------------- not rotated           *
+  +----------------------------- not flipped
 ```
 
 The fitness can be calculated by placing each piece in the frame, ignoring any parts that lie out of the frame, and then adding up the number of empty squares. When that hits zero, we have a solution.
