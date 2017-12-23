@@ -64,6 +64,7 @@ The model is simple but there are some questionable aspects:
 
    ```
    PIECE   EQUIVALENT CODINGS
+
    ***     0 00 ...
     *      1 00 ...
 
@@ -74,9 +75,57 @@ The model is simple but there are some questionable aspects:
    **
    ```
 
+2. Considering the full range of coordinates (`[0;7] x [0;7]`) for every piece is too much (and somewhat misleading for fitness evaluation).
+
+We can make up for these issue by:
+- enumerating the valid configurations of a single place;
+- giving up the binary encoding (which doesn't offer any advantage) and using a vector of integers (configuration indices) to represent individuals.
 
 ## Start coding
 
+A piece, a single piece on the board or the full configuration of a board can be represented using integer matrices:
 
+```C++
+using shape = vita::matrix<int>;
+```
+
+So:
+
+```C++
+shape 
+```
+
+```C++
+
+const std::size_t board_height = 8;
+const std::size_t board_width  = 8;
+
+using shape = vita::matrix<int>;
+
+std::size_t add_piece_variants(const shape &piece)
+{
+  std::set<shape> ms;
+
+  const shape empty(board_height, board_width);
+
+  for (unsigned reflection(0); reflection <= 1; ++reflection)
+    for (unsigned rotation(0); rotation <= 3; ++rotation)
+      for (unsigned y(0); y < board_height; ++y)
+        for (unsigned x(0); x < board_width; ++x)
+        {
+          const shape piece1(vita::rot90(reflection ? vita::fliplr(piece)
+                                                    : piece,
+                                         rotation));
+
+          const shape mask(put(piece1, empty, y, x));
+          if (mask != empty)
+            ms.insert(mask);
+        }
+
+  piece_masks.emplace_back(ms.begin(), ms.end());
+
+  return ms.size();
+}
+```
 
 The full source code for the improved example is contained in the [examples/pathfinding02.cc](https://github.com/morinim/vita/blob/master/src/examples/pathfinding02.cc) file.
