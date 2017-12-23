@@ -1,6 +1,6 @@
 # Polyomino puzzle
 
-<img src="img/polyomino.jpg" width="200" align="left" alt="Solving polyomino puzzle via genetic algorithms" />
+<img src="img/polyomino.jpg" width="200" alt="Solving polyomino puzzle via genetic algorithms" />
 
 The general challenge posed is to tile a given region with a given set of [polyominoes](https://en.wikipedia.org/wiki/Polyomino).
 
