@@ -4,7 +4,7 @@
 
 The general challenge posed is to tile a given region with a given set of [polyominoes](https://en.wikipedia.org/wiki/Polyomino).
 
-The puzzle in the picture comes from a [Stackoverflow's question](https://stackoverflow.com/q/47858717/3235496) and is used extensively in the tutorial.
+The puzzle in the picture comes from a [Stackoverflow's question](https://stackoverflow.com/q/47858717/3235496) and is used extensively in this tutorial.
 
 ---
 
