@@ -14,13 +14,19 @@ A **polyomino** is a simply connected tile obtained by gluing together rookwise 
 
 <img src="img/polyomino01.png" width="400" alt="Examples of polyomino" />
 
+---
+
 A **tiling** of a region by a set of polyominoes is a partition of the region into images of the tiles by isometries.
 
 <img src="img/polyomino02.png" width="200" alt="Examples of tiling" />
 
+---
+
 A **tiling by transposition** is a tiling where isometries are restricted to translations.
 
 <img src="img/polyomino03.png" width="500" alt="Other examples of polyomino" />
+
+---
 
 Our reference puzzle has 13 polyominoes (which can be rotated and reflected) and a 8x8 board.
 
@@ -60,7 +66,7 @@ The model is simple but there are some questionable aspects:
    >
    > (Genetic Algorithms - David E. Goldberg - chapter about Codings)
 
-   Our approach allows the same configuration to be expressed in multiple ways. E.g.
+   but, unfortunately, the same configuration can be expressed in multiple ways. E.g.
 
    ```
    PIECE   EQUIVALENT CODINGS
@@ -92,6 +98,7 @@ using shape = vita::matrix<int>;
 For instance:
 
 ```C++
+// `0` marks an empty square
 shape t_tetromino = { {1, 1, 1},
                       {0, 1, 0} };
 ```
@@ -118,32 +125,32 @@ shape solution = { {'T', 'T', 'T', 'C', 'C', 'C', 'Q', 'Q'},
                    {'R', 'R', 'R', '>', 't', 't', 't', 't'} };
 ```
 
+The code for the enumeration of valid configuration is:
 
 ```C++
 
 const std::size_t board_height = 8;
 const std::size_t board_width  = 8;
 
-using shape = vita::matrix<int>;
+std::vector<std::vector<shape>> piece_masks;
 
 std::size_t add_piece_variants(const shape &piece)
 {
   std::set<shape> ms;
 
-  const shape empty(board_height, board_width);
+  const shape empty(board_height, board_width);  // filled with `0`s
 
   for (unsigned reflection(0); reflection <= 1; ++reflection)
     for (unsigned rotation(0); rotation <= 3; ++rotation)
       for (unsigned y(0); y < board_height; ++y)
         for (unsigned x(0); x < board_width; ++x)
         {
-          const shape piece1(vita::rot90(reflection ? vita::fliplr(piece)
-                                                    : piece,
-                                         rotation));
+          shape flipped(reflection ? vita::fliplr(piece) : piece);
+          shape piece1(vita::rot90(flipped, rotation));
 
-          const shape mask(put(piece1, empty, y, x));
-          if (mask != empty)
-            ms.insert(mask);
+          shape piece_on_board(put(piece1, empty, y, x));
+          if (piece_on_board != empty)
+            ms.insert(piece_on_board);
         }
 
   piece_masks.emplace_back(ms.begin(), ms.end());
@@ -151,5 +158,9 @@ std::size_t add_piece_variants(const shape &piece)
   return ms.size();
 }
 ```
+
+There are two interesting points:
+- configurations are initially inserted in a set (`std::set<shape> ms`) and then in the effectively used data structure (`piece_masks`);
+- the `put` function tries to place a piece on the board at position `(y, x)`. If parts of the piece lie out of the frame the placement is not considered (`put` returns `empty`).
 
 The full source code for the improved example is contained in the [examples/pathfinding02.cc](https://github.com/morinim/vita/blob/master/src/examples/pathfinding02.cc) file.
