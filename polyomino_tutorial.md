@@ -20,7 +20,7 @@ A **tiling** of a region by a set of polyominoes is a partition of the region in
 
 A **tiling by transposition** is a tiling where isometries are restricted to translations.
 
-<img src="img/polyomino03.png" width="450" alt="Other examples of polyomino" />
+<img src="img/polyomino03.png" width="500" alt="Other examples of polyomino" />
 
 Our puzzle has 13 polyominoes (which can be rotated and reflected) and a 8x8 board.
 
@@ -35,10 +35,10 @@ In this case the classical binary encoding is quite straight, a piece can be:
 It sums up to 9 bits for a piece. Since we have 13 pieces a total of `117` bits is required.
 
 ```
-     ***           ***
-      *            * *
-  1st piece      2nd piece
- F R   Y   X    F R   Y   X
+      ***           ***
+       *            * *
+   1st piece      2nd piece
+  F R   Y   X    F R   Y   X
 | 0 00 010 010 | 1 01 101 100 | ...
   ^ ^   ^   ^    ^ ^   ^   ^
   | |   |   |    | |   |   +---- x position 4         **
