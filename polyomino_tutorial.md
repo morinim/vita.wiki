@@ -89,11 +89,35 @@ A piece, a single piece on the board or the full configuration of a board can be
 using shape = vita::matrix<int>;
 ```
 
-So:
+For instance:
 
 ```C++
-shape 
+shape t_tetromino = { {1, 1, 1},
+                      {0, 1, 0} };
 ```
+
+or, even better:
+
+```C++
+shape t_tetromino = { {'T', 'T', 'T'},
+                      { 0 , 'T',  0 } };
+```
+
+(using a different character for distinct pieces allows to recognize pieces when placed side by side on the board).
+
+The configuration in the first picture is expressed as:
+
+```C++
+shape solution = { {'T', 'T', 'T', 'C', 'C', 'C', 'Q', 'Q'},
+                   {'H', 'T', 'H', 'C', '*', 'C', 'Q', 'Q'},
+                   {'H', 'H', 'H', '*', '*', '*', 'S', 'S'},
+                   {'H', '~', 'H', '*', '=', '=', 'S', '!'},
+                   {'~', '~', '=', '=', '=', 'S', 'S', '!'},
+                   {'~', '>', '>', '>', 'L', 'L', 'L', '!'},
+                   {'R', 'R', 'R', '>', 'L', 't', 'L', 'L'},
+                   {'R', 'R', 'R', '>', 't', 't', 't', 't'} };
+```
+
 
 ```C++
 
