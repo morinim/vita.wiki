@@ -20,7 +20,7 @@ A **tiling** of a region by a set of polyominoes is a partition of the region in
 
 A **tiling by transposition** is a tiling where isometries are restricted to translations.
 
-![Other examples of polyomino](img/polyomino03.png)
+<img src="img/polyomino03.png" width="400" alt="Other examples of polyomino" />
 
 Our puzzle has 13 polyominoes (which can be rotated and reflected) and a 8x8 board.
 
