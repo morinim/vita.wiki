@@ -22,7 +22,7 @@ A **tiling by transposition** is a tiling where isometries are restricted to tra
 
 <img src="img/polyomino03.png" width="500" alt="Other examples of polyomino" />
 
-Our puzzle has 13 polyominoes (which can be rotated and reflected) and a 8x8 board.
+Our reference puzzle has 13 polyominoes (which can be rotated and reflected) and a 8x8 board.
 
 ## First idea
 
@@ -57,6 +57,15 @@ The fitness can be calculated by placing each piece in the frame, ignoring any p
 The model is simple but there are some questionable aspects:
 
 1. > The user should select the **smallest** alphabet that permits a natural expression of the problem.
+   >
+   > (Genetic Algorithms - David E. Goldberg - chapter about Codings)
+
+   Our approach allows the same configuration to be expressed in multiple ways. E.g.
+
+   ```
+   ***     0 00 ...
+    *      1 00 ...
+   ```
 
 ## Start coding
 
