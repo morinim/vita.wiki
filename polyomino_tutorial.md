@@ -160,10 +160,10 @@ std::size_t add_piece_variants(const shape &piece)
 ```
 
 There are two interesting points:
-- configurations are initially inserted in a set (`std::set<shape> ms`) and then in the effectively used data structure (`piece_masks`);
-- the `put` function tries to place a piece on the board at position `(y, x)`. If parts of the piece lie out of the frame the placement is not considered (`put` returns `empty`).
+- configurations are initially inserted in a set (`std::set<shape> ms`) and then in the finale data structure (`piece_masks`). The set filters out duplicates;
+- the `put` function tries to place a piece on the board at position `(y, x)`. If parts of the piece lie out of the frame, the placement is not considered (`put` returns `empty`).
 
-These expediences reduce the search space from `2^117` to about `6.19E28 ≈ 2^95.6` elements.
+These expediences reduce the search space from `2^117` to about `6.19E28 ≈ 2^96` elements.
 
 Now the GAs related coding:
 
