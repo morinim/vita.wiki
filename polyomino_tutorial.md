@@ -258,7 +258,7 @@ Seems good, but
 - how to be sure? 
 - can it be improved?
 
-(the full source code of the example is contained in the [examples/polyoino01.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino01.cc) file)
+(the full source code of the example is contained in the [examples/polyomino01.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino01.cc) file)
 
 ## Random search
 
@@ -291,7 +291,13 @@ void random_put(const shape &base)
 
 This is a completely uninformed (i.e. blind) search and the infrastructure (`shape`, `piece_masks`, `put`, `add_piece_variant`) is shared with the previous example.
 
-We have introduced just a small improvement. Consider this pla
+We have introduced just a small improvement. Consider the following situation:
+
+<img src="img/polyomino04.png" width="200" alt="Illogical placement of a piece" />
+
+It's a legal but illogical placement. Given our set of pieces, every surrounded single square cannot be filled. Every time we place a piece in such a way, we're giving away our winning chances.  
+
+The `circled` function checks if a location is surrounded (locations at North, South, East and West are occupied or out of the frame) while `circled_zero` function counts how many surrounded empty location are present on the board.
 
 (the source code of this test is contained in the [examples/polyoino00.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino00.cc) file)
 
