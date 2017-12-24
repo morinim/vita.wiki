@@ -25,11 +25,19 @@ int main()
 
   // Problem's parameters.
   for (unsigned i(0); i < n_jobs; ++i)
-    prob.sset.insert(ga::parameter(i, {-0.5, 23.5}));
+    prob.sset.insert<ga::real>( range(-0.5, 23.5) );
 }
 ```
 
 The random range for starting times is slightly larger than the feasible one (`[0.0, 23.0]`). This is intentional and improves DE results.
+
+An alternative to specify problem's parameter is:
+
+```C++
+prob.chromosome<ga::real>(n_jobs, range(-0.5, 23.5));
+```
+
+which is simpler but less flexible since it doesn't allow to use a different range for each parameter.
 
 An obvious constraints is that all jobs start at a nonnegative time and that they start more than their length prior to the 24 hour limit.
 
