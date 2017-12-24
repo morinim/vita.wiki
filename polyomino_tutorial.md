@@ -189,7 +189,7 @@ The `for` loop defines the chromosome format:
 [ integer in range R0 | integer in range R1 | ... | integer in range R12 ]
 ```
 
-The other essential element of GAs is the fitness function:
+The other essential element of a GA is the fitness function:
 
 ```C++
 auto f = [](const i_ga &ind) -> fitness_t
@@ -206,7 +206,7 @@ auto f = [](const i_ga &ind) -> fitness_t
 };
 ```
 
-It simply counts the non-empty locations.
+which simply counts the non-empty locations.
 
 Finally, to start the search:
 
@@ -258,9 +258,43 @@ Seems good, but
 - how to be sure? 
 - can it be improved?
 
-(the full source code of the example is contained in the [examples/polyomino01.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino01.cc) file)
+(the full source code of the example is contained in the [examples/polyoino01.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino01.cc) file)
 
 ## Random search
+
+A random search is a good reference test and it isn't difficulto to code:
+
+```C++
+void random_put(const shape &base)
+{
+  int max = 0;
+
+  while (max < 64)
+  {
+    shape board(base);
+
+    for (const auto &piece : piece_masks)
+      board += vita::random::element(piece);
+
+    int filled(std::count_if(board.begin(), board.end(),
+                             [](unsigned v) { return v != 0; }));
+
+    if (filled > max)
+    {
+      max = filled;
+      std::cout << filled << '\n';
+      print_board(board);
+    }
+  }
+}
+```
+
+This is a completely uninformed (i.e. blind) search and the infrastructure (`shape`, `piece_masks`, `put`, `add_piece_variant`) is shared with the previous example.
+
+We have introduced just a small improvement. Consider this pla
+
+(the source code of this test is contained in the [examples/polyoino00.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino00.cc) file)
+
 
 ## Improving the search method
 
