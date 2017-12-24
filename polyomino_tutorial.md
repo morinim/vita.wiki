@@ -172,9 +172,15 @@ Now the GAs related coding:
   prob.env.individuals = 500;
   prob.env.generations = 1000;
 
-  for (std::size_t i(0); i < piece_masks.size(); ++i)
-    prob.sset.insert(ga::parameter<ga::integer>(i, {0, piece_masks[i].size()}));
+  for (const auto &piece : piece_masks)
+    prob.sset.insert<ga::integer>( range(0, piece.size()) );
 ```
 
+The for loop defines the chromosome format:
 
+```
+ Piece 1              Piece 2                     Piece 13
+[integer in range R0 | integer in range R1 | ... | integer in range R12]
+```
+ 
 The full source code for the improved example is contained in the [examples/polyomino01.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino01.cc) file.
