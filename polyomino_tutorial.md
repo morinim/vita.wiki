@@ -253,6 +253,14 @@ D M D . I H K K
 M M M M I I I I
 ```
 
-Seems good, but how to be sure?
+Seems good, but
+
+- how to be sure? 
+- can it be improved?
 
 The full source code is contained in the [examples/polyomino01.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino01.cc) file.
+
+## Random search
+
+## Improving the search method
+
