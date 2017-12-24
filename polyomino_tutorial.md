@@ -299,7 +299,9 @@ It's a legal but illogical placement. Given our set of pieces, every surrounded 
 
 The `circled` function checks if a location is surrounded (locations at North, South, East and West are occupied or out of the frame) while `circled_zero` function counts how many surrounded empty location are present on the board.
 
-(the source code of this test is contained in the [examples/polyoino00.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino00.cc) file)
+Excluding this kind of placement, we obtain a smaller `piece_masks` data structure.
+
+(the source code of this test is contained in the [examples/polyomino00.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino00.cc) file)
 
 
 ## Improving the search method
