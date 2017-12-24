@@ -85,7 +85,7 @@ The model is simple but there are some questionable aspects:
 
 We can make up for these issue by:
 - enumerating the valid configurations of a single place;
-- giving up the binary encoding (which doesn't offer any advantage) and using a vector of integers (configuration indices) to represent individuals.
+- giving up the binary encoding (which doesn't offer any advantage) and using a vector of shapes.
 
 ## Start coding
 
@@ -160,10 +160,16 @@ std::size_t add_piece_variants(const shape &piece)
 ```
 
 There are two interesting points:
-- configurations are initially inserted in a set (`std::set<shape> ms`) and then in the finale data structure (`piece_masks`). The set filters out duplicates;
+- configurations are initially inserted in a set (`std::set<shape> ms`) and then in the final data structure (`piece_masks`). The set filters out duplicates;
 - the `put` function tries to place a piece on the board at position `(y, x)`. If parts of the piece lie out of the frame, the placement is not considered (`put` returns `empty`).
 
-These expediences reduce the search space from `2^117` to about `6.19E28 ≈ 2^96` elements.
+`piece_masks` contains the objects available in our combinatorial problem (we don't directly store them in the chromosome, preferring a simple integer index):
+
+```C++
+piece_masks[i][j] = /* matrix representing the j-th configuration of the i-th piece */ 
+```
+
+This setup reduces the search space from `2^117` to about `6.19E28 ≈ 2^96` elements.
 
 Now the GAs related coding:
 
@@ -176,11 +182,77 @@ Now the GAs related coding:
     prob.sset.insert<ga::integer>( range(0, piece.size()) );
 ```
 
-The for loop defines the chromosome format:
+The `for` loop defines the chromosome format:
 
 ```
- Piece 1              Piece 2                     Piece 13
-[integer in range R0 | integer in range R1 | ... | integer in range R12]
+  Piece 1               Piece 2                     Piece 13
+[ integer in range R0 | integer in range R1 | ... | integer in range R12 ]
 ```
- 
-The full source code for the improved example is contained in the [examples/polyomino01.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino01.cc) file.
+
+The other essential element of GAs is the fitness function:
+
+```C++
+auto f = [](const i_ga &ind) -> fitness_t
+{
+  shape board(board_height, board_width);
+
+  for (std::size_t i(0); i < ind.size(); ++i)
+    board += piece_masks[i][ind[i].as<int>()];
+
+  double filled(std::count_if(board.begin(), board.end(),
+                              [](unsigned v) { return v != 0; }));
+
+  return {filled};
+};
+```
+
+It simply counts the non-empty locations.
+
+Finally, to start the search:
+
+```C++
+ga_search<i_ga, std_es, decltype(f)> search(prob, f);
+auto result = search.run(10);
+```
+
+How does it work?
+
+```
+...
+Run 9.     0 (  0%): fitness (39)
+Run 9.     0 (  0%): fitness (40)
+Run 9.     0 (  1%): fitness (41)
+Run 9.     0 (  3%): fitness (43)
+Run 9.     0 (  5%): fitness (47)
+Run 9.     0 ( 46%): fitness (48)
+Run 9.     0 ( 85%): fitness (50)
+Run 9.     1 ( 18%): fitness (51)
+Run 9.     3 ( 34%): fitness (52)
+Run 9.     4 ( 98%): fitness (53)
+Run 9.     5 ( 88%): fitness (54)
+Run 9.     7 ( 51%): fitness (55)
+Run 9.     9 ( 81%): fitness (56)
+Run 9.    13 ( 36%): fitness (57)
+Run 9.    20 ( 99%): fitness (58)
+Run 9.    38 ( 11%): fitness (59)
+Run 9.    42 (  4%): fitness (61)
+Run 9.    58 ( 23%): fitness (62)
+[INFO] Elapsed time: 2.674s
+[INFO] Training fitness: (62)
+
+Best result:
+154 149 47 22 147 65 89 103 3 141 78 71 15
+  fitness (62)
+J C C A B B L L
+J C C A A B L L
+J J J A B B + L
+G G F F H E E E
+D G + F H H K E
+D D D F F H K .
+D M D . I H K K
+M M M M I I I I
+```
+
+Seems good, but how to be sure?
+
+The full source code is contained in the [examples/polyomino01.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino01.cc) file.
