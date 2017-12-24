@@ -301,6 +301,8 @@ The `circled` function checks if a location is surrounded (locations at North, S
 
 Excluding this kind of placement, we obtain a smaller `piece_masks` data structure (and a slightly smaller search space of `2.86E28 ≈ 2^95` elements).
 
+Even so, after many hours (Xeon E3-1230v3), the best result a random search obtains is 56 / 57 locations filled (a blind brute force search is even worst). The basic GAs-based example reaches 62 filled locations in a few seconds. 
+
 (the source code of this test is contained in the [examples/polyomino00.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino00.cc) file)
 
 
