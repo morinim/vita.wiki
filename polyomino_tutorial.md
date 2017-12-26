@@ -213,6 +213,8 @@ ga_search<i_ga, std_es, decltype(f)> search(prob, f);
 auto result = search.run(10);
 ```
 
+---
+
 How does it work?
 
 ```
