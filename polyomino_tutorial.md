@@ -30,7 +30,7 @@ A **tiling by transposition** is a tiling where isometries are restricted to tra
 
 Our reference puzzle has 13 polyominoes (which can be rotated and reflected) and a 8x8 board.
 
-In this case the classical binary encoding is quite straight, a piece can be:
+In this case the classical binary encoding is quite straight. A piece can be:
 
 - the original way or flipped left-right(1 bit);
 - rotated counterclockwise by 0 (i.e. none), 90, 180 or 270 degrees (2 bits);
