@@ -36,7 +36,7 @@ In this case the classical binary encoding is quite straight. A piece can be:
 - rotated counterclockwise by 0 (i.e. none), 90, 180 or 270 degrees (2 bits);
 - at position `(x, y)`, where `x` and `y` go from `0` to `7` (3 bits for each coordinate).
 
-It sums up to 9 bits for a piece. Since we have 13 pieces a total of `117` bits is required.
+It sums up to 9 bits for a piece. Because we have 13 pieces, a total of `117` bits is required.
 
 ```
       ***           ***
