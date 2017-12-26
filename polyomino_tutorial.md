@@ -392,7 +392,7 @@ With this change the fitness function becomes more informative and almost correc
 
 Last but not least we observe that identifying when a restart is appropriate is a difficult task. It happens that the evolution get caught in a local optimum (near the absolute optimum) and a sequence of mutations could be enough to move on. Unfortunately also local optima far from the absolute one(s) are frequent (and they're without hope).
 
-In this situation ALPS metaheuristic helps metaheuristic to avoid premature convergence  (see [[2]](https://github.com/morinim/vita/wiki/bibliography#2)).
+In this situation ALPS metaheuristic helps to avoid premature convergence  (see [[2]](https://github.com/morinim/vita/wiki/bibliography#2)).
 
 (the source code of the improved example is contained in the [examples/polyomino02.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino02.cc) file)
 
