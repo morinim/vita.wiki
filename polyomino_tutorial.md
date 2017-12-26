@@ -351,7 +351,7 @@ Current board             Available pieces
 ----------
 ```
 
-The fitness function prefers to place the rectangle (with a partial overlap) to other legal variants:
+The fitness function prefers an illegal variant (placing the rectangle with a partial overlap) toa legal one:
 
 ```
 ----------                   ----------
@@ -360,7 +360,7 @@ The fitness function prefers to place the rectangle (with a partial overlap) to 
 ----------                   ----------
 ```
 
-The fitness function is misleading: an illegal position shouldn't be scored more than a legal one. It's not a difficult change to be coded:
+The fitness function is misleading: an illegal position shouldn't be scored more than a legal one. It's not a difficult change to code:
 
 ```C++
 auto f = [](const i_ga &ind) -> fitness_t
@@ -386,7 +386,7 @@ auto f = [](const i_ga &ind) -> fitness_t
 
 The `crash` function signals an illegal placement (overlapping piece) and the conflicting polyomino is entirely skipped.
 
-It's an effective change, now the fitness function is more informative and almost correct.
+With this change the fitness function becomes more informative and almost correct.
 
 ---
 
