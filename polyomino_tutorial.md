@@ -325,14 +325,24 @@ changing the fitness from scalar to multi value (and falling back upon lexicogra
 
 Other equally valid options are:
 
-- ```C++
+- Invert the terms
+
+  ```C++
   return {filled, -n_circled};
   ```
-  which inverts the terms but (strangely) works well;
-- ```C++
+  (strangely works well);
+- Combine the values
+
+  ```C++
   return {filled + n_circled};
   ```
-  used in the example.
+
+Indeed we're improving but a lot of (long) runs are required to find a solution. This kind of combinatorial problem can be very hard to solve with GAs  even when a random restart strategy is used (because of the many local optima).
+
+All right, we still have a few tricks up our sleeve.
+
+Obserbing this setup:
+
 
 
 (the source code of the improved example is contained in the [examples/polyomino02.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino02.cc) file)
