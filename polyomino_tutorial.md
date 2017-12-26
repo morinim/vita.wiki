@@ -110,7 +110,7 @@ shape t_tetromino = { {'T', 'T', 'T'},
 
 (using different characters/values for distinct pieces allows piece recognition when pieces are placed side by side on the board).
 
-The configuration in the first picture is expressed as:
+The configuration in the first picture could be expressed as:
 
 ```C++
 shape solution = { {'T', 'T', 'T', 'C', 'C', 'C', 'Q', 'Q'},
