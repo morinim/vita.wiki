@@ -337,13 +337,62 @@ Other equally valid options are:
   return {filled + n_circled};
   ```
 
-Indeed we're improving but a lot of (long) runs are required to find a solution. This kind of combinatorial problem can be very hard to solve with GAs  even when a random restart strategy is used (because of the many local optima).
+Indeed we're improving but a lot of (long) runs are required to find a solution. This kind of combinatorial problem can be very hard to solve with GAs (because of the many local optima).
 
 All right, we still have a few tricks up our sleeve.
 
-Obserbing this setup:
+Consider the following situation:
 
+```
+Current board             Available pieces
+----------
+|SSLLL   |                  IIII     RRRR
+|SSL     |                           RRRR
+----------
+```
 
+The fitness function prefers to place the rectangle (with a partial overlap) to other legal variants:
+
+```
+----------                   ----------
+|SSLL+RRR|  Fitness = 15     |SSLLL   |  Fitness = 12
+|SSL RRRR|                   |SSLIIII |
+----------                   ----------
+```
+
+The fitness function is misleading: an illegal position shouldn't be scored more than a legal one. It's not a difficult change to be coded:
+
+```C++
+auto f = [](const i_ga &ind) -> fitness_t
+{
+  shape board(board_height, board_width);
+
+  for (std::size_t i(0); i < ind.size(); ++i)
+  {
+    const auto mask(piece_masks[i][ind[i].as<int>()]);
+
+    if (!crash(board, mask))
+      board += mask;
+  }
+
+  auto n_circled(static_cast<double>(circled_zero(board)));
+
+  double filled(std::count_if(board.begin(), board.end(),
+                              [](unsigned v) { return v != 0; }));
+
+  return {filled - n_circled};
+};
+```
+
+The `crash` function signals an illegal placement (overlapping piece) and the conflicting polyomino is entirely skipped.
+
+It's an effective change, now the fitness function is more informative and almost correct.
+
+---
+
+Last but not least we observe that identifying when a restart is appropriate is a difficult task. It happens that the evolution get caught in a local optimum (near the absolute optimum) and a sequence of mutations could be enough to move on. Unfortunately also local optima far from the absolute one are frequent and they're without hope.
+
+ALPS is a great help in this kind of problems.
 
 (the source code of the improved example is contained in the [examples/polyomino02.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino02.cc) file)
 
