@@ -32,7 +32,7 @@ Our reference puzzle has 13 polyominoes (which can be rotated and reflected) and
 
 In this case the classical binary encoding is quite straight. A piece can be:
 
-- the original way or flipped left-right(1 bit);
+- the original way or flipped left-right (1 bit);
 - rotated counterclockwise by 0 (i.e. none), 90, 180 or 270 degrees (2 bits);
 - at position `(x, y)`, where `x` and `y` go from `0` to `7` (3 bits for each coordinate).
 
