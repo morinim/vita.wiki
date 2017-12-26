@@ -351,7 +351,7 @@ Current board             Available pieces
 ----------
 ```
 
-The fitness function prefers an illegal variant (placing the rectangle with a partial overlap) toa legal one:
+The fitness function prefers an illegal variant (placing the rectangle with a partial overlap) to a legal one:
 
 ```
 ----------                   ----------
