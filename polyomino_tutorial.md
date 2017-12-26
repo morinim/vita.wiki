@@ -81,7 +81,7 @@ The model is simple but there are some questionable aspects:
 
 2. Considering the full range of coordinates (`[0;7] x [0;7]`) for every piece is too much (and somewhat misleading for fitness evaluation).
 
-We can make up for these issue by:
+We can make up for these issues by:
 - enumerating the valid configurations of a single place;
 - giving up the binary encoding (which doesn't offer any advantage) and using a vector of shapes.
 
