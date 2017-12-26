@@ -262,7 +262,7 @@ Seems good, but
 
 ## Random search
 
-A random search is a good reference test and it isn't difficulto to code:
+A random search is a good reference test and it isn't difficult to code:
 
 ```C++
 void random_put(const shape &base)
