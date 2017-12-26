@@ -395,3 +395,9 @@ Last but not least we observe that identifying when a restart is appropriate is 
 ALPS helps in this kind of problems (see [[2]](https://github.com/morinim/vita/wiki/bibliography#2)).
 
 (the source code of the improved example is contained in the [examples/polyomino02.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino02.cc) file)
+
+## Conclusion
+
+The last method finds a solution almost always (often in a short time).
+
+There are better approaches and further improvements. Indeed GAs prove themself a general solution for optimization problems, expecially when previous knowledge isn't available.
