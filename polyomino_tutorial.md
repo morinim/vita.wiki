@@ -267,7 +267,7 @@ A random search is a good reference test and it isn't difficult to code:
 ```C++
 void random_put(const shape &base)
 {
-  int max = 0;
+  int max(0);
 
   while (max < 64)
   {
@@ -289,7 +289,7 @@ void random_put(const shape &base)
 }
 ```
 
-This is a completely uninformed (i.e. blind) search and the infrastructure (`shape`, `piece_masks`, `put`, `add_piece_variant`) is shared with the previous example.
+This is a completely uninformed random search and the infrastructure (`shape`, `piece_masks`, `put`, `add_piece_variant`) is shared with the previous example.
 
 We have introduced just a small improvement. Consider the following situation:
 
@@ -297,14 +297,43 @@ We have introduced just a small improvement. Consider the following situation:
 
 It's a legal but illogical placement. Given our set of pieces, every surrounded single square cannot be filled. Every time we place a piece in such a way, we're giving away our winning chances.  
 
-The `circled` function checks if a location is surrounded (locations at North, South, East and West are occupied or out of the frame) while `circled_zero` function counts how many surrounded empty location are present on the board.
+The `circled` function checks if a location is surrounded (locations at North, South, East and West are occupied or out of the frame) while the `circled_zero` function counts how many surrounded empty locations are present on the board.
 
 Excluding this kind of placement, we obtain a smaller `piece_masks` data structure (and a slightly smaller search space of `2.86E28 ≈ 2^95` elements).
 
-Even so, after many hours (Xeon E3-1230v3), the best result a random search obtains is 56 / 57 locations filled (a blind brute force search is even worst). The basic GAs-based example reaches 62 filled locations in a few seconds. 
+Even so, after many hours (Xeon E3-1230v3), the best result obtained is a board with 57 locations filled (a blind brute force search is even worse). The basic GAs-based example reaches a better configuration (62 filled locations) in a few seconds. 
 
 (the source code of this test is contained in the [examples/polyomino00.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino00.cc) file)
 
 
 ## Improving the search method
+
+Of course the "circled location" trick can be embedded in the GAs code, clearly it's a just a small improvement, yet it's an interesting opportunity.
+
+We could look for circled locations not only during the initial enumeration, but even during the evolution. The "circled location" can be used as a searching heuristics:
+
+```C++
+auto n_circled(static_cast<double>(circled_zero(board)));
+
+double filled(std::count_if(board.begin(), board.end(),
+                            [](unsigned v) { return v != 0; }));
+
+return {-n_circled, filled};
+```
+
+changing the fitness from scalar to multi value (and falling back upon lexicographical comparison), the search is restricted / forced toward *circled-free-boards* (`-n_circled` tends to `0`).
+
+Other equally valid options are:
+
+- ```C++
+  return {filled, -n_circled};
+  ```
+  which inverts the terms but (strangely) works well;
+- ```C++
+  return {filled + n_circled};
+  ```
+  used in the example.
+
+
+(the source code of the improved example is contained in the [examples/polyomino02.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino02.cc) file)
 
