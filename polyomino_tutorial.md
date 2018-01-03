@@ -4,7 +4,7 @@
 
 The general challenge posed is to tile a given region with a given set of [polyominoes](https://en.wikipedia.org/wiki/Polyomino).
 
-The puzzle in the picture comes from a [Stackoverflow's question](https://stackoverflow.com/q/47858717/3235496) and is used extensively in this tutorial.
+The puzzle in the picture comes from a [Stackoverflow's question][stackoverflow] and is used extensively in this tutorial.
 
 ---
 
@@ -407,7 +407,7 @@ auto f = [](const i_ga &ind) -> fitness_t
 };
 ```
 
-The `crash` function signals an illegal placement (overlapping piece) and the conflicting polyomino is entirely skipped.
+The `crash` function signals an illegal placement (overlapping piece) and the score due to the conflicting polyomino is entirely skipped.
 
 With this change the fitness function becomes more informative and almost correct.
 
@@ -415,12 +415,16 @@ With this change the fitness function becomes more informative and almost correc
 
 Last but not least we observe that identifying when a restart is appropriate is a difficult task. It happens that the evolution get caught in a local optimum (near the absolute optimum) and a sequence of mutations could be enough to move on. Unfortunately also local optima far from the absolute one(s) are frequent (and they're without hope).
 
-In this situation ALPS metaheuristic helps to avoid premature convergence  (see [[2]](https://github.com/morinim/vita/wiki/bibliography#2)).
+In this situation ALPS meta-heuristics helps to avoid premature convergence (see [[2]](https://github.com/morinim/vita/wiki/bibliography#2)).
 
 (the source code of the improved example is contained in the [examples/polyomino02.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino02.cc) file)
 
 ## Conclusion
 
-The last method finds a solution almost always (often in a short time).
+GAs aren't the most appropriate tool for this kind of puzzle. GAs tend to produce good but sub-optimal solutions and this behaviour is acceptable only for some combinatorial optimization problems.
 
-There are better approaches and further improvements. Indeed GAs prove themself a general solution for optimization problems, expecially when previous knowledge isn't available.
+There are better approaches and further improvements (e.g. see the [original question on Stackoverflow][stackoverflow] and @TodorBalabanov's answer).
+
+Anyway the last example proposed finds a solution almost always (often in a short time) and GAs prove themselves a general, viable path especially when previous knowledge isn't available.
+
+[stackoverflow]: https://stackoverflow.com/q/47858717/3235496
