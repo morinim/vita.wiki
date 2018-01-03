@@ -28,6 +28,8 @@ A **tiling by transposition** is a tiling where isometries are restricted to tra
 
 ## First idea
 
+<img src="img/polyomino.jpg" width="200" alt="Solving polyomino puzzle via genetic algorithms" />
+
 Our reference puzzle has 13 polyominoes (which can be rotated and reflected) and a 8x8 board.
 
 In this case the classical binary encoding is quite straight. A piece can be:
