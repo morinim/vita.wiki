@@ -314,7 +314,7 @@ void random_put(const shape &base)
 
 This is a completely uninformed random search and the infrastructure (`shape`, `piece_masks`, `put`, `add_piece_variant`) is shared with the previous example.
 
-We have introduced just a small improvement. Consider the following situation:
+Only a small improvement has been introduced. Consider the following situation:
 
 <img src="img/polyomino04.png" width="200" alt="Illogical placement of a piece" />
 
