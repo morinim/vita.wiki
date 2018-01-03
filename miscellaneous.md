@@ -101,6 +101,49 @@ Since the project was once stored in a Mercurial repository, some developers may
 - `.hgrc` -> `.gitconfig`
 - `.hgignore` -> `.gitignore`
 
+## Emacs related
+
+### Using `ediff` as `git mergetool`
+
+Add the following sections to the `.gitconfig` file (code from https://stackoverflow.com/a/1818855/3235496):
+
+```
+[merge]
+    tool = ediff
+[mergetool.ediff]
+# See https://stackoverflow.com/a/1818855/3235496
+    cmd = emacs --eval \"\
+(progn\
+  (defun ediff-write-merge-buffer ()\
+    (let ((file ediff-merge-store-file))\
+      (set-buffer ediff-buffer-C)\
+      (write-region (point-min) (point-max) file)\
+      (message \\\"Merge buffer saved in: %s\\\" file)\
+      (set-buffer-modified-p nil)\
+      (sit-for 1)))\
+  (setq ediff-quit-hook 'kill-emacs\
+        ediff-quit-merge-hook 'ediff-write-merge-buffer)\
+  (ediff-merge-files-with-ancestor \\\"$LOCAL\\\" \\\"$REMOTE\\\"\
+                                   \\\"$BASE\\\" nil \\\"$MERGED\\\"))\"
+```
+
+Now using the `git mergetool` command Emacs will be used (just edit the conflicting merge, save and exit to proceed to the next one).
+
+### Convert Dos to Unix line terminator via Emacs
+
+Since many Vita-developers use Emacs and we prefer the Unix line terminator (`\n`), a useful command to remember is:
+
+```Emacs
+M-x set-buffer-file-coding-system RET iso-8859-15-unix
+```
+(`undecided-unix` is another valid option)
+
+and now save the file with its new buffer coding system:
+
+```Emacs
+C-x C-s
+```
+
 ## Other areas
 
 ### How to use static analysis tools
@@ -141,19 +184,4 @@ $ mkdir debug
 $ cd debug
 $ cmake -DCMAKE_BUILD_TYPE=Debug ..
 $ make
-```
-
-### Convert Dos to Unix line terminator via Emacs
-
-Since many Vita-developers use Emacs and we prefer the Unix line terminator (`\n`), a useful command to remember is:
-
-```Emacs
-M-x set-buffer-file-coding-system RET iso-8859-15-unix
-```
-(`undecided-unix` is another valid option)
-
-and now save the file with its new buffer coding system:
-
-```Emacs
-C-x C-s
 ```
