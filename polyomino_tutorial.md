@@ -66,7 +66,7 @@ The model is simple but there are some questionable aspects:
    >
    > (Genetic Algorithms - David E. Goldberg - chapter about Codings)
 
-   but, unfortunately, the same configuration can be expressed in multiple ways. E.g.
+   Unfortunately, the same configuration can be expressed in multiple ways. E.g.
 
    ```
    PIECE   EQUIVALENT CODINGS
