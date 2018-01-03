@@ -158,7 +158,7 @@ int main()
   for (unsigned i(0); i < n_jobs; ++i)
     prob.sset.insert(ga::parameter(i, {-0.5, 23.5}));
 
-  basic_ga_search<i_ga, de_es, decltype(f)> search(prob, f);
+  de_search<decltype(f)> search(prob, f);
 
   const auto res(search.run().best.solution);
 
