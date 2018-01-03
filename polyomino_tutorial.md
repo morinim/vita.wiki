@@ -89,7 +89,7 @@ We can make up for these issues by:
 
 ## Start coding
 
-A piece, a single-piece-on-the-board or a full configuration of the board can be represented using integer matrices:
+A **piece** as well as a **piece-on-board** or a **full configuration** of the board can be represented using integer matrices:
 
 ```C++
 using shape = vita::matrix<int>;
