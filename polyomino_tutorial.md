@@ -95,7 +95,7 @@ A **piece** as well as a **piece-on-board** or a **full configuration** of the b
 using shape = vita::matrix<int>;
 ```
 
-For instance:
+For instance (*single piece*):
 
 ```C++
 // `0` marks an empty square
@@ -110,9 +110,9 @@ shape t_tetromino = { {'T', 'T', 'T'},
                       { 0 , 'T',  0 } };
 ```
 
-(using different characters/values for distinct pieces allows piece recognition when pieces are placed side by side on the board).
+(using different characters/values allows piece recognition when pieces are placed side by side on the board).
 
-The configuration in the first picture could be expressed as:
+The configuration in the first picture could be expressed as (*full configuration*):
 
 ```C++
 shape solution = { {'T', 'T', 'T', 'C', 'C', 'C', 'Q', 'Q'},
