@@ -332,7 +332,7 @@ There are two new functions: `circled` checks if a location/square is surrounded
 
 Of course the "circled location" trick can be embedded in the GAs code. Clearly it's a just a small improvement.
 
-We could look for circled locations not only during the initial enumeration, but even during the evolution. The "circled location" can be used as a searching heuristics:
+We could look for circled locations not only during the initial enumeration, but even during the evolution. The "circled location" can be used as a effective heuristics:
 
 ```C++
 auto n_circled(static_cast<double>(circled_zero(board)));
