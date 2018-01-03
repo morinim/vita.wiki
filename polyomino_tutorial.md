@@ -180,7 +180,7 @@ There are two interesting points:
 `piece_masks` contains the objects available in our combinatorial problem (we don't directly store them in the chromosome, preferring a simple integer index):
 
 ```C++
-piece_masks[i][j] = /* matrix representing the j-th configuration of the i-th piece */ 
+piece_masks[i][j] = /* j-th configuration of the i-th piece */ 
 ```
 
 This setup reduces the search space from `2^117` to about `6.19E28 ≈ 2^96` elements.
