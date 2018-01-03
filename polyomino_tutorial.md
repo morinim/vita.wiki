@@ -320,14 +320,13 @@ Only a small improvement has been introduced. Consider the following situation:
 
 It's a legal but illogical placement. Given our set of pieces, every surrounded single square cannot be filled. Every time we place a piece in such a way, we're giving away our winning chances.  
 
-The `circled` function checks if a location is surrounded (locations at North, South, East and West are occupied or out of the frame) while the `circled_zero` function counts how many surrounded empty locations are present on the board.
-
-Excluding this kind of placement, we obtain a smaller `piece_masks` data structure (and a slightly smaller search space of `2.86E28 ≈ 2^95` elements).
+Excluding this kind of placement, we obtain a smaller `piece_masks` data structure and a slightly smaller search space of `2.86E28 ≈ 2^95` elements.
 
 Even so, after many hours (Xeon E3-1230v3), the best result obtained is a board with 57 locations filled (a blind brute force search is even worse). The basic GAs-based example reaches a better configuration (62 filled locations) in a few seconds. 
 
-(the source code of this test is contained in the [examples/polyomino00.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino00.cc) file)
+The source code of this test is contained in the [examples/polyomino00.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino00.cc) file.
 
+There are two new functions: `circled` checks if a location/square is surrounded (locations at North, South, East and West are occupied or out of the frame), while the `circled_zero` counts how many surrounded empty locations are present on the board.
 
 ## Improving the search method
 
