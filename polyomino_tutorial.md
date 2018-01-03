@@ -330,7 +330,7 @@ There are two new functions: `circled` checks if a location/square is surrounded
 
 ## Improving the search method
 
-Of course the "circled location" trick can be embedded in the GAs code, clearly it's a just a small improvement, yet it's an interesting opportunity.
+Of course the "circled location" trick can be embedded in the GAs code. Clearly it's a just a small improvement.
 
 We could look for circled locations not only during the initial enumeration, but even during the evolution. The "circled location" can be used as a searching heuristics:
 
