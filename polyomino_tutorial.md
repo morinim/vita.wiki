@@ -218,6 +218,7 @@ auto f = [](const i_ga &ind) -> fitness_t
   for (std::size_t i(0); i < ind.size(); ++i)
     board += piece_masks[i][ind[i].as<int>()];
 
+  // Number of non-empty squares.
   double filled(std::count_if(board.begin(), board.end(),
                               [](unsigned v) { return v != 0; }));
 
@@ -297,6 +298,7 @@ void random_put(const shape &base)
     for (const auto &piece : piece_masks)
       board += vita::random::element(piece);
 
+    // Number of non-empty squares.
     int filled(std::count_if(board.begin(), board.end(),
                              [](unsigned v) { return v != 0; }));
 
@@ -336,6 +338,7 @@ We could look for circled locations not only during the initial enumeration, but
 ```C++
 auto n_circled(static_cast<double>(circled_zero(board)));
 
+// Number of non-empty squares.
 double filled(std::count_if(board.begin(), board.end(),
                             [](unsigned v) { return v != 0; }));
 
