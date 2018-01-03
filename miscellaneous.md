@@ -1,4 +1,6 @@
-## How to find the changeset that introduced a bug
+## Git related
+
+### How to find the changeset that introduced a bug
 
 It often happens that you realize that something is broken and that it has been broken for a while. With `git bisect`, you can figure out exactly when it became broken. When you know that, it is often much easier to fix the problem.
 
@@ -45,7 +47,7 @@ When you're finished using the `git bisect` command in a repository, you can use
 
 (as a reference the same procedure is described by [Martin Geisler on Stackoverflow](http://stackoverflow.com/users/110204/martin-geisler) for `hg`)
 
-## View the change history of a file
+### View the change history of a file
 
 Use
 
@@ -66,47 +68,7 @@ git log -p filename
 
 The `-p` option let git generate the patches for each log entry.
 
-## How to use static analysis tools
-
-### Cppcheck
-
-[Cppcheck](http://cppcheck.sourceforge.net/) is a static analysis tool for C/C++ code. Unlike C/C++ compilers and many other analysis tools it does not detect syntax errors in the code. Cppcheck primarily detects the types of bugs that the compilers normally do not detect.
-
-```Shell
-$ make check_cppcheck 2>&1 | less
-```
-
-### Cpplint
-
-[Cpplint](https://github.com/google/styleguide/tree/gh-pages/cpplint) is a checker to make sure a C++ file follows Google's C++ style guide.
-
-```Shell
-$ make check_cpplint 2>&1 | less
-```
-
-Note that we follow just a few of Google's recommendations.
-
-## Debug vs Release in CMAKE
-
-It's generally best to do an *out of source* build. From the `vita/src` directory:
-
-```Shell
-$ mkdir release
-$ cd release
-$ cmake -DCMAKE_BUILD_TYPE=Release ..
-$ make
-```
-
-and for Debug:
-
-```Shell
-$ mkdir debug
-$ cd debug
-$ cmake -DCMAKE_BUILD_TYPE=Debug ..
-$ make
-```
-
-## Git equivalents of most common Mercurial commands
+### Git equivalents of most common Mercurial commands
 
 Since the project was once stored in a Mercurial repository, some developers may find useful a [git-hg Rosetta stone](https://github.com/sympy/sympy/wiki/Git-hg-rosetta-stone):
 
@@ -139,7 +101,49 @@ Since the project was once stored in a Mercurial repository, some developers may
 - `.hgrc` -> `.gitconfig`
 - `.hgignore` -> `.gitignore`
 
-## Convert Dos to Unix line terminator via Emacs
+## Other areas
+
+### How to use static analysis tools
+
+#### Cppcheck
+
+[Cppcheck](http://cppcheck.sourceforge.net/) is a static analysis tool for C/C++ code. Unlike C/C++ compilers and many other analysis tools it does not detect syntax errors in the code. Cppcheck primarily detects the types of bugs that the compilers normally do not detect.
+
+```Shell
+$ make check_cppcheck 2>&1 | less
+```
+
+#### Cpplint
+
+[Cpplint](https://github.com/google/styleguide/tree/gh-pages/cpplint) is a checker to make sure a C++ file follows Google's C++ style guide.
+
+```Shell
+$ make check_cpplint 2>&1 | less
+```
+
+Note that we follow just a few of Google's recommendations.
+
+### Debug vs Release in CMAKE
+
+It's generally best to do an *out of source* build. From the `vita/src` directory:
+
+```Shell
+$ mkdir release
+$ cd release
+$ cmake -DCMAKE_BUILD_TYPE=Release ..
+$ make
+```
+
+and for Debug:
+
+```Shell
+$ mkdir debug
+$ cd debug
+$ cmake -DCMAKE_BUILD_TYPE=Debug ..
+$ make
+```
+
+### Convert Dos to Unix line terminator via Emacs
 
 Since many Vita-developers use Emacs and we prefer the Unix line terminator (`\n`), a useful command to remember is:
 
