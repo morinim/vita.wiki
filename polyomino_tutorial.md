@@ -95,7 +95,7 @@ A **piece** as well as a **piece-on-board** or a **full configuration** of the b
 using shape = vita::matrix<int>;
 ```
 
-For instance (*single piece*):
+For instance (*piece*):
 
 ```C++
 // `0` marks an empty square
