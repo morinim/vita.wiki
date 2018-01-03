@@ -185,7 +185,9 @@ piece_masks[i][j] = /* j-th configuration of the i-th piece */
 
 This setup reduces the search space from `2^117` to about `6.19E28 ≈ 2^96` elements.
 
-Now the GAs related coding:
+### GAs related coding
+
+The `for` loop defines the chromosome format:
 
 ```C++
   problem prob;
@@ -198,10 +200,11 @@ Now the GAs related coding:
     prob.sset.insert<ga::integer>( range(0, piece.size()) );
 ```
 
-The `for` loop defines the chromosome format:
+Graphically:
 
 ```
   Piece 1               Piece 2                     Piece 13
+    ↕                     ↕                           ↕
 [ integer in range R0 | integer in range R1 | ... | integer in range R12 ]
 ```
 
