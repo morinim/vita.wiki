@@ -175,7 +175,7 @@ std::size_t add_piece_variants(const shape &piece)
 
 There are two interesting points:
 - configurations are initially inserted in a set (`std::set<shape> ms`) and then in the final data structure (`piece_masks`). The set filters out duplicates;
-- the `put` function tries to place a piece on the board at position `(y, x)`. If parts of the piece lie out of the frame, the placement is not considered (`put` returns `empty`).
+- the `put` function tries to place a piece on the board at position `(y, x)`. If parts of the piece lie out of the frame (`put` returns `empty`), the placement is not considered.
 
 `piece_masks` contains the objects available in our combinatorial problem (we don't directly store them in the chromosome, preferring a simple integer index):
 
