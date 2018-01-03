@@ -72,7 +72,7 @@ It takes an individual (`i_ga`), whose essential part is the sequence of `letter
 Now just start the evolution:
 
 ```C++
-ga_search<i_ga, std_es, decltype(f)> search(prob, f);
+ga_search<decltype(f)> search(prob, f);
 auto result = search.run();
 ```
 
