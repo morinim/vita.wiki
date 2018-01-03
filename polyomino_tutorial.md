@@ -112,7 +112,7 @@ shape t_tetromino = { {'T', 'T', 'T'},
 
 (using different characters/values allows piece recognition when pieces are placed side by side on the board).
 
-The same piece at `(2, 2)` is:
+The same piece at `(2, 2)` is (*piece-on-board*):
 
 ```C++
 { {0, 0,  0 ,  0 ,  0 , 0  0, 0},
