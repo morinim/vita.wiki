@@ -192,6 +192,8 @@ Now the GAs related coding:
   prob.env.individuals = 500;
   prob.env.generations = 1000;
 
+  // The chromosome is a sequence of bounded integers (indices) used to access
+  // the `piece_masks` data structure.
   for (const auto &piece : piece_masks)
     prob.sset.insert<ga::integer>( range(0, piece.size()) );
 ```
