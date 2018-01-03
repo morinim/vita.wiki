@@ -160,9 +160,9 @@ std::size_t add_piece_variants(const shape &piece)
         for (unsigned x(0); x < board_width; ++x)
         {
           shape flipped(reflection ? vita::fliplr(piece) : piece);
-          shape piece1(vita::rot90(flipped, rotation));
+          shape flip_rot(vita::rot90(flipped, rotation));
 
-          shape piece_on_board(put(piece1, empty, y, x));
+          shape piece_on_board(put(flip_rot, y, x));
           if (piece_on_board != empty)
             ms.insert(piece_on_board);
         }
