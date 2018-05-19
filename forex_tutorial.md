@@ -132,14 +132,14 @@ The `OnDeinit()` function in the [`template.mq5`][template] file is responsible 
 4. maximum balance drawdown in monetary terms (`STAT_BALANCE_DD`)
 5. maximum balance drawdown as a percentage (`STAT_BALANCE_DDREL_PERCENT`)
 
-(some of) These values are used by the GP-engine to calculate the fitness value (`run()` function inside the [`trade_simulator.cc`][trade_simulator] file):
+(some of) These values are used by the GP-engine to calculate the fitness value (`run` and `fitnessx` functions inside the [`trade_simulator.cc`][trade_simulator] file):
 
 ```C++
 vita::fitness_t trade_simulator::run(const vita::team<vita::i_mep> &prg)
 {
   // ...
 
-  double fit(profit - drawdown + std::sqrt(std::min(trades, 100.0)));
+  double fit(/* function of profit, drawdown... */);
 
   return {fit, profit, drawdown, trades};
 }
@@ -161,7 +161,7 @@ would be enough for starting but
   return {profit - drawdown};
 ```
 
-is a better expression because it creates more of an aversion to loss than raw profit evaluation.
+is a better expression because it creates more of an aversion to loss than raw profit evaluation (actually the expression used is even more complex).
 
 The function returns:
 
@@ -223,7 +223,7 @@ Various evolution-related parameters to play with.
   p.env.layers = 6;
   p.env.team.individuals = 2;  // DO NOT CHANGE
   p.env.alps.age_gap = 10;
-  p.env.cache_size = 19;
+  p.env.cache_size = 20;
 ```
 
 `p.env.team.individuals` cannot be changed because our population is a collection of teams each made up of two members: the first one codifies the buy-pattern, the second one the sell-pattern. Additional members aren't used in the evaluation function.
@@ -243,7 +243,7 @@ Among the other parameters
 
 some deserve a short description:
 
-- `p.env.stat.ind_format`. To obtain the fitness value, a team has to be translated in MQL5 code, merged in the [`template.mq5`][template] and scored by MT5. `vita::out::mql_language_f` is the modifier controlling the translation. For instance:
+- `p.env.stat.ind_format`. To obtain the fitness value, a team has to be translated in MQL5 code, merged in the [`template.mq5`][template] and scored by MT5. `vita::out::mql_language_f` is the modifier controlling the output language. For instance:
 
   ```C++
   fxs::team t;
