@@ -5,16 +5,12 @@
 There're many possibilities:
 
 - [MinGW + CMake](#mingw-and-cmake)
-- [MinGW + MSYS2](#mingw-and-msys2)
 - [Windows Subsystem for Linux](#windows-subsystem-for-linux)
-- Visual Studio + CMake (TODO)
-
-### Notes
-- The MinGW distribution available at *nuwens.net* is the suggested one because it's easy to install and always up to date. It's not mandatory: any **recent** distribution *should* be enough.
+- Visual Studio + CMake (to be documented)
 
 ## MinGW and CMake
 
-This is the way we build and test the framework under Windows.
+This is the way we build and test the framework.
 
 1. [Download][1] the full distribution (including `git`) of MinGW .
    Install MinGW in a non-system folder (e.g. `C:\MinGW\`).
@@ -33,11 +29,10 @@ This is the way we build and test the framework under Windows.
    The default generator for Windows is set to `NMake`. The `"MinGW Makefiles"` generator produces makefiles that use `cmd.exe` as shell. They don't require a Unix shell.
 6. Make what you need (e.g. ```make forex```) or make all (just ```make```).
 
-## MinGW and MSYS2
+### Notes
 
-It can be done (it was the old building environment for Windows) but it's not documented.
-
-If you're [experiencing long delays][4] after the `make` command, try `make -r` (avoids implicit rules).
+- The MinGW distribution available at *nuwens.net* is the suggested one because it's easy to install and always up to date. It's not mandatory: any **recent** distribution *should* be enough.
+- If you're [experiencing long delays][4] after the `make` command, try `make -r` (avoids implicit rules).
 
 ## Windows Subsystem for Linux
 *Thanks to Paolo Ucchino for advising and experimenting this environment*
@@ -53,19 +48,20 @@ If you're [experiencing long delays][4] after the `make` command, try `make -r` 
 3. Install the developer tools:
    ```Shell
    sudo apt install build-essential g++
-   sudo apt install libboost-all-dev
-   ```
-   possibly also:
-   ```Shell
    sudo apt install cmake
    ```
 4. Clone Vita:
    ```Shell
    git clone https://github.com/morinim/vita.git
    ```
-4. Make what you need (e.g. `make forex` or `make sr`).
-
-   **NOTE**: testing code needs a recent version of the Boost Test Framework (at least v1.6x supporting the new `BOOST_TEST` generic assertion) that is not packaged for Ubuntu. So you cannot `make tests` but it's mainly of concern to the developers of the framework.
+5. Run CMake:
+   ```Shell
+   cd c:\vita\src
+   mkdir build
+   cd build
+   cmake -G "MinGW Makefiles" ..
+   ```
+6. Make what you need (e.g. `make forex` or `make sr`).
 
 [1]: https://nuwen.net/mingw.html
 [2]: https://cmake.org/download/
