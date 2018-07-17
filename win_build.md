@@ -35,9 +35,7 @@ This is the way we build and test the framework.
 - If you're [experiencing long delays][4] after the `make` command, try `make -r` (avoids implicit rules).
 
 ## Windows Subsystem for Linux
-*Thanks to Paolo Ucchino for advising and experimenting this environment*
-
-**Requires Windows 10**
+***Requires Windows 10**. Thanks to Paolo Ucchino for advising and experimenting this environment*
 
 1. [Install][3] the [Windows Subsystem for Linux][5]. Choose the Ubuntu distribution and install only the command-line.
 2. Update your WSL environment to make sure it's pointing to the latest catalog of software:
