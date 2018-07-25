@@ -18,7 +18,9 @@ Consider that:
 
 ## Feature
 
-A property of an [instance](#instance) used in a prediction task. For example, a webpage might have a feature "contains the word 'password'".
+A property of an [instance](#instance) used in a prediction task. For example, a car might have a feature *Mileage*.
+
+NOTE: in Machine Learning a feature has several meanings depending on the context. It can be a data type (e.g. *Mileage*) or a data type plus its value. Many people use the words *attribute* and *feature* interchangeably.
 
 ## Example
 
