@@ -14,7 +14,7 @@
 * ARL (Adaptive Representation through Learning) [[3](https://github.com/morinim/vita/wiki/bibliography#3)]
 * Brood recombination [[4](https://github.com/morinim/vita/wiki/bibliography#4)]
 * Cache for improving performance.
-* Constraint Handling [[3](https://github.com/morinim/vita/wiki/bibliography#8)).
+* Constraint Handling [[8](https://github.com/morinim/vita/wiki/bibliography#8)).
 * Demetic grouping - Trivial Geography in Genetic Programming [[5](https://github.com/morinim/vita/wiki/bibliography#5)]
 * Differential evolution ("Differential Evolution - A Practical Approach to Global Optimization" - Ken Price, Rainer Storn, Jouni Lampinen).
 * DSS (Dynamic subset selection) [[7](https://github.com/morinim/vita/wiki/bibliography#7)]
