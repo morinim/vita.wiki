@@ -7,7 +7,7 @@
 
 Also consider:
 - [Terminology][7] for terms that come up repeatedly in our discussion;
-- [Bibliography][8] for details about specific algorithms
+- [Bibliography][8] for details about specific algorithms.
 
 [1]: titanic_tutorial
 [2]: pathfinding_tutorial
