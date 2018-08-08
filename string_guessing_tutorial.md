@@ -76,8 +76,6 @@ ga_search<decltype(f)> search(prob, f);
 auto result = search.run();
 ```
 
-`std_es` is the standard evolution strategy (Vita supports more advanced schemes).
-
 As you can see running the code, a small population can find, in a few generations, the correct solution.
 
 ---
