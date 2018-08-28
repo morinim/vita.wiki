@@ -1,6 +1,6 @@
 # Nonograms puzzle
 
-<img src="img/nonogram.png" width="200" alt="Solving nonograms via genetic algorithms" />
+<img src="img/nonogram.png" alt="Solving nonograms via genetic algorithms" />
 
 [Nonograms][nonograms], also known as Japanese puzzles, are logic puzzles that are sold by many news paper vendors. The challenge is to fill a grid with black and white pixels in such a way that a given description for each row and column, indicating the lengths of consecutive segments of black pixels, is adhered to. Although the Nonograms in puzzle books can usually be solved by hand, the general problem of solving Nonograms is NP-hard.
 
@@ -389,7 +389,6 @@ However, this approach can produce very large domains for certain variables (in 
 ## References
 
 - **A Reasoning Framework for Solving Nonograms** by K.Joost Batenburg and Walter A. Kosters.
-- 
 
 [csp]: https://en.wikipedia.org/wiki/Constraint_satisfaction_problem
 [nonograms]: http://en.wikipedia.org/wiki/Nonogram
