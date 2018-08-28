@@ -101,12 +101,8 @@ The following pattern:
 can be translated as (column-based encoding):
 
 ```
- +--+-------------------------------- column 0 (zero-based indexing)
- .  .                          .
- .  .                          .
- .  .                          .
- |  |                          +----- column 6
- |  |                          |  +-- column 7
+| 0  |  1  |  2  |  3  | 4| 5| 6| 7| COLUMN (zero-based indexing)
+|    |     |     |     |  |  |  |  |
 {1, 2, 0, 2, 0, 0, 0, 0, 4, 4, 2, 2}
  ^  ^                          ^  ^
  |  |                          |  +-- last block (size 3)
@@ -258,6 +254,8 @@ Now we have:
 start   = 3
 allowed = 3
 placed  = 4  // start + 7 % 3
+```
+```
 .
 #
 .
@@ -295,6 +293,8 @@ Note how the `%` operator is used to fix / map the genotype to a correct phenoty
 start   = 7
 allowed = 1
 placed  = 7  // 7 + 6 % 1
+```
+```
 .
 #
 .
@@ -349,21 +349,26 @@ Solution:                Candidate solution:
 2 1 5 1                  2 1 5 1
 ```
 
-the block on the last column is misplaced and we get for not satisfied row-clues:
+the block on the last column is misplaced:
 
 ```
 ROW  CORRECT  WRONG     DELTA
-0     [3]     [3,1]     |3-3| + |0-1|         = 1
+0     [3]     [3,1]     |3-3| + |0-1| = 1
 1     [2,1]   [2,1,1]   |2-2| + |1-1| + |0-1| = 1
-3     [2,2]   [2,1]     |2-2| + |2-1|         = 1
-4     [6]     [5]       |6-5|                 = 1
+3     [2,2]   [2,1]     |2-2| + |2-1| = 1
+4     [6]     [5]       |6-5| = 1
 
 FITNESS = -sum(delta_i) = -4
 ```
 
-The fitness function computes the distance between the correct and wrong sequences matching elements by order and taking their absolute difference.
+The fitness function computes the distance between the correct and wrong sequences, matching elements by order and taking their absolute difference.
 
 Since the framework tries to maximize the fitness, we have to take the opposite of the sum.
+
+## Source code
+
+- the [nonogram01.cc][example1] file contains a basic problem;
+- the [nonogram02.cc][example2] file contains a more complex problem. Try to swap column / row clues to discover the performance difference.
 
 ## Conclusion
 
@@ -388,7 +393,7 @@ the segment sizes for a row (or column) provide the basis for variables, domains
 This type of analysis hints at one potential CSP formulation:
 
 - **variables** are the start cells of a row (and column) segments;
-- **domains*0* are the feasible values for those variables, with some simple arithmetic providing very helpful initial restrictions: very few variables will have domains containing all integers from 0 to row / column size minus 1;
+- **domains** are the feasible values for those variables, with some simple arithmetic providing very helpful initial restrictions: very few variables will have domains containing all integers from 0 to row / column size minus 1;
 - **constraints** embody relationships between adjacent segments, capturing the fact that segment `S+1` cannot start until at least `L+1` spots after segment `S` begins, where `L` is the length of segment `S`.
 
 By creating variables, domains and constraints for each set of row and column segments, you can capture a good deal of the vital information in a nonogram in the explicit components of a CSP. Unfortunately, this doesn't capture all of the essential information. The interactions between row segments and column segments also require constraints. There are probably several ways to do this. One is to include one constraint per cell that embodies the following relationship:
@@ -414,6 +419,8 @@ However, this approach can produce very large domains for certain variables (in 
 - **A Reasoning Framework for Solving Nonograms** by K.Joost Batenburg and Walter A. Kosters.
 
 [csp]: https://en.wikipedia.org/wiki/Constraint_satisfaction_problem
+[example1]: https://github.com/morinim/vita/blob/master/src/examples/nonogram01.cc
+[example2]: https://github.com/morinim/vita/blob/master/src/examples/nonogram02.cc
 [nonograms]: http://en.wikipedia.org/wiki/Nonogram
 [stackoverflow]: https://stackoverflow.com/q/22966277/3235496
 [tomography]: https://en.wikipedia.org/wiki/Discrete_tomography
