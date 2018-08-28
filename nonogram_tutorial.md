@@ -40,7 +40,23 @@ horizontal or vertical line. These *simple* puzzles will always have a unique so
 
 ## Start coding
 
-The problem above could be represented by two lists of lists:
+```
+Problem:
+
+. . . . . . . .  3
+. . . . . . . .  2 1
+. . . . . . . .  3 2
+. . . . . . . .  2 2
+. . . . . . . .  6
+. . . . . . . .  1 5
+. . . . . . . .  6
+. . . . . . . .  1
+. . . . . . . .  2
+1 3 1 7 5 3 4 3
+2 1 5 1
+```
+
+The problem above can be represented by two lists of lists:
 
 ```
 row_clues = [[3], [2,1], [3,2], [2,2], [6], [1,5], [6], [1], [2]]
@@ -66,7 +82,7 @@ These two data structures are the base of the `nonogram_problem` struct (which a
 
 The solution can be encoded as a sequence of relative distances.
 
-For instance the following pattern:
+The following pattern:
 
 ```
 . # # # . . . .  3
@@ -84,21 +100,27 @@ For instance the following pattern:
 
 can be translated as (column-based encoding):
 
-```C++
+```
+ +--+-------------------------------- column 0 (zero-based indexing)
+ .  .                          .
+ .  .                          .
+ .  .                          .
+ |  |                          +----- column 6
+ |  |                          |  +-- column 7
 {1, 2, 0, 2, 0, 0, 0, 0, 4, 4, 2, 2}
  ^  ^                          ^  ^
- |  |                          |  +-- last block (size 3, column 7)
- |  |                          +----- second to last block (size 4, column 6)
+ |  |                          |  +-- last block (size 3)
+ |  |                          +----- second to last block (size 4)
  .  .                          .  .
  .  .                          .  .
  .  .                          .  .
- |  +-------------------------------- second block (size 2, column 0)
- +----------------------------------- first block (size 1, column 0)
+ |  +-------------------------------- second block (size 2)
+ +----------------------------------- first block (size 1)
 ```
 
-where each number represents the distance of a block from the first available placing position. In total we have 12 blocks on 8 columns.
+where each number represents the distance of a block from the first allowed placing position. In total we have 12 blocks on 8 columns.
 
-The encoding "by column" is an arbitrary choice (adopted in the source code). The same solution could be represented (row-order) as:
+The encoding *by column* is an arbitrary choice (adopted in the source code). The same solution could be represented (*row-order*) as:
 
 ```C++
 {1, 0, 0, 1, 1, 2, 1, 2, 0, 0, 0, 4, 3}
@@ -113,8 +135,6 @@ Anyway it's always possible to:
 1. swap row and column clues
 2. solve the resulting problem
 3. transpose the solution matrix to get the solution of the original problem
-
-and this allow to write less code without performance penalities.
 
 ---
 
@@ -134,7 +154,7 @@ struct distance : public vita::ga::integer
 prob.chromosome<distance>(np.blocks());
 ```
 
-Note that the representation allows "invalid individuals". Consider the following column:
+Note that the representation allows *invalid individuals*. Consider the following column:
 
 ```
 .
@@ -158,7 +178,9 @@ The only solution is `{0,0}`:
 
 but our representation also allows `{0,1}`, `{0,2}`, `{0,3}`, ... `{3,2}`, `{3,3}`.
 
-To "keep it simple" we can map invalid integers to a valid range (e.g. with the *modulo operator*). In other words there is a separation between the genotype (the list of integers) and the phenotype (the real position of blocks on the board). It's very similar to the Grammatical Evolution scheme in which the objects the search algorithm operates on and what the fitness evaluation function interprets are distinct.
+To "keep it simple" we can map invalid integers to a valid range (e.g. via the *modulo operator*) thus creating a separation between the genotype (the list of integers) and the phenotype (the real position of blocks on the board).
+
+This is very similar to the Grammatical Evolution scheme in which the objects the search algorithm operates on and what the fitness evaluation function interprets are distinct.
 
 ### Decoding the phenotype
 
@@ -168,11 +190,11 @@ The `nonogram_problem::board` function decodes an individual producing a filled 
 vita::matrix<bool> board(const vita::i_ga &x) const
 ```
 
-For each block-position it calculates:
+For each block it calculates:
 
 - the first allowed starting position (`start`) which depends on the already placed blocks;
 - the number of allowed positions (`allowed`) considering the already placed and the remaining blocks;
-- where to place the current block (`placed`): ```placed = start + encoded_distance % allowed`.
+- where to place the current block (`placed`): `placed = start + encoded_distance % allowed`.
 
 A simple example should help. Given the column
 
@@ -191,13 +213,14 @@ A simple example should help. Given the column
 2
 ```
 
-and the `{1,7,6}` genome, the algorithm starts considering the position of the first block (`1`) and supposing the remaining blocks placed "as far as possible":
+and the `{1,7,6}` genome, the algorithm starts considering the position of the first block (`1`), supposing the remaining blocks placed "as far as possible":
 
 ```
 start   = 0
 allowed = 3
 placed  = 1  // start + 1 % allowed
-
+```
+```
 .  <-- start, allowed position
 .  <-- allowed position
 .  <-- allowed position
