@@ -80,9 +80,9 @@ These two data structures are the base of the `nonogram_problem` struct (which a
 
 ### Genome
 
-The solution can be encoded as a sequence of relative distances.
+A *candidate solution* (i.e. an *individual* of the GAs population) can be encoded as a sequence of integers.
 
-The following pattern:
+Consider the following problem:
 
 ```
 . # # # . . . .  3
@@ -98,12 +98,14 @@ The following pattern:
 2 1 5 1
 ```
 
-can be translated as (column-based encoding):
+the pattern can be encoded (column-order) as:
 
 ```
-| 0  |  1  |  2  |  3  | 4| 5| 6| 7| COLUMN (zero-based indexing)
-|    |     |     |     |  |  |  |  |
+COLUMN (zero-based indexing)
+| 0  |  1  |  2  |  3  | 4| 5| 6| 7|
+
 {1, 2, 0, 2, 0, 0, 0, 0, 4, 4, 2, 2}
+
  ^  ^                          ^  ^
  |  |                          |  +-- last block (size 3)
  |  |                          +----- second to last block (size 4)
@@ -114,9 +116,9 @@ can be translated as (column-based encoding):
  +----------------------------------- first block (size 1)
 ```
 
-where each number represents the distance of a block from the first allowed placing position. In total we have 12 blocks on 8 columns.
+where each number represents the distance of a block from the first **allowed** placing position. In total there are 12 blocks on 8 columns.
 
-The encoding *by column* is an arbitrary choice (adopted in the source code). The same solution could be represented (*row-order*) as:
+The encoding *by column* is an arbitrary choice (adopted in the source code). The same pattern could be represented (*row-order*) as:
 
 ```C++
 {1, 0, 0, 1, 1, 2, 1, 2, 0, 0, 0, 4, 3}
@@ -174,13 +176,13 @@ The only solution is `{0,0}`:
 
 but our representation also allows `{0,1}`, `{0,2}`, `{0,3}`, ... `{3,2}`, `{3,3}`.
 
-To "keep it simple" we can map invalid integers to a valid range (e.g. via the *modulo operator*) thus creating a separation between the genotype (the list of integers) and the phenotype (the real position of blocks on the board).
+To "keep it simple" invalid integers can be mapped to a valid range (e.g. via the *modulo operator*) thus creating a separation between the genotype (the list of integers) and the phenotype (the real position of the blocks).
 
 This is very similar to the Grammatical Evolution scheme in which the objects the search algorithm operates on and what the fitness evaluation function interprets are distinct.
 
-### Decoding the phenotype
+### Decoding the genotype
 
-The `nonogram_problem::board` function decodes an individual producing a filled board:
+The `nonogram_problem::board` function decodes an individual producing a filled `true`/`false` matrix:
 
 ```C++
 vita::matrix<bool> board(const vita::i_ga &x) const
