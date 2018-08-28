@@ -367,8 +367,8 @@ Since the framework tries to maximize the fitness, we have to take the opposite 
 
 ## Source code
 
-- the [nonogram01.cc][example1] file contains a basic problem;
-- the [nonogram02.cc][example2] file contains a more complex problem. Try to swap column / row clues to discover the performance difference.
+- [nonogram01.cc][example1] deal with a basic problem;
+- [nonogram02.cc][example2] contains a more complex problem. Try to swap column / row clues to discover the performance difference.
 
 ## Conclusion
 
