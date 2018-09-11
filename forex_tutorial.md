@@ -178,10 +178,10 @@ but, actually, the only important component is the first (`fit`); the other comp
 ```C++
 int main()
 {
-  vita::problem p(vita::initialization::standard);
+  vita::problem p;
 ```
 
-The `problem` class aggregates parameters (`environment`) and symbols (`symbol_set`) relative to the problem. The constructor initializes the environment (`p.env`) with common values (`vita::initialization::standard`).
+The `problem` class aggregates parameters (`environment`) and symbols (`symbol_set`) pertaining to the problem. The constructor left the parameters in an undefined state (i.e. auto-tune before search). User can force some values as needed.
 
 ---
 
