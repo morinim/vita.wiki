@@ -93,7 +93,7 @@ At last we have a program to classify training examples! Not too difficult, but 
 ---
 
 ```C++
-vita::src_problem titanic("../examples/titanic_train.csv");
+vita::src_problem titanic("titanic_train.csv");
 ```
 
 `src_problem` class is a specialization of the `problem` class for Symbolic Regression and Classification tasks. The constructor read the dataset (file `titanic_train.csv`) reserving a part of the examples for validation (output line `[INFO] Validation ratio set to 20%`).
@@ -171,7 +171,7 @@ Is this a good solution? How to improve?
 ```C++
 int main()
 {
-  vita::src_problem titanic("../examples/titanic_train.csv");
+  vita::src_problem titanic("titanic_train.csv");
 
   if (!titanic)
     return EXIT_FAILURE;
@@ -249,7 +249,7 @@ Searching longer (more generations), increasing the number of runs, increasing t
 
 int main()
 {
-  vita::src_problem titanic("../examples/titanic_train.csv");
+  vita::src_problem titanic("titanic_train.csv");
 
   if (!titanic)
     return EXIT_FAILURE;
