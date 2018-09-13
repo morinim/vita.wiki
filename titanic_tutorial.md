@@ -126,7 +126,7 @@ const auto summary(s.run());
 ```
 
 The run method performs the search and returns a summary including the best program found (it can be an individual or a team, depending on the `src_search` template parameters).
-Since we do not specify any environment parameter (e.g. population size, number of runs...) they're automatically tuned (see the output line `[INFO] Population size set to 313`).
+Since we do not specify any environment parameter (e.g. population size, number of runs...) they're automatically tuned (see the output line `[INFO] Population size set to 1880`).
 
 ---
 
@@ -138,7 +138,7 @@ If you take a look at the solution you can see terminals (`X1`, `X2`, `X3` are f
 
 The solution can be simplified (e.g. `FABS 6.0` is just `6.0` as well as `SIFE "T" "T" 6.0 X1`). This is typical of evolutionary algorithms (it's a sort of protection against dangerous mutations). The framework provides some functions to carry out part of this simplification but, in general, user intervention is worthwhile before the system is put into production.
 
-The framework has autonomously chosen a basic symbol set for the classification task (see `setup_default_symbols` method in [kernel/src/problem.cc][7]).
+The framework has autonomously chosen a basic symbol set for the classification task (see `setup_symbols` method in [kernel/src/problem.cc][7]).
 
 
 ## How good is the candidate solution?
@@ -158,13 +158,11 @@ The **raw fitness** is the measurement of fitness that is stated in the natural 
 
 For example in an optimal control problem, one may be trying to minimize some cost measure, so a lesser value of raw fitness is better.
 
-Because raw fitness is so loosely-defined, what is calculated and used in Vita is the **standardized fitness**. The only requirement for standardized fitness is that bigger values represent better individuals (this may differ in other frameworks).
+Because raw fitness is so loosely-defined, what is calculated and used in Vita is the **standardized fitness**. The only requirement for standardized fitness is that **bigger values represent better individuals** (this may differ in other frameworks).
 
-Many of the fitness functions available in Vita (see class `evaluator` and the many specializations) define the optimal fitness as value `0` / vector `(0, ... 0)` and use negative values for suboptimal solutions but this is not mandatory (e.g. see [examples/example6.cc][8] for a different range).
+Many of the fitness functions available in Vita (see class `evaluator` and the many specializations) define the optimal fitness as value `0` / vector `(0, ... 0)` and use negative values for sub-optimal solutions but this is not mandatory (e.g. see [examples/example6.cc][8] for a different range).
 
-In the above output, fitness is increasing from `fitness (-163.5)` to `fitness (-123.352)` toward `0`. Well, if you're a keen observer with an eye for details, you'd see that it isn't exactly a steady increase: there are periods of steady increase followed by a 'fall'. This is normal and due to the DSS algorithm (`[INFO] DSS set to 1`).
-
-The software has automatically split the available data in a *training set*, used during the evolution, and a *validation set* (20% of the available examples, see `[INFO] Validation ratio set to 20%`) used at the end of the run to minimize overfitting.
+In the above output, fitness is increasing from `fitness (-163.5)` to `fitness (-123.352)` toward `0`. Well, if you're a keen observer with an eye for details, you'd see that it isn't exactly a steady increase: there are periods of steady increase followed by a 'fall'. This is normal and due to the DSS algorithm (`[INFO] DSS set to 10`).
 
 The "solution" found has a fitness of `-123.352` on the training set and a fitness of `-79.3413` on the validation set.
 
