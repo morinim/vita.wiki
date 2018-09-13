@@ -60,10 +60,12 @@ $ ./titanic01
 you should see something like (actual values will differ):
 
 ```
-[INFO] DSS set to 1
-[INFO] Number of layers set to 6
-[INFO] Population size set to 313
-[INFO] Validation percentage set to 20%
+[INFO] Setting up default symbol set...
+[INFO] ...symbol set ready. Symbols: 19
+[INFO] DSS set to 10
+[INFO] Number of layers set to 1
+[INFO] Population size set to 1880
+[INFO] Using DSS and skipping holdout validation
 Run 0.     0 (  0%): fitness (-163.5)
 Run 0.     0 (  0%): fitness (-141.548)
 Run 0.     0 (  2%): fitness (-107.574)
@@ -96,7 +98,9 @@ At last we have a program to classify training examples! Not too difficult, but 
 vita::src_problem titanic("titanic_train.csv");
 ```
 
-`src_problem` class is a specialization of the `problem` class for [Symbolic Regression][12] and Classification tasks. The constructor read the dataset (file `titanic_train.csv`) reserving a part of the examples for validation (output line `[INFO] Validation ratio set to 20%`).
+`src_problem` class is a specialization of the `problem` class for [Symbolic Regression][12] and Classification tasks. The constructor read the dataset (file `titanic_train.csv`) and automatically enables the [DSS algorithm][13] (output line `[INFO] DSS set to 10`).
+
+Since DSS helps to avoid overfitting, all the available examples are used for training (`[INFO] Using DSS and skipping holdout validation`).
 
 ---
 
@@ -327,3 +331,4 @@ It seems a marginally better model (accuracy is now 83.71%, anyway further analy
 [10]: https://github.com/morinim/vita/blob/master/src/kernel/environment.h
 [11]: https://github.com/morinim/vita/blob/master/src/examples/titanic03.cc
 [12]: https://en.wikipedia.org/wiki/Symbolic_regression
+[13]: https://github.com/morinim/vita/wiki/bibliography#7
