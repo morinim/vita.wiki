@@ -96,7 +96,7 @@ At last we have a program to classify training examples! Not too difficult, but 
 vita::src_problem titanic("titanic_train.csv");
 ```
 
-`src_problem` class is a specialization of the `problem` class for Symbolic Regression and Classification tasks. The constructor read the dataset (file `titanic_train.csv`) reserving a part of the examples for validation (output line `[INFO] Validation ratio set to 20%`).
+`src_problem` class is a specialization of the `problem` class for [Symbolic Regression][12] and Classification tasks. The constructor read the dataset (file `titanic_train.csv`) reserving a part of the examples for validation (output line `[INFO] Validation ratio set to 20%`).
 
 ---
 
@@ -326,3 +326,4 @@ It seems a marginally better model (accuracy is now 83.71%, anyway further analy
 [9]: https://github.com/morinim/vita/blob/master/src/examples/titanic02.cc
 [10]: https://github.com/morinim/vita/blob/master/src/kernel/environment.h
 [11]: https://github.com/morinim/vita/blob/master/src/examples/titanic03.cc
+[12]: https://en.wikipedia.org/wiki/Symbolic_regression
