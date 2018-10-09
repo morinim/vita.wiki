@@ -2,15 +2,21 @@
 
 Welcome to the Vita wiki!
 
-You can either look at the README_ for a summary or pick a specific topic in table below.
+This is a comprehensive source, please take your time to read the available information.
+
+Start by looking in the README_ for a summary. If you run into any trouble take a look at the FAQ_.
+
+There is a detailed NEWS_ with details about every new version. Be sure to read the Contributing_ guide before opening a pull request.
+
+More  in table below.
 
 =============== ================== ====================
 EVERYONE        USERS              CONTRIBUTORS
 =============== ================== ====================
 FAQ_            TUTORIALS_         `Coding style`_
 Features_       `Anatomy of Vita`_ `Development cycle`_
-Contributing_   API_               Miscellaneous_
-Insights_
+Contributing_   NEWS_              Miscellaneous_
+Insights_       API_
 =============== ================== ====================
 
 |License|_
@@ -27,6 +33,7 @@ Insights_
 .. _Insights: http://vita.eosdev.it/
 .. _Miscellaneous: miscellaneous
 .. _TUTORIALS: tutorials
+.. _NEWS: https://github.com/morinim/vita/blob/master/NEWS.md
 
 .. _README: https://github.com/morinim/vita/blob/master/README.md
 .. |CII| image:: https://bestpractices.coreinfrastructure.org/projects/1012/badge
