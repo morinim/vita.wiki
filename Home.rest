@@ -19,9 +19,6 @@ Contributing_   NEWS_              Miscellaneous_
 Insights_       API_
 =============== ================== ====================
 
-|Travis|
-|CII|_
-
 .. _Anatomy of Vita: anatomy
 .. _API: https://morinim.github.io/vita/api/
 .. _Coding style: coding_style
@@ -35,14 +32,9 @@ Insights_       API_
 .. _NEWS: https://github.com/morinim/vita/blob/master/NEWS.md
 
 .. _README: https://github.com/morinim/vita/blob/master/README.md
-.. |CII| image:: https://bestpractices.coreinfrastructure.org/projects/1012/badge
-                 :alt: CII Best Practices
-.. _CII: https://bestpractices.coreinfrastructure.org/projects/1012
 
 .. |Logo| image:: img/logo.png
                   :alt: VITA
-
-.. |Travis| image:: https://travis-ci.org/morinim/vita.svg?branch=master
 
 .. |Version| image:: https://img.shields.io/github/tag/morinim/vita.svg
 .. _Version: https://github.com/morinim/vita/blob/master/CHANGELOG.md
