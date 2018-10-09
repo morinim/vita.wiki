@@ -1,5 +1,3 @@
-## [HOME](Home)
-
 ## Start here
 - [TUTORIALS](tutorials)
 
