@@ -1,5 +1,9 @@
 |Logo| |Version|_
 
+Welcome to the Vita wiki!
+
+You can either look at the README_ for a summary or pick a specific table below.
+
 =============== ================== ====================
 EVERYONE        USERS              CONTRIBUTORS
 =============== ================== ====================
@@ -24,6 +28,7 @@ Insights_
 .. _Miscellaneous: miscellaneous
 .. _TUTORIALS: tutorials
 
+.. _README: https://github.com/morinim/vita/blob/master/README.md
 .. |CII| image:: https://bestpractices.coreinfrastructure.org/projects/1012/badge
                  :alt: CII Best Practices
 .. _CII: https://bestpractices.coreinfrastructure.org/projects/1012
