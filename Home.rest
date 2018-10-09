@@ -19,7 +19,6 @@ Contributing_   NEWS_              Miscellaneous_
 Insights_       API_
 =============== ================== ====================
 
-|License|_
 |Travis|
 |CII|_
 
@@ -42,9 +41,6 @@ Insights_       API_
 
 .. |Logo| image:: img/logo.png
                   :alt: VITA
-.. |License| image:: https://img.shields.io/badge/license-MPLv2-blue.svg
-                     :alt: MPL v2.0 license
-.. _License: https://github.com/morinim/vita/blob/master/LICENSE
 
 .. |Travis| image:: https://travis-ci.org/morinim/vita.svg?branch=master
 
