@@ -2,7 +2,7 @@
 
 Welcome to the Vita wiki!
 
-You can either look at the README_ for a summary or pick a specific table below.
+You can either look at the README_ for a summary or pick a specific topic in table below.
 
 =============== ================== ====================
 EVERYONE        USERS              CONTRIBUTORS
