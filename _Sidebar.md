@@ -1,3 +1,5 @@
+![Vita](https://github.com/morinim/vita/wiki/img/logo.png)
+
 ## Start here
 - [TUTORIALS](tutorials)
 
