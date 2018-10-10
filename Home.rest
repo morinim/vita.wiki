@@ -1,4 +1,4 @@
-![Vita](img/logo.png)
+|vita_logo|_
 
 Welcome to the Vita wiki!
 
@@ -33,3 +33,5 @@ Insights_       API_
 .. _NEWS: https://github.com/morinim/vita/blob/master/NEWS.md
 .. _README: https://github.com/morinim/vita/blob/master/README.md
 .. _TUTORIALS: tutorials
+
+.. vita_logo:: img/logo.png
