@@ -18,12 +18,6 @@ Contributing_   NEWS_              Miscellaneous_
 Insights_       API_
 =============== ================== ====================
 
-Highlights
-----------
-
-- `Software agent - Forex EA`_
-
-
 
 .. _Anatomy of Vita: anatomy
 .. _API: https://morinim.github.io/vita/api/
@@ -36,5 +30,4 @@ Highlights
 .. _Miscellaneous: miscellaneous
 .. _NEWS: https://github.com/morinim/vita/blob/master/NEWS.md
 .. _README: https://github.com/morinim/vita/blob/master/README.md
-.. _Software agent - Forex EA: forex_tutorial
 .. _TUTORIALS: tutorials
