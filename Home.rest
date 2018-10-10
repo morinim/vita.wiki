@@ -1,5 +1,3 @@
-|vita_logo|
-
 Welcome to the Vita wiki!
 
 This is a comprehensive source, please take your time to read the available information.
@@ -40,5 +38,3 @@ Highlights
 .. _README: https://github.com/morinim/vita/blob/master/README.md
 .. _Software agent - Forex EA: forex_tutorial
 .. _TUTORIALS: tutorials
-
-.. |vita_logo| image:: img/logo.png
