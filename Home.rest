@@ -4,7 +4,7 @@ This is a comprehensive source, please take your time to read the available info
 
 Start by looking in the README_ for a summary. If you run into any trouble take a look at the FAQ_.
 
-There is a detailed NEWS_ with details about every new version. Be sure to read the Contributing_ guide before opening a pull request.
+There is a NEWS_ file with high level details about every new version. Be sure to read the Contributing_ guide before opening a pull request.
 
 More  in table below.
 
