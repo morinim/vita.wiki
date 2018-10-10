@@ -8,8 +8,6 @@ Start by looking in the README_ for a summary. If you run into any trouble take 
 
 There is a NEWS_ file with high level details about every new version. Be sure to read the Contributing_ guide before opening a pull request.
 
-----
-
 User oriented reference table
 -----------------------------
 
@@ -22,12 +20,10 @@ Contributing_   NEWS_              Miscellaneous_
 Insights_       API_
 =============== ================== ====================
 
-----
-
 Highlights
 ----------
 
-- [Software agent - Forex EA](forex_tutorial)
+- `Software agent - Forex EA`_
 
 
 
@@ -42,6 +38,7 @@ Highlights
 .. _Miscellaneous: miscellaneous
 .. _NEWS: https://github.com/morinim/vita/blob/master/NEWS.md
 .. _README: https://github.com/morinim/vita/blob/master/README.md
+.. _Software agent - Forex EA: forex_tutorial
 .. _TUTORIALS: tutorials
 
 .. |vita_logo| image:: img/logo.png
