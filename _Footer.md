@@ -1,1 +1,1 @@
-[Home](Home) | [Acknowledgment](acknowledgment)
+[Home](Home) | [Acknowledgment](acknowledgment) | [Tutorials](tutorials)
