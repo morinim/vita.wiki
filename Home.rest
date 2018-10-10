@@ -34,4 +34,4 @@ Insights_       API_
 .. _README: https://github.com/morinim/vita/blob/master/README.md
 .. _TUTORIALS: tutorials
 
-.. |vita_logo| imgage:: img/logo.png
+.. |vita_logo| image:: img/logo.png
