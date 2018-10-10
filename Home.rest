@@ -1,4 +1,4 @@
-![Vita](/img/logo.png)
+![Vita](img/logo.png)
 
 Welcome to the Vita wiki!
 
