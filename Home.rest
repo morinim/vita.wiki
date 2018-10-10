@@ -10,7 +10,7 @@ There is a NEWS_ file with high level details about every new version. Be sure t
 
 ----
 
-User oriented reference table
+### User oriented reference table
 
 =============== ================== ====================
 EVERYONE        USERS              CONTRIBUTORS
@@ -20,6 +20,11 @@ Features_       `Anatomy of Vita`_ `Development cycle`_
 Contributing_   NEWS_              Miscellaneous_
 Insights_       API_
 =============== ================== ====================
+
+----
+
+### Highlights
+- [Software agent - Forex EA](forex_tutorial)
 
 .. _Anatomy of Vita: anatomy
 .. _API: https://morinim.github.io/vita/api/
