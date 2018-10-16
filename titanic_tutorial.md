@@ -69,8 +69,8 @@ Run 0.     0 (  1%): fitness (-248.699)
 Run 0.     0 ( 39%): fitness (-248.699)
 ...
 ...
-Run 0.   100 (  1%): fitness (-124.275)
-Run 0.   100 (  2%): fitness (-123.352)
+Run 0.    97 ( 57%): fitness (-185.236)
+Run 0.    98 ( 47%): fitness (-185.232)
 [INFO] Elapsed time: 90.819s
 [INFO] Training fitness: (-185.232)
 
