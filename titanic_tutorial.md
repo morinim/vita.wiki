@@ -56,32 +56,38 @@ $ ./titanic01
 you should see something like (actual values will differ):
 
 ```
+[INFO] Reading dataset titanic_train.csv...
+[INFO] ....dataset read. Examples: 891, categories: 4, features: 9, classes: 2
 [INFO] Setting up default symbol set...
 [INFO] ...symbol set ready. Symbols: 19
-[INFO] DSS set to 10
 [INFO] Number of layers set to 1
 [INFO] Population size set to 1880
-[INFO] Using DSS and skipping holdout validation
-Run 0.     0 (  0%): fitness (-163.5)
-Run 0.     0 (  0%): fitness (-141.548)
-Run 0.     0 (  2%): fitness (-107.574)
-Run 0.     0 ( 18%): fitness (-72.1271)
-Run 0.     1 ( 80%): fitness (-72.1271)
+Run 0.     0 (  0%): fitness (-534.676)
+Run 0.     0 (  0%): fitness (-447.057)
+Run 0.     0 (  0%): fitness (-248.699)
+Run 0.     0 (  1%): fitness (-248.699)
+Run 0.     0 ( 39%): fitness (-248.699)
 ...
 ...
 Run 0.   100 (  1%): fitness (-124.275)
 Run 0.   100 (  2%): fitness (-123.352)
-[INFO] Elapsed time: 5.819s
-[INFO] Validation fitness: (-79.3413)
+[INFO] Elapsed time: 90.819s
+[INFO] Training fitness: (-185.232)
 
-[00,0] FMOD [45,0] [39,0]
-[39,0] SIFE X2 "female" [90,0] X3
-[45,0] SIFE "female" X2 [64,0] [90,0]
-[64,0] SIFE X2 "male" [77,0] [84,0]
-[77,0] FABS 6.0
-[84,0] SIFE "T" "T" 6.0 X1
-[90,0] FMUL [91,0] 3.0
-[91,0] FABS X1
+[00,0] SIFE "male" "male" [22,0] [74,0]
+[22,0] FMOD 1.0 [52,0]
+[52,0] SIFE X8 "E" [55,0] [59,0]
+[55,0] FMOD [69,0] [75,0]
+[59,0] SIFE X2 "female" [83,0] [72,0]
+[69,0] FSUB [80,0] X4
+[72,0] FDIV [74,0] 9.0
+[74,0] FADD X3 [87,0]
+[75,0] FMUL [77,0] X4
+[77,0] FMOD X3 3.0
+[80,0] FLN 9.0
+[83,0] FMOD X6 X4
+[87,0] FADD [91,0] X4
+[91,0] SIFE "male" "female" 9.0 X4
 ```
 
 At last we have a program to classify training examples! Not too difficult, but what's going on under the hood?
