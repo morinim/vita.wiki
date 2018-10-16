@@ -97,12 +97,11 @@ At last we have a program to classify training examples! Not too difficult, but 
 ---
 
 ```C++
-vita::src_problem titanic("titanic_train.csv");
+  vita::src_problem titanic("titanic_train.csv",  // training set
+                            vita::src_problem::default_symbols);
 ```
 
-`src_problem` class is a specialization of the `problem` class for [Symbolic Regression][12] and Classification tasks. The constructor read the dataset (file `titanic_train.csv`) and automatically enables the [DSS algorithm][13] (output line `[INFO] DSS set to 10`).
-
-Since DSS helps to avoid overfitting, all the available examples are used for training (`[INFO] Using DSS and skipping holdout validation`).
+`src_problem` class is a specialization of the `problem` class for [symbolic regression][12] and classification tasks. The constructor read a dataset (file `titanic_train.csv`) and automatically enables the [DSS algorithm][13] (output line `[INFO] DSS set to 10`).
 
 ---
 
