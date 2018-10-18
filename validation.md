@@ -3,7 +3,7 @@ When evaluating machine learning models, the validation step helps you find the 
 Vita supports the [hold-out strategy][tvt] (aka *one round cross-validation* or *conventional validation*) and [DSS][dss] (that is not just/exactly a validation strategy).
 
 
-### Hold-out validation
+### [Hold-out validation][[holdout_validation]]
 
 We randomly assign data points to two sets, usually called the *training set* and the *validation set*. The size of each of the sets is arbitrary although typically the validation set is smaller than the training set.
 
