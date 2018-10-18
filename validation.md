@@ -1,5 +1,3 @@
-## VALIDATION STRATEGIES
-
 When evaluating machine learning models, the validation step helps you find the best parameters for your model while also preventing it from becoming overfitted.
 
 Vita supports the [hold-out strategy][tvt] (aka *one round cross-validation* or *conventional validation*) and [DSS][dss] (that is not just/exactly a validation strategy).
