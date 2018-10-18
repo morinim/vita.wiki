@@ -11,7 +11,7 @@ We randomly assign data points to two sets, usually called the *training set* an
 
 We then train (build a model) on the first set and validate on the second one.
 
-More to the point, when performing `R` evolutionary runs, the same training set is used for each run obtaining `R` solutions (one solution per run). The validation dataset is used to compare their performances and decide which one to take.
+When performing `R` evolutionary runs, the same training set is used for each run obtaining `R` solutions (one solution per run). The validation dataset is used to compare their performances and decide which one to take.
 
 
 ### DSS
@@ -26,13 +26,21 @@ DSS performs very well on a large dataset. Benefits include:
 
 - much less CPU time;
 - much smaller population and thus less memory needed;
-- better generalisation;
+- better generalization;
 - greater pressure to find optimal solutions.
 
 
-## Default behaviour
+## Default behavior
 
 Following the principle of less astonishment, the framework doesn't automatically perform validation unless explicitly instructed to do so.
+
+More to the point, the default validation strategy ([`as_is_validation`][as_is_validation]) keeps unchanged both the training and the validation set. So if the validation set is:
+
+- **empty** no validation is performed;
+- **not empty**, the validation is performed using the fixed preset examples. The [`holdout_validation`][holdout_validation] is somewhat similar to this case since it automatically samples the training set to fill the validation set.
+
+[as_is_validation]: https://github.com/morinim/vita/blob/master/src/kernel/validation_strategy.h
+[holdout_validation]: https://github.com/morinim/vita/blob/master/src/kernel/src/holdout_validation.cc
 
 
 
