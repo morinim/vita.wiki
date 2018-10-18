@@ -33,7 +33,7 @@ Following the principle of less astonishment, the framework doesn't automaticall
 
 More to the point, the default validation strategy ([`as_is_validation`][as_is_validation]) keeps unchanged both the training and the validation set. So if the validation set is:
 
-- **empty** no validation is performed;
+- **empty**, no validation is performed;
 - **not empty**, the validation is performed using the fixed preset examples. The [`holdout_validation`][holdout_validation] is somewhat similar since it automatically samples the training set to fill the (fixed) validation set.
 
 [as_is_validation]: https://github.com/morinim/vita/blob/master/src/kernel/validation_strategy.h
