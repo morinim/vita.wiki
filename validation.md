@@ -3,14 +3,13 @@ When evaluating machine learning models, the validation step helps you find the 
 Vita supports the [hold-out strategy][tvt] (aka *one round cross-validation* or *conventional validation*) and [DSS][dss] (that is not just/exactly a validation strategy).
 
 
-### [Hold-out validation][holdout_validation]
+### Hold-out validation
 
 We randomly assign data points to two sets, usually called the *training set* and the *validation set*. The size of each of the sets is arbitrary although typically the validation set is smaller than the training set.
 
 We then train (build a model) on the first set and validate on the second one.
 
 When performing `R` evolutionary runs, the same training set is used for each run obtaining `R` solutions (one solution per run). The validation dataset is used to compare their performances and decide which one to choose.
-
 
 ### DSS
 
@@ -35,7 +34,7 @@ Following the principle of less astonishment, the framework doesn't automaticall
 More to the point, the default validation strategy ([`as_is_validation`][as_is_validation]) keeps unchanged both the training and the validation set. So if the validation set is:
 
 - **empty** no validation is performed;
-- **not empty**, the validation is performed using the fixed preset examples. The [`holdout_validation`][holdout_validation] is somewhat similar to this case since it automatically samples the training set to fill the validation set.
+- **not empty**, the validation is performed using the fixed preset examples. The [`holdout_validation`][holdout_validation] is somewhat similar since it automatically samples the training set to fill the (fixed) validation set.
 
 [as_is_validation]: https://github.com/morinim/vita/blob/master/src/kernel/validation_strategy.h
 [holdout_validation]: https://github.com/morinim/vita/blob/master/src/kernel/src/holdout_validation.cc
