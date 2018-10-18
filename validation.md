@@ -9,7 +9,7 @@ We randomly assign data points to two sets, usually called the *training set* an
 
 We then train (build a model) on the first set and validate on the second one.
 
-When performing `R` evolutionary runs, the same training set is used for each run obtaining `R` solutions (one solution per run). The validation dataset is used to compare their performances and decide which one to take.
+When performing `R` evolutionary runs, the same training set is used for each run obtaining `R` solutions (one solution per run). The validation dataset is used to compare their performances and decide which one to choose.
 
 
 ### DSS
