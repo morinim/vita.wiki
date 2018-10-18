@@ -27,7 +27,7 @@ DSS performs very well on a large dataset. Benefits include:
 - greater pressure to find optimal solutions.
 
 
-## Default behavior
+### Default behavior
 
 Following the principle of less astonishment, the framework doesn't automatically perform validation unless explicitly instructed to do so.
 
