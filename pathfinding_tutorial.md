@@ -143,7 +143,7 @@ allows to consistently find a solution. So the real problem is in the adopted en
 
 To take advantage of the nature of the maze we change the meaning of `cardinal_dir`. Now (to the `run` function) `west` will mean: *walk westbound till hitting a wall / reaching a crossing*. This allows to store in a single *locus* what previously required multiple steps (*loci*).
 
-This simple modification is very effective:
+The modification is very effective:
 
 ```
 -------------------
@@ -167,6 +167,6 @@ This simple modification is very effective:
 -------------------
 ```
 
-As before this isn't the optimal solution but it's quite good.
+As before the solution could not be the optimal one but it's often quite good.
 
 The full source code for the improved example is contained in the [examples/pathfinding02.cc](https://github.com/morinim/vita/blob/master/src/examples/pathfinding02.cc) file.
