@@ -121,7 +121,7 @@ We can try with a more challenging maze:
 
 ![A more complex maze](img/maze02.png)
 
-The previous best path now leads to a local optimum (a dead end very near the goal cell).
+The maze is larger and has a peculiarity: the previous best path now leads to a local optimum (a dead end very near the goal cell).
 
 Executing multiple runs, it becomes clear that, in the current form, it's very difficult for the GA to reach the goal.
 
