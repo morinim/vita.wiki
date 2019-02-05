@@ -27,7 +27,7 @@ int main()
 
 The random range for starting times is slightly larger than the feasible one (`[0.0, 23.0]`). This is intentional and improves DE results.
 
-An alternative to specify problem's parameter is:
+Two alternatives to specify problem's parameters are:
 
 ```C++
 de_problem prob({{-0.5, 23.5}, ... {-0.5, 23.5}});
