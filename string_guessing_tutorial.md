@@ -24,33 +24,23 @@ The ingredients of a genetic algorithm are:
 
 So let's see how to specify them in Vita.
 
+An individual encodes a possible solution, a fixed-length string of characters in a given char-set:
+
+```C++
+const std::string CHARSET =
+  " abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!";
+
+const std::string target = "Hello World";
+
+ga_problem prob(target.length(), {0, CHARSET.size()});
+```
+
 The size of population, as well as many other parameters, is controlled via the `environment` structure (part of the `problem` class). `300` individuals are probably enough:
 
 ```C++
 problem prob;
 prob.env.individuals = 300;
 ```
-
-An individual encodes a possible solution, a fixed-length string of characters:
-
-```C++
-const std::string target = "Hello World";
-prob.chromosome<letter>(target.length());
-```
-
-Each `letter` is codified as an integer index in a set of genes (`GENESET`):
-
-```C++
-const std::string GENESET = " abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!";
-
-class letter : public vita::ga::integer
-{
-public:
-  letter() : vita::ga::integer({0, GENESET.length()})  {}
-};
-```
-
-The important thing to remember is that the building blocks of an individual must be terminal symbols ([`vita::terminal`](https://github.com/morinim/vita/blob/master/src/kernel/terminal.h)). Here we use a predefined specialization for integers ([`vita::ga::integer`](https://github.com/morinim/vita/blob/master/src/kernel/ga/primitive.h)).
 
 Last but not least the fitness function:
 
@@ -60,14 +50,14 @@ auto f = [&target](const i_ga &x) -> fitness_t
   double found(0);
 
   for (std::size_t i = 0; i < target.length(); ++i)
-    if (target[i] == GENESET[x[i].as<int>()])
+    if (target[i] == CHARSET[x[i].as<int>()])
       ++found;
 
   return {found};
 };
 ```
 
-It takes an individual (`i_ga`), whose essential part is the sequence of `letter` previously defined, and calculates its fitness (the number of matching characters).
+It takes an individual (`i_ga`) and calculates the number of matching characters (its fitness).
 
 Now just start the evolution:
 
