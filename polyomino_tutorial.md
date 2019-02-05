@@ -190,14 +190,14 @@ This setup reduces the search space from `2^117` to about `6.19E28 ≈ 2^96` ele
 The `for` loop defines the chromosome format:
 
 ```C++
-  problem prob;
+  ga_problem prob;
   prob.env.individuals = 500;
   prob.env.generations = 1000;
 
   // The chromosome is a sequence of bounded integers (indices) used to access
   // the `piece_masks` data structure.
   for (const auto &piece : piece_masks)
-    prob.sset.insert<ga::integer>( range(0, piece.size()) );
+    prob.insert( range(0, piece.size()) );
 ```
 
 Graphically:
