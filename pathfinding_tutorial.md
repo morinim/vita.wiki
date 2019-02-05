@@ -133,13 +133,13 @@ As always a full spectrum of general approaches can be experimented:
 - specific crossover / mutation operator
 - a *gene repair operator* which erases bad moves (instead of ignoring them) and fills up the individual.
 
-However a simple observation is very clarifying: increasing the maximum length of a path up to (at least)
+However a simple observation is very clarifying: increasing the maximum length of a path up to (at least):
 
 ```C++
 const auto length(m.size() * m[0].size() * 4);
 ```
 
-allows GA to consistently find a solution. So the real problem is in the adopted encoding scheme.
+allows to consistently find a solution. So the real problem is in the adopted encoding scheme.
 
 To take advantage of the nature of the maze we change the meaning of `cardinal_dir`. Now (to the `run` function) `west` will mean: *walk westbound till hitting a wall / reaching a crossing*. This allows to store in a single locus what previously required multiple steps (*loci*).
 
