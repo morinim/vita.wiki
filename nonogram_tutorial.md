@@ -143,13 +143,9 @@ nonogram_problem np;
 
 // ...
 
-struct distance : public vita::ga::integer
-{
-  distance() : vita::ga::integer({0, np.rows()}) {}
-};
-
-// Essentially a fixed lengh sequence of integers.
-prob.chromosome<distance>(np.blocks());
+// A candidate solution is a sequence of `np.blocks()` integers in the
+// `[0, np.rows()[` interval.
+ga_problem prob(np.blocks(), {0, np.rows()});
 ```
 
 Note that the representation allows *invalid individuals*. Consider the following column:
