@@ -38,7 +38,6 @@ ga_problem prob(target.length(), {0, CHARSET.size()});
 The size of population, as well as many other parameters, is controlled via the `environment` structure (part of the `ga_problem` class). `300` individuals are probably enough:
 
 ```C++
-problem prob;
 prob.env.individuals = 300;
 ```
 
