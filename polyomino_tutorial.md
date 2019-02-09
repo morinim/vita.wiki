@@ -328,7 +328,7 @@ The source code of this test is contained in the [examples/polyomino00.cc](https
 
 There are two new functions: `circled` checks if a location/square is surrounded (locations at North, South, East and West are occupied or out of the frame), while the `circled_zero` counts how many surrounded empty locations are present on the board.
 
-## Improving the search method
+## Improving the search
 
 Of course the "circled location" trick can be embedded in the GAs code. Clearly it's a just a small improvement.
 
