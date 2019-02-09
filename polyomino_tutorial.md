@@ -216,7 +216,7 @@ auto f = [](const i_ga &ind) -> fitness_t
   shape board(board_height, board_width);
 
   for (std::size_t i(0); i < ind.size(); ++i)
-    board += piece_masks[i][ind[i].as<int>()];
+    board += piece_masks[i][ind[i]];
 
   // Number of non-empty squares.
   double filled(std::count_if(board.begin(), board.end(),
@@ -392,7 +392,7 @@ auto f = [](const i_ga &ind) -> fitness_t
 
   for (std::size_t i(0); i < ind.size(); ++i)
   {
-    const auto mask(piece_masks[i][ind[i].as<int>()]);
+    const auto mask(piece_masks[i][ind[i]]);
 
     if (!crash(board, mask))
       board += mask;
