@@ -27,15 +27,16 @@ So let's see how to specify them in Vita.
 An individual encodes a possible solution, a fixed-length string of characters in a given char-set:
 
 ```C++
+const std::string target = "Hello World";
 const std::string CHARSET =
   " abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!";
 
-const std::string target = "Hello World";
+// ...
 
-ga_problem prob(target.length(), {0, CHARSET.size()});
+vita::ga_problem prob(target.length(), {0, CHARSET.size()});
 ```
 
-The size of population, as well as many other parameters, is controlled via the `environment` structure (part of the `ga_problem` class). `300` individuals are probably enough:
+The size of population, as well as many other parameters, is controlled via the `environment` structure (part of the `ga_problem` class). `300` individuals are more than enough:
 
 ```C++
 prob.env.individuals = 300;
@@ -44,16 +45,16 @@ prob.env.individuals = 300;
 Last but not least the fitness function:
 
 ```C++
-auto f = [&target](const i_ga &x) -> fitness_t
+vita::fitness_t f(const vita::i_ga &x)
 {
   double found(0);
 
   for (std::size_t i = 0; i < target.length(); ++i)
-    if (target[i] == CHARSET[x[i].as<int>()])
+    if (target[i] == CHARSET[x[i]])
       ++found;
 
   return {found};
-};
+}
 ```
 
 It takes an individual (`i_ga`) and calculates the number of matching characters (its fitness).
@@ -61,7 +62,7 @@ It takes an individual (`i_ga`) and calculates the number of matching characters
 Now just start the evolution:
 
 ```C++
-ga_search<decltype(f)> search(prob, f);
+vita::ga_search<decltype(f)> search(prob, f);
 auto result = search.run();
 ```
 
