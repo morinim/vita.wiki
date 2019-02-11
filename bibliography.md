@@ -64,7 +64,12 @@
 
 #### 10
 - **Differential Evolution: A simple evolution strategy for fast optimization**
-- *Kenneth Price, Rainer Storn, 1997, Dr. Dobb's Journal #264 Volume 22, Number 4, April 1997*
+- *Kenneth Price, Rainer Storn, Dr. Dobb's Journal #264 Volume 22, Number 4, April 1997*
 - ISSN: 1044-789X
 
 > A new heuristic approach for minimizing possibly nonlinear and non differentiable continuous space functions is presented. By means of an extensive testbed, which includes the De Jong functions, it is demonstrated that the new method converges faster and with more certainty than both Adaptive Simulated Annealing and the Annealed Nelder&Mead approach. The new method requires few control variables, is robust, easy to use, and lends itself very well to parallel computation.
+
+#### 11
+- **Artificial Intelligence: A Modern Approach**
+- *Stuart J. Russell, Peter Norvig, Prentice Hall, 2009 (3rd edition)*
+- ISBN: 0-13-604259-7
