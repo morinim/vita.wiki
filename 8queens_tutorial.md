@@ -26,12 +26,21 @@ const int NQUEENS(8);
 vita::ga_problem prob(NQUEENS, {0, NQUEENS});
 ```
 
+which is a short cut for:
+
+```C++
+const int NQUEENS(8);
+
+vita::ga_problem prob;
+
+for (int i(0): i < 8; ++i)
+  prob.insert(range(0, NQUEENS));
+```
 
 ## Fitness function
 
-When 
-Heuristic cost function `h` is the number of pairs of queens that are attacking each other, either directly or indirectly.
+The starting point is the *heuristic cost function* `h`: the number of pairs of queens that are attacking each other, either directly or indirectly.
 
-The global minimum is 0 (perfect solutions).
+The global minimum of this function is 0, which occurs only at perfect solutions.
 
 Figure shows a state with `h == 17` and the values of all its successors.
