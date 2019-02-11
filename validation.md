@@ -16,7 +16,7 @@ This quite low level (but very flexible). You have to:
 
 The `src_search` class offers a simpler interface but can only be used for symbolic regression / classification tasks. You have to:
 
-1. choose one of the available **fitness function** via the `src_search::set_evaluator` member function (which, internally, calls `search::set_training_evaluator` and `search::set_validation_evaluator` using the appropriate datasets);
+1. choose one of the available **evaluator** (`binary_evaluator`, `dyn_slot_evaluator`, `gaussian_evaluator`) via the `src_search::set_evaluator` member function (which, internally, calls `search::set_training_evaluator` and `search::set_validation_evaluator` using the appropriate datasets);
 2. possibly set the specific **validation strategy** via the `src_search::set_validator` member function.
 
 #### Strategies
