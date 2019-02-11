@@ -7,8 +7,8 @@ Vita supports the [hold-out strategy][tvt] (aka *one round cross-validation* or 
 This quite low level (but very flexible). You have to:
 
 1. set the **evaluator** (a.k.a fitness) function via the `search::set_training_evaluator` member function;
-2. set the **validation function** via the `search::set_validation_evaluator` member function (usually this is the same function used for training);
-3. possibly set the specific **validation strategy** via the `search::set_validator` member function. If you don't specify a validation strategy, the default behavior is `as_is_validation`: the validation evaluator is used but you give up further customization options.
+2. possibly set the **validation function** via the `search::set_validation_evaluator` member function (usually this is the same function used for training). If you don't specify a validation function no validation is performed even if a validation strategy is specified (see point 3);
+3. possibly set the specific **validation strategy** via the `search::set_validator` member function. If you don't specify a validation strategy, the default behavior is `as_is_validation`: use the validation function without other *tricks*.
 
 ## Symbolic regression / classification taks (working with the `src_search` class)
 
