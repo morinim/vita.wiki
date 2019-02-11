@@ -43,6 +43,6 @@ The starting point is the *heuristic cost function* `h`: the number of pairs of 
 
 The global minimum of this function is 0, which occurs only at perfect solutions.
 
-![Heuristic cost function](8queens02.png)
+![Heuristic cost function](img/8queens02.png)
 
 Figure shows a state with `h = 17`. The figure also shows the values of all its successors, with the best successors having `h = 12`.
