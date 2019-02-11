@@ -2,9 +2,7 @@ When evaluating machine learning models, the validation step helps you find the 
 
 Vita supports the [hold-out strategy][tvt] (aka *one round cross-validation* or *conventional validation*) and [DSS][dss] (that is not just/exactly a validation strategy).
 
-## General approach
-
-### Working with `search` class
+## General approach (working with `search` class)
 
 This quite low level (but very flexible). You have to:
 
@@ -12,16 +10,16 @@ This quite low level (but very flexible). You have to:
 2. set the **validation function** via the `search::set_validation_evaluator` member function (usually this is the same function used for training);
 3. possibly set the specific **validation strategy** via the `search::set_validator` member function. If you don't specify a validation strategy, the default behavior is `as_is_validation`: the validation evaluator is used but you give up further customization options.
 
-### Working with the `src_search` class
+## Symbolic regression / classification taks (working with the `src_search` class)
 
 The `src_search` class offers a simpler interface but can only be used for symbolic regression / classification tasks. You have to:
 
 1. choose one of the available **evaluator** (`binary_evaluator`, `dyn_slot_evaluator`, `gaussian_evaluator`) via the `src_search::set_evaluator` member function (which, internally, calls `search::set_training_evaluator` and `search::set_validation_evaluator` using the appropriate datasets);
 2. possibly set the specific **validation strategy** via the `src_search::set_validator` member function.
 
-#### Strategies
+## Strategies
 
-##### Hold-out validation
+### Hold-out validation
 
 We randomly assign data points to two sets, usually called the *training set* and the *validation set*. The size of each of the sets is arbitrary although typically the validation set is smaller than the training set.
 
@@ -29,7 +27,7 @@ We then train (build a model) on the first set and validate on the second one.
 
 When performing `R` evolutionary runs, the same training set is used for each run obtaining `R` solutions (one solution per run). The validation dataset is used to compare their performances and decide which one to choose.
 
-##### DSS
+### DSS
 
 The algorithm involves randomly selecting a target number of examples from the available dataset with a bias.
 
@@ -45,7 +43,7 @@ DSS performs very well on a large dataset. Benefits include:
 - greater pressure to find optimal solutions.
 
 
-##### Default behavior
+### Default behavior
 
 Following the principle of less astonishment, the framework doesn't automatically perform validation unless explicitly instructed to do so.
 
