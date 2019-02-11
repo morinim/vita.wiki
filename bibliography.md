@@ -73,3 +73,7 @@
 - **Artificial Intelligence: A Modern Approach**
 - *Stuart J. Russell, Peter Norvig, Prentice Hall, 2009 (3rd edition)*
 - ISBN: 0-13-604259-7
+
+> Artificial Intelligence: A Modern Approach (AIMA) is a university textbook on artificial intelligence, written by Stuart J. Russell and Peter Norvig. It was first published in 1995 and the third edition of the book was released 11 December 2009. It is used in over 1350 universities worldwide and has been called *the most popular artificial intelligence textbook in the world*.It is considered the standard text in the field of artificial intelligence.
+>
+> The book is intended for an undergraduate audience but can also be used for graduate-level studies with the suggestion of adding some of the primary sources listed in the extensive bibliography. 
