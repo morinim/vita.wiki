@@ -143,13 +143,9 @@ nonogram_problem np;
 
 // ...
 
-struct distance : public vita::ga::integer
-{
-  distance() : vita::ga::integer({0, np.rows()}) {}
-};
-
-// Essentially a fixed lengh sequence of integers.
-prob.chromosome<distance>(np.blocks());
+// A candidate solution is a sequence of `np.blocks()` integers in the
+// `[0, np.rows()[` interval.
+ga_problem prob(np.blocks(), {0, np.rows()});
 ```
 
 Note that the representation allows *invalid individuals*. Consider the following column:
@@ -412,7 +408,7 @@ If each row and column is a variable in a CSP, then these sets of viable pattern
 
 <img src="img/nonogram02.png" alt="When each variable is an entire row or column, and the domains are all possible fill patterns of the row or column (that are compatible with the segment clues), then the shared cell between a row and column provides the basis for domain filtering." />
 
-The above figure hints at the origins of some useful constraints. Every pairing of a row and a column will have one cell in common, and the row and column patterns must agree on the value of that cell: filled or unfilled. It also shows how the possible patterns of the row variable are filtered against those of the column variable. This leads to a 60 % reduction in the row patterns due to the simple fact that in ALL of the 6 column patterns, the shared cell (C) is filled. So any row pattern with an unfilled cell C can be removed. Note that the opposite filtering (of the column patterns based on the row patterns) would fail to constrict the column patterns, since at least one row pattern fills the shared cell; and thus, all column patterns are consistent with at least one row pattern.
+The above figure hints at the origins of some useful constraints. Every pairing of a row and a column will have one cell in common, and the row and column patterns must agree on the value of that cell: filled or unfilled. It also shows how the possible patterns of the row variable are filtered against those of the column variable. This leads to a 60% reduction in the row patterns due to the simple fact that in ALL of the 6 column patterns, the shared cell (C) is filled. So any row pattern with an unfilled cell C can be removed. Note that the opposite filtering (of the column patterns based on the row patterns) would fail to constrict the column patterns, since at least one row pattern fills the shared cell; and thus, all column patterns are consistent with at least one row pattern.
 
 However, this approach can produce very large domains for certain variables (in certain puzzles), and this, in turn, can lead to computational bottlenecks.
 

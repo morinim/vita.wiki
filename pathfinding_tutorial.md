@@ -16,23 +16,13 @@ The general idea is to consider an individual as a sequence of moves an a grid:
 individual = {north, north, west, south, east, south... }
 ```
 
-With Vita this can be done defining a new `move` class that encodes the `i-th` move / step of a path:
+The direction of the `i-th` move / step of a path can be represented by an `enum`:
 
 ```C++
-class move : public vita::ga::integer
-{
-public:
-  enum cardinal_dir {north, south, west, east};
-
-  move() : vita::ga::integer({0, 4})  {}
-
-  /* ... */
-};
+enum cardinal_dir {north, south, west, east};  // an integer in the [0, 4[ interval
 ```
 
-A `move` is an integer terminal (`vita::ga::integer` with four distinct value) and, essentially, it's just syntactic sugar.
-
-The chromosome/individual will contain a sequence of `move`s (with a one-to-one relationship between a *locus* of an individual and a step of the path).
+The chromosome/individual will contain a sequence of `cardinal_dir`s (with a one-to-one relationship between a *locus* of an individual and a step of the path).
 
 Now the question is: what is the maximum path length?
 
@@ -41,10 +31,8 @@ The answer has a direct impact on the size of an individual / chromosome. The op
 That, despite being a rough approximation, it's enough for an example:
 
 ```C++
-problem prob;
-
 const auto length(m.size() * m[0].size());
-prob.chromosome<move>(length);
+ga_problem prob(length, {0, 4});
 ```
 
 The `run` function performs, on the map/grid, the moves encoded in an individual (from a starting point to the final point reached):
@@ -103,7 +91,7 @@ const maze m =
 
 The full source for this example is contained in the [examples/pathfinding01.cc](https://github.com/morinim/vita/blob/master/src/examples/pathfinding01.cc) file.
 
-As you can see a small population can find, in a few generations, a good solution (it isn't the best one since there is a small detour):
+As you can see a small population can find, in a few generations, a good solution (in the example it isn't the best one since there is a small detour):
 
 ```
 -----------
@@ -133,7 +121,7 @@ We can try with a more challenging maze:
 
 ![A more complex maze](img/maze02.png)
 
-The previous best path now leads to a local optimum (a dead end very near the goal cell).
+The maze is larger and has a peculiarity: the previous best path now leads to a *local optimum* (a dead end very near the goal cell).
 
 Executing multiple runs, it becomes clear that, in the current form, it's very difficult for the GA to reach the goal.
 
@@ -145,17 +133,17 @@ As always a full spectrum of general approaches can be experimented:
 - specific crossover / mutation operator
 - a *gene repair operator* which erases bad moves (instead of ignoring them) and fills up the individual.
 
-However a simple observation is very clarifying: increasing the maximum length of a path up to (at least)
+However a simple observation is very clarifying: increasing the maximum length of a path up to (at least):
 
 ```C++
-const std::size_t sup_length(m.size() * m[0].size() * 4);
+const auto length(m.size() * m[0].size() * 4);
 ```
 
-allows GA to consistently find a solution. So the real problem is in the adopted encoding scheme.
+allows to consistently find a solution. So the real problem is in the adopted encoding scheme.
 
-To take advantage of the nature of the maze we change the `move` class to a `direction` class. Now `direction::west` means (to the `run` function): *walk westbound till hitting a wall / reaching a crossing*. This allows to store in a single locus what previously required multiple steps (*loci*).
+To take advantage of the nature of the maze we change the meaning of `cardinal_dir`. Now (to the `run` function) `west` will mean: *walk westbound till hitting a wall / reaching a crossing*. This allows to store in a single *locus* what previously required multiple steps (*loci*).
 
-This simple modification is very effective:
+The modification is very effective:
 
 ```
 -------------------
@@ -179,6 +167,6 @@ This simple modification is very effective:
 -------------------
 ```
 
-As before this isn't the optimal solution but it's quite good.
+As before the solution could be sub-optimal one but it's often quite good.
 
 The full source code for the improved example is contained in the [examples/pathfinding02.cc](https://github.com/morinim/vita/blob/master/src/examples/pathfinding02.cc) file.

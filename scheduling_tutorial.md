@@ -21,23 +21,29 @@ int main()
                   return std::chrono::hours(random::between(1, 4));
                 });
 
-  problem prob;
-
-  // Problem's parameters.
-  for (unsigned i(0); i < n_jobs; ++i)
-    prob.sset.insert<ga::real>( range(-0.5, 23.5) );
+  de_problem prob(n_jobs, {-0.5, 23.5});
 }
 ```
 
 The random range for starting times is slightly larger than the feasible one (`[0.0, 23.0]`). This is intentional and improves DE results.
 
-An alternative to specify problem's parameter is:
+Two alternatives to specify the parameters of the problem are:
 
 ```C++
-prob.chromosome<ga::real>(n_jobs, range(-0.5, 23.5));
+de_problem prob({{-0.5, 23.5}, ... {-0.5, 23.5}});
 ```
 
-which is simpler but less flexible since it doesn't allow to use a different range for each parameter.
+or, in equivalent manner:
+
+```C++
+de_problem prob;
+
+// Problem's parameters.
+for (unsigned i(0); i < n_jobs; ++i)
+  prob.insert( range(-0.5, 23.5) );
+```
+
+Both forms are more flexible since they allow to use a different range for each parameter.
 
 An obvious constraints is that all jobs start at a nonnegative time and that they start more than their length prior to the 24 hour limit.
 
@@ -150,13 +156,9 @@ int main()
                                std::chrono::hours(0)).count()
             << '\n';
 
-  problem prob;
+  de_problem prob(n_jobs, {-0.5, 23.5});
   prob.env.individuals =  250;
   prob.env.generations = 2000;
-
-  // Problem's parameters.
-  for (unsigned i(0); i < n_jobs; ++i)
-    prob.sset.insert(ga::parameter(i, {-0.5, 23.5}));
 
   de_search<decltype(f)> search(prob, f);
 

@@ -190,14 +190,14 @@ This setup reduces the search space from `2^117` to about `6.19E28 ≈ 2^96` ele
 The `for` loop defines the chromosome format:
 
 ```C++
-  problem prob;
+  ga_problem prob;
   prob.env.individuals = 500;
   prob.env.generations = 1000;
 
   // The chromosome is a sequence of bounded integers (indices) used to access
   // the `piece_masks` data structure.
   for (const auto &piece : piece_masks)
-    prob.sset.insert<ga::integer>( range(0, piece.size()) );
+    prob.insert( range(0, piece.size()) );
 ```
 
 Graphically:
@@ -216,7 +216,7 @@ auto f = [](const i_ga &ind) -> fitness_t
   shape board(board_height, board_width);
 
   for (std::size_t i(0); i < ind.size(); ++i)
-    board += piece_masks[i][ind[i].as<int>()];
+    board += piece_masks[i][ind[i]];
 
   // Number of non-empty squares.
   double filled(std::count_if(board.begin(), board.end(),
@@ -328,7 +328,7 @@ The source code of this test is contained in the [examples/polyomino00.cc](https
 
 There are two new functions: `circled` checks if a location/square is surrounded (locations at North, South, East and West are occupied or out of the frame), while the `circled_zero` counts how many surrounded empty locations are present on the board.
 
-## Improving the search method
+## Improving the search
 
 Of course the "circled location" trick can be embedded in the GAs code. Clearly it's a just a small improvement.
 
@@ -392,7 +392,7 @@ auto f = [](const i_ga &ind) -> fitness_t
 
   for (std::size_t i(0); i < ind.size(); ++i)
   {
-    const auto mask(piece_masks[i][ind[i].as<int>()]);
+    const auto mask(piece_masks[i][ind[i]]);
 
     if (!crash(board, mask))
       board += mask;
