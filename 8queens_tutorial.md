@@ -33,8 +33,8 @@ const int NQUEENS(8);
 
 vita::ga_problem prob;
 
-for (int i(0): i < 8; ++i)
-  prob.insert(range(0, NQUEENS));
+for (int i(0): i < NQUEENS; ++i)
+  prob.insert(range(0, 8));
 ```
 
 ## Fitness function
@@ -43,4 +43,6 @@ The starting point is the *heuristic cost function* `h`: the number of pairs of 
 
 The global minimum of this function is 0, which occurs only at perfect solutions.
 
-Figure shows a state with `h == 17` and the values of all its successors.
+![Heuristic cost function](8queens02.png)
+
+Figure shows a state with `h = 17`. The figure also shows the values of all its successors, with the best successors having `h = 12`.
