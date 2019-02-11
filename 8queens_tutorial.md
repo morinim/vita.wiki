@@ -46,3 +46,5 @@ The global minimum of this function is 0, which occurs only at perfect solutions
 ![Heuristic cost function](img/8queens02.png)
 
 Figure shows a state with `h = 17`. The figure also shows the values of all its successors, with the best successors having `h = 12`.
+
+A fitness function should return higher values for better states, so for this task we use `f = -h` (in general minimizing a function `g` is equivalent to maximizing `-g`).
