@@ -319,7 +319,7 @@ It seems a marginally better model (accuracy is now 83.71%, anyway further analy
 
 ---
 
-Now let's backtrack a little bit. Somehow we have obtained an interesting individual, the accuracy and/or other performance measurements are promising and we would like to use it to make prediction.
+Now let's backtrack a little bit. Somehow we have obtained an interesting individual, the accuracy and/or other performance measurements are promising and we would like to use it to make predictions.
 
 Example *[examples/titanic04.cc][14]* explains how to proceed:
 
