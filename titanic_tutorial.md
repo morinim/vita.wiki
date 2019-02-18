@@ -249,7 +249,6 @@ What options do we have? Tweaking the search parameters is the usual first appro
 Searching longer (more generations), increasing the number of runs, increasing the population size are some ways of trading time for quality (this can be done via the [environment][10] class).
 
 ```C++
-
 int main()
 {
   vita::src_problem titanic("titanic_train.csv");
@@ -268,7 +267,7 @@ int main()
             << summary.best.score.accuracy << '\n';
 }
 ```
-_(the above code is in the [examples/titanic03.cc][11] file)_
+*(the above code is in the [examples/titanic03.cc][11] file)*
 
 1. `titanic.env.mep.code_length = 130;`
   30% longer individuals. There is more space for a complex solution but also a higher risk of over-fitting.
@@ -318,6 +317,42 @@ Run 9.   200 ( 49%): fitness (-105.997)
 
 It seems a marginally better model (accuracy is now 83.71%, anyway further analysis is required to confirm an effective improvement).
 
+---
+
+Now let's backtrack a little bit. Somehow we have obtained an interesting individual, the accuracy and/or other performance measurements are promising and we would like to use it to make prediction.
+
+Example *[examples/titanic04.cc][14]* explains how to proceed:
+
+```C++
+const auto model(s.class_lambdify(summary.best.solution));
+const auto example(random::element(titanic.data()));
+const auto result(model->tag(example));
+
+std::cout << "Correct class: " << label(example)
+          << "   Prediction: " << result.first
+          << " Sureness: " << result.second << '\n';
+```
+
+The [`vita::src_search`][15] class has two member functions which produce useful objects (we call them lambda but I don't remember why... probably because they have some features in common with lambda functions):
+
+1. `src_search::lambdify(individual)` returns a functor exploitable for symbolic regression and classification tasks;
+2. `src_search::class_lambdify(individual)` returns a functor specialized for classification tasks.
+
+In the example there is the:
+
+```C++
+const auto model(s.class_lambdify(summary.best.solution));
+```
+
+definition. The `model` object accepts an example (`dataframe::example`) and the predicted class (`model(example)`) but it also has the `tag` member functions:
+
+```C++
+const auto result(model->tag(example));
+```
+
+`result` is a `std::pair` containing the predicted class (`result.first`) and the *sureness* of the prediction (`result.second`, varies in the `[0, 1]` interval0.
+
+
 [1]: dataset_format
 [2]: http://www.kaggle.com/
 [3]: http://en.wikipedia.org/wiki/RMS_Titanic
@@ -331,3 +366,5 @@ It seems a marginally better model (accuracy is now 83.71%, anyway further analy
 [11]: https://github.com/morinim/vita/blob/master/src/examples/titanic03.cc
 [12]: https://en.wikipedia.org/wiki/Symbolic_regression
 [13]: https://github.com/morinim/vita/wiki/bibliography#7
+[14]: https://github.com/morinim/vita/blob/master/src/examples/titanic04.cc
+[15]: https://github.com/morinim/vita/blob/master/src/kernel/src/search.h
