@@ -350,7 +350,7 @@ definition. The `model` object accepts an example (`dataframe::example`) and the
 const auto result(model->tag(example));
 ```
 
-`result` is a `std::pair` containing the predicted class (`result.first`) and the *sureness* of the prediction (`result.second`, varies in the `[0, 1]` interval0.
+`result` is a `std::pair` containing the predicted class (`result.first`) and the *sureness* of the prediction (`result.second`, varies in the `[0, 1]` interval.
 
 
 [1]: dataset_format
