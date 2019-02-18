@@ -338,13 +338,15 @@ The [`vita::src_search`][15] class has two member functions which produce useful
 1. `src_search::lambdify(individual)` returns a functor exploitable for symbolic regression and classification tasks;
 2. `src_search::class_lambdify(individual)` returns a functor specialized for classification tasks.
 
-In the example there is the:
+In the example the:
 
 ```C++
 const auto model(s.class_lambdify(summary.best.solution));
 ```
 
-definition. The `model` object accepts an example (`dataframe::example`) and the predicted class (`model(example)`) but it also has the `tag` member functions:
+definition is the "point of interest". The `model` object is a `std::unique_ptr<some strange object>` smart pointer but this isn't very important. Rather it accepts an example (`dataframe::example`) and gives the predicted class (`(*model)(example)`).
+
+Even better it has the `tag` member functions:
 
 ```C++
 const auto result(model->tag(example));
