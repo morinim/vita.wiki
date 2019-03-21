@@ -76,4 +76,10 @@
 
 > Artificial Intelligence: A Modern Approach (AIMA) is a university textbook on artificial intelligence, written by Stuart J. Russell and Peter Norvig. It was first published in 1995 and the third edition of the book was released 11 December 2009. It is used in over 1350 universities worldwide and has been called *the most popular artificial intelligence textbook in the world*.It is considered the standard text in the field of artificial intelligence.
 >
-> The book is intended for an undergraduate audience but can also be used for graduate-level studies with the suggestion of adding some of the primary sources listed in the extensive bibliography. 
+> The book is intended for an undergraduate audience but can also be used for graduate-level studies with the suggestion of adding some of the primary sources listed in the extensive bibliography.
+
+#### 12
+- **Multiclass Object Classification Using Genetic Programming**
+- *Mengjie Zhang, Will Smart*, 2004, Victoria University of Wellington, Technical Report CS-TR-04/2
+
+> We describe an approach to the use of genetic programming for multi-class object classification problems. Rather than using fixed static thresholds as boundaries to distinguish between different classes, this approach introduces two methods of classification where the boundaries between different classes can be dynamically determined during the evolutionary process. The two methods are centred dynamic class boundary determination and slotted dynamic class boundary determination. The two methods are tested on four object classification problems of increasing difficulty and are compared with the commonly used static class boundary method. The results suggest that, while the static class boundary method works well on relatively easy object classification problems, the two dynamic class boundary determination methods outperform the static method for more difficult, multiple class object classification problems. Keywords: Genetic programming, genetic algorithms, dynamic class boundary determination, object recognition. 
