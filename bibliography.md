@@ -79,13 +79,15 @@
 > The book is intended for an undergraduate audience but can also be used for graduate-level studies with the suggestion of adding some of the primary sources listed in the extensive bibliography.
 
 #### 12
-- **Multiclass Object Classification Using Genetic Programming**
+- **Multiclass Object Classification Using Genetic Programming**[&rarr;](http://www.mcs.vuw.ac.nz/comp/Publications/archive/CS-TR-04/CS-TR-04-2.pdf)
 - *Mengjie Zhang, Will Smart*, 2004, Victoria University of Wellington, Technical Report CS-TR-04/2
+- DOI: https://doi.org/10.1007/978-3-540-24653-4_38
 
 > We describe an approach to the use of genetic programming for multi-class object classification problems. Rather than using fixed static thresholds as boundaries to distinguish between different classes, this approach introduces two methods of classification where the boundaries between different classes can be dynamically determined during the evolutionary process. The two methods are centred dynamic class boundary determination and slotted dynamic class boundary determination. The two methods are tested on four object classification problems of increasing difficulty and are compared with the commonly used static class boundary method. The results suggest that, while the static class boundary method works well on relatively easy object classification problems, the two dynamic class boundary determination methods outperform the static method for more difficult, multiple class object classification problems.
 
 #### 13
-- **Using Gaussian distribution to construct fitness functions in genetic programming for multiclass object classification**
+- **Using Gaussian distribution to construct fitness functions in genetic programming for multiclass object classification**[&rarr;](http://www.mcs.vuw.ac.nz/comp/Publications/archive/CS-TR-05/CS-TR-05-5.pdf)
 - *Mengjie Zhang, Will Smart*, 2006, Victoria University of Wellington, Technical Report CS-TR-05/5
+- DOI: https://doi.org/10.1016/j.patrec.2005.07.024
 
 > This paper describes a new approach to the use of Gaussian distribution in genetic programming (GP) for multiclass object classification problems. Instead of using predefined multiple thresholds to form different regions in the program output space for different classes, this approach uses probabilities of different classes, derived from Gaussian distributions, to construct the fitness function for classification. Two fitness measures, overlap area and weighted distribution distance, have been developed. Rather than using the best evolved program in a population, this approach uses multiple programs and a voting strategy to perform classification. The approach is examined on three multiclass object classification problems of increasing difficulty and compared with a basic GP approach. The results suggest that the new approach is more effective and more efficient than the basic GP approach. Although developed for object classification, this approach is expected to be able to be applied to other classification problems.
