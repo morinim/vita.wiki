@@ -333,7 +333,7 @@ std::cout << "Correct class: " << label(example)
           << "   Sureness: " << result.sureness << '\n';
 ```
 
-The [`vita::src_search`][15] class has a member function which produce useful objects (we called them lambda but I don't remember the exact reason... perhaps because they have some features in common with C++ lambda functions):
+The [`vita::src_search`][15] class has a member function which produces useful objects (we called them lambda but I don't remember the exact reason... perhaps because they have some features in common with C++ lambda functions):
 
 `src_search::lambdify(individual)` returns a functor exploitable for symbolic regression and classification tasks.
 
