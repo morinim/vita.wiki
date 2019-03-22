@@ -329,22 +329,21 @@ const auto example(random::element(titanic.data()));
 const auto result(model->tag(example));
 
 std::cout << "Correct class: " << label(example)
-          << "   Prediction: " << result.first
-          << " Sureness: " << result.second << '\n';
+          << "   Prediction: " << result.label
+          << "   Sureness: " << result.sureness << '\n';
 ```
 
-The [`vita::src_search`][15] class has two member functions which produce useful objects (we called them lambda but I don't remember the exact reason... perhaps because they have some features in common with lambda functions):
+The [`vita::src_search`][15] class has a member function which produce useful objects (we called them lambda but I don't remember the exact reason... perhaps because they have some features in common with C++ lambda functions):
 
-1. `src_search::lambdify(individual)` returns a functor exploitable for symbolic regression and classification tasks;
-2. `src_search::class_lambdify(individual)` returns a functor specialized for classification tasks.
+`src_search::lambdify(individual)` returns a functor exploitable for symbolic regression and classification tasks.
 
-In the example the:
+The key definition is:
 
 ```C++
 const auto model(s.class_lambdify(summary.best.solution));
 ```
 
-definition is the "point of interest". The `model` object is a `std::unique_ptr<some strange object>` smart pointer but this isn't very important. Rather it accepts an example (`dataframe::example`) and gives the predicted class (`(*model)(example)`).
+The `model` object is a `std::unique_ptr<some strange object>` smart pointer but this isn't very important. Rather it accepts an example (`dataframe::example`) and gives the predicted class (`(*model)(example)`).
 
 Even better it has the `tag` member functions:
 
@@ -352,7 +351,7 @@ Even better it has the `tag` member functions:
 const auto result(model->tag(example));
 ```
 
-`result` is a `std::pair` containing the predicted class (`result.first`) and the *sureness* of the prediction (`result.second`, varies in the `[0, 1]` interval.
+`result` is a `classification_result` struct containing the predicted class (`result.label`) and the *sureness* of the prediction (`result.sureness`, varies in the `[0, 1]` interval).
 
 
 [1]: dataset_format
