@@ -349,7 +349,7 @@ Even better it has the `tag` member functions:
 const auto result(model->tag(example));
 ```
 
-`result` is a `classification_result` struct containing the predicted class (`result.label`) and the *sureness* of the prediction (`result.sureness`, varies in the `[0, 1]` interval).
+`result` is a `struct` containing the predicted class (`result.label`) and the *sureness* of the prediction (`result.sureness`, varies in the `[0, 1]` interval).
 
 
 [1]: dataset_format
