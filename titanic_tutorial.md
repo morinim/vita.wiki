@@ -101,7 +101,7 @@ At last we have a program to classify training examples! Not too difficult, but 
                             vita::src_problem::default_symbols);
 ```
 
-`src_problem` class is a specialization of the `problem` class for [symbolic regression][12] and classification tasks. The constructor read a dataset (file `titanic_train.csv`) and automatically enables the [DSS algorithm][13] (output line `[INFO] DSS set to 10`).
+`src_problem` class is a specialization of the `problem` class for [symbolic regression][12] and classification tasks. The constructor read a dataset (file `titanic_train.csv`) and automatically sets up the standard symbol dictionary for classification tasks.
 
 ---
 
@@ -364,6 +364,6 @@ const auto result(model->tag(example));
 [10]: https://github.com/morinim/vita/blob/master/src/kernel/environment.h
 [11]: https://github.com/morinim/vita/blob/master/src/examples/titanic03.cc
 [12]: https://en.wikipedia.org/wiki/Symbolic_regression
-[13]: https://github.com/morinim/vita/wiki/bibliography#7
+[13]: #
 [14]: https://github.com/morinim/vita/blob/master/src/examples/titanic04.cc
 [15]: https://github.com/morinim/vita/blob/master/src/kernel/src/search.h
