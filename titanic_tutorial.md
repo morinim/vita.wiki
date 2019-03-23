@@ -106,15 +106,6 @@ At last we have a program to classify training examples! Not too difficult, but 
 ---
 
 ```C++
-if (!titanic)
-  return EXIT_FAILURE;
-```
-
-We check that the examples are correctly read.
-
----
-
-```C++
 vita::src_search<> s(titanic);
 ```
 
