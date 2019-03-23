@@ -179,10 +179,12 @@ int main()
 There are three changes:
 
 1. `vita::src_search<> s(titanic, vita::metric_flags::accuracy)`
-   The program must perform accuracy calculation during the search. This isn't enabled by default since many metrics require expensive computations.
+   
+     The program must perform accuracy calculation during the search. This isn't enabled by default since many metrics require expensive computations.
 
 2. `s.run(10)`
-   We want a ten-runs search.
+
+     We want a ten-runs search.
 
 3. The program now prints the accuracy of the classification.
 
