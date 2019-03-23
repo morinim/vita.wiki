@@ -230,7 +230,7 @@ Run 9.   100 ( 29%): fitness (-112.619)
 
 As expected the search now spans over ten different runs (i.e. ten independent evolution cycles).
 
-The solution of every run is checked against the validation set and the best of the ten individuals found is selected as "winner" (in the example it has an accuracy of 80.34%).
+The solution of every run is checked against the validation set and the best of the ten individuals found is selected as "winner" (in the example it has an accuracy ≅ 80.34%).
 
 Now we want a better result. Of course accuracy is just one of many evaluation metrics and sometimes it's quite misleading but since this an introduction, we'll consider higher accuracy as a better result.
 
