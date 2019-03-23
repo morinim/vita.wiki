@@ -154,9 +154,9 @@ Because raw fitness is so loosely-defined, what is calculated and used in Vita i
 
 Many of the fitness functions available in Vita (see class `evaluator` and the many specializations) define the optimal fitness as value `0` / vector `(0, ... 0)` and use negative values for sub-optimal solutions but this is not mandatory (e.g. see [examples/example6.cc][8] for a different range).
 
-In the above output, fitness is increasing from `fitness (-163.5)` to `fitness (-123.352)` toward `0`. Well, if you're a keen observer with an eye for details, you'd see that it isn't exactly a steady increase: there are periods of steady increase followed by a 'fall'. This is normal and due to the DSS algorithm (`[INFO] DSS set to 10`).
+In the above output, fitness is increasing from `fitness (-163.5)` to `fitness (-123.352)` toward `0`. Usually it's a steady increase until the search finds the optimal solution (or gets stuck in local optima). Enabling specific algorithms (e.g. [DSS][13]) you'd see periods of steady increase followed by a 'fall'.
 
-The "solution" found has a fitness of `-123.352` on the training set and a fitness of `-79.3413` on the validation set.
+The "solution" found has a fitness of `-123.352` on the training set (Vita also supports [validation strategies][16]).
 
 Is this a good solution? How to improve?
 
@@ -167,9 +167,6 @@ int main()
 {
   vita::src_problem titanic("titanic_train.csv");
 
-  if (!titanic)
-    return EXIT_FAILURE;
-
   vita::src_search<> s(titanic, vita::metric_flags::accuracy);  // <-- 1
   const auto summary(s.run(10));                                // <-- 2
 
@@ -177,7 +174,7 @@ int main()
             << summary.best.score.accuracy << '\n';             // <-- 3
 }
 ```
-_(the above code is in the [examples/titanic02.cc][9] file)_
+*(the above code is in the [examples/titanic02.cc][9] file)*
 
 There are three changes:
 
@@ -355,6 +352,7 @@ const auto result(model->tag(example));
 [10]: https://github.com/morinim/vita/blob/master/src/kernel/environment.h
 [11]: https://github.com/morinim/vita/blob/master/src/examples/titanic03.cc
 [12]: https://en.wikipedia.org/wiki/Symbolic_regression
-[13]: #
+[13]: https://github.com/morinim/vita/wiki/bibliography#7
 [14]: https://github.com/morinim/vita/blob/master/src/examples/titanic04.cc
 [15]: https://github.com/morinim/vita/blob/master/src/kernel/src/search.h
+[16]: https://github.com/morinim/vita/wiki/validation
