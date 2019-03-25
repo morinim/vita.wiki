@@ -154,9 +154,9 @@ Because raw fitness is so loosely-defined, what is calculated and used in Vita i
 
 Many of the fitness functions available in Vita (see class `evaluator` and the many specializations) define the optimal fitness as value `0` / vector `(0, ... 0)` and use negative values for sub-optimal solutions but this is not mandatory (e.g. see [examples/example6.cc][8] for a different range).
 
-In the above output, fitness is increasing from `fitness (-163.5)` to `fitness (-123.352)` toward `0`. Usually it's a steady increase until the search finds the optimal solution (or gets stuck in local optima). Enabling specific algorithms (e.g. [DSS][13]) you'd see periods of steady increase followed by a 'fall'.
+In the above example, fitness is increasing from `fitness (-534.676)` to `fitness (-185.232)` toward `0`. Usually it's a steady increase until the search finds the optimal solution (or gets stuck in local optima). Enabling specific algorithms (e.g. [DSS][13]) you'd see periods of steady increase followed by a 'fall'.
 
-The "solution" found has a fitness of `-123.352` on the training set (Vita also supports [validation strategies][16]).
+The "solution" found has a fitness of `-185.232` on the training set (Vita also supports [validation strategies][16]).
 
 Is this a good solution? How to improve?
 
@@ -182,9 +182,9 @@ There are three changes:
    
      The program must perform accuracy calculation during the search. This isn't enabled by default since many metrics require expensive computations.
 
-2. `s.run(10)`
+2. `s.run(5)`
 
-     We want a ten-runs search.
+     We want a five-runs search.
 
 3. The program now prints the accuracy of the classification.
 
@@ -200,11 +200,9 @@ $ ./titanic02
 ```
 
 ```
-[INFO] DSS set to 1
-[INFO] Number of layers set to 6
-[INFO] Population size set to 313
-[INFO] Validation percentage set to 20%
-Run 0.     0 (  0%): fitness (-163.5)
+[INFO] Number of layers set to 1
+[INFO] Population size set to 1880
+Run 0.     0 (  0%): fitness (-534.676)
 ...
 ...
 Run 9.   100 ( 24%): fitness (-117.757)
