@@ -307,10 +307,10 @@ Run 9.   200 ( 49%): fitness (-105.997)
 [125,0] FMOD X3 6.0
 [128,0] FADD X3 X3
 
-0.837079
+0.857419
 ```
 
-It seems a marginally better model (accuracy is now 83.71%, anyway further analysis is required to confirm an effective improvement).
+It seems a marginally better model (accuracy is now 85.74%, anyway further analysis is required to confirm an effective improvement).
 
 # How to make predictions
 
