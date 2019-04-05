@@ -360,7 +360,7 @@ const auto model2(serialize::lambda::load(ss, titanic.sset));
 const auto result2(model2->tag(example));
 std::cout << "   Prediction: " << result2.label
           << "   Sureness: " << result2.sureness << '\n';
-assert(result.label == result.label);
+assert(result2.label == result.label);
 ```
 
 The individual at the core of the model can be exported in several languages:
