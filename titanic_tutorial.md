@@ -381,8 +381,8 @@ std::cout << "\nC LANGUAGE\n" << std::string(40, '-') << '\n'
 but in this case it's not so useful. In effect the individual acts as a discriminant function and so it's just a part of the classification model.
 
 [1]: dataset_format
-[2]: http://www.kaggle.com/
-[3]: http://en.wikipedia.org/wiki/RMS_Titanic
+[2]: https://www.kaggle.com/
+[3]: https://en.wikipedia.org/wiki/RMS_Titanic
 [4]: img/titanic.jpg
 [5]: https://github.com/morinim/vita/blob/master/src/examples/titanic_train.csv
 [6]: https://github.com/morinim/vita/blob/master/src/examples/titanic01.cc
