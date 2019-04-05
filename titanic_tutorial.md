@@ -371,8 +371,6 @@ The individual at the core of the model can be exported in several languages:
 ```C++
 std::cout << "\nC LANGUAGE\n" << std::string(40, '-') << '\n'
           << out::print_format(out::c_language_f) << summary.best.solution
-          << "\nC LANGUAGE\n" << std::string(40, '-') << '\n'
-          << out::print_format(out::c_language_f) << summary.best.solution
           << "\n\nGRAPHVIZ FORMAT\n" << std::string(40, '-') << '\n'
           << out::print_format(out::graphviz_f) << summary.best.solution
           << "\n\nLIST (DEBUG) FORMAT\n" << std::string(40, '-') << '\n'
