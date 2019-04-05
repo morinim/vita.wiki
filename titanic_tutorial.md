@@ -264,13 +264,16 @@ int main()
 *(the above code is in the [examples/titanic03.cc][11] file)*
 
 1. `titanic.env.mep.code_length = 130;`
-   longer individuals. There is more space for a complex solution but also a higher risk of [over-fitting][17].
+
+     i.e. longer individuals. There is more space for a complex solution but also a higher risk of [over-fitting][17].
 
 2. `titanic.env.individuals = 3000;`
-   a larger population probably permits a broader exploration of the search space (large populations require more computing power / memory).
+
+     a larger population probably permits a broader exploration of the search space (large populations require more computing power / memory).
 
 3. `titanic.env.generations = 200;`
-   more time to improve a candidate solution but also higher risk of over-fitting and a possible waste of resources in case of [premature convergence][18].
+
+     more time to improve a candidate solution but also higher risk of over-fitting and a possible waste of resources in case of [premature convergence][18].
 
 ```Shell
 $ make titanic03
