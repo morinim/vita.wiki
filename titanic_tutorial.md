@@ -45,11 +45,11 @@ All the Vita classes and functions are placed into the _vita_ `namespace`.
 Now compiling and executing the example (for your ease the above code is in the [examples/titanic01.cc][6] file):
 
 ```Shell
-$ make examples/titanic01
+$ make titanic01
 
 ... compiling ...
 
-$ cd build
+$ cd examples
 $ ./titanic01
 ```
 
@@ -133,7 +133,7 @@ The solution can be simplified (e.g. `FABS 6.0` is just `6.0` as well as `SIFE "
 The framework has autonomously chosen a basic symbol set for the classification task (see `setup_symbols` method in [kernel/src/problem.cc][7]).
 
 
-## How good is the candidate solution?
+## Fitness
 
 **Fitness** is a scalar/vector value assigned to an individual which reflects how well the individual solves the task.
 
@@ -154,11 +154,9 @@ Because raw fitness is so loosely-defined, what is calculated and used in Vita i
 
 Many of the fitness functions available in Vita (see class `evaluator` and the many specializations) define the optimal fitness as value `0` / vector `(0, ... 0)` and use negative values for sub-optimal solutions but this is not mandatory (e.g. see [examples/example6.cc][8] for a different range).
 
-In the above example, fitness is increasing from `fitness (-534.676)` to `fitness (-185.232)` toward `0`. Usually it's a steady increase until the search finds the optimal solution (or gets stuck in local optima). Enabling specific algorithms (e.g. [DSS][13]) you'd see periods of steady increase followed by a 'fall'.
+In the above example, fitness is improving from `fitness (-534.676)` to `fitness (-185.232)` toward `0`. Usually it's a steady increase until the search finds the optimal solution or gets stuck in local optima (enabling specific algorithms, e.g. [DSS][13], you'd see periods of steady increase followed by a 'fall').
 
-The "solution" found has a fitness of `-185.232` on the training set (Vita also supports [validation strategies][16]).
-
-Is this a good solution? How to improve?
+It's clear that, excluding the simplest cases, fitness alone is not enough to understand goodness and flaws of the candidate solution.
 
 # Some changes to code
 
@@ -180,7 +178,7 @@ There are three changes:
 
 1. `vita::src_search<> s(titanic, vita::metric_flags::accuracy)`
    
-     The program must perform accuracy calculation during the search. This isn't enabled by default since many metrics require expensive computations.
+     The program must perform accuracy calculation during the search. Additional metrics aren't enabled by default since many of them require expensive computations.
 
 2. `s.run(5)`
 
@@ -191,11 +189,11 @@ There are three changes:
 So:
 
 ```Shell
-$ make examples/titanic02
+$ make titanic02
 
 ... compiling ...
 
-$ cd build
+$ cd examples
 $ ./titanic02
 ```
 
@@ -205,48 +203,56 @@ $ ./titanic02
 Run 0.     0 (  0%): fitness (-534.676)
 ...
 ...
-Run 9.   100 ( 24%): fitness (-117.757)
-Run 9.   100 ( 29%): fitness (-112.619)
-[INFO] Elapsed time: 6.06s
-[INFO] Validation fitness: (-67.2574)
-[INFO] Validation accuracy: 79.2135%
+Run 4.    99 ( 53%): fitness (-195.418)
+Run 4.   100 ( 40%): fitness (-194.893)
+[INFO] Elapsed time: 126.172s          
+[INFO] Training fitness: (-194.893)
+[INFO] Training accuracy: 81.1448%
+[00,0] SIFE "male" "male" [22,0] [74,0]
+[22,0] FMOD 1.0 [52,0]
+[52,0] SIFE X8 "E" [55,0] [59,0]
+[55,0] FMOD [69,0] [75,0]
+[59,0] SIFE X2 "female" [83,0] [72,0]
+[69,0] FSUB [80,0] X4
+[72,0] FDIV [74,0] 9.0
+[74,0] FADD X3 [87,0]
+[75,0] FMUL [77,0] X4
+[77,0] FMOD X3 3.0
+[80,0] FLN 9.0
+[83,0] FMOD X6 X4
+[87,0] FADD [91,0] X4
+[91,0] SIFE "male" "female" 9.0 X4
 
-[00,0] SIFE X2 "female" X4 [19,0]
-[19,0] FMOD [53,0] [71,0]
-[53,0] FADD [56,0] [90,0]
-[56,0] SIFE "" "C" [63,0] [71,0]
-[63,0] FDIV X4 [64,0]
-[64,0] FMOD 5.0 4.0
-[71,0] FADD X3 [86,0]
-[86,0] SIFE "G" X8 9.0 [87,0]
-[87,0] FSUB [88,0] 9.0
-[88,0] FMUL X4 5.0
-[90,0] SIFE X2 "female" 5.0 7.0
-
-0.803371
+0.820426
 ```
 
-As expected the search now spans over ten different runs (i.e. ten independent evolution cycles).
+As expected the search now spans over multiple runs (i.e. independent evolution cycles).
 
-The solution of every run is checked against the validation set and the best of the ten individuals found is selected as "winner" (in the example it has an accuracy ≅ 80.34%).
+The solution of every run is checked against the validation set and the best of the ten individuals found is selected as "winner" (in the example it has an accuracy ≅ 82.04%).
 
-Now we want a better result. Of course accuracy is just one of many evaluation metrics and sometimes it's quite misleading but since this an introduction, we'll consider higher accuracy as a better result.
+## How good is the candidate solution?
 
-What options do we have? Tweaking the search parameters is the usual first approach.
+There are some points about accuracy you should consider:
 
-Searching longer (more generations), increasing the number of runs, increasing the population size are some ways of trading time for quality (this can be done via the [environment][10] class).
+1. it's just one of many evaluation metrics and sometimes it's quite misleading but since this an introduction, we'll consider higher accuracy as a better result... at least accuracy seems more understandable than fitness;
+2. for simplicity it's calculated on the training set. This is far from optimal (Vita also supports [validation strategies][16]).
+
+## How to find a better candidate solution?
+
+Tweaking the search parameters is the usual first approach.
+
+Searching longer (more generations), increasing the number of runs, increasing the population size are some ways of trading time for quality (this can be done via the [environment][10] class):
 
 ```C++
 int main()
 {
   vita::src_problem titanic("titanic_train.csv");
-
   if (!titanic)
     return EXIT_FAILURE;
 
-  titanic.env.mep.code_length = 130;  // <-- 1
-  titanic.env.individuals = 1000;     // <-- 2
-  titanic.env.generations =  200;     // <-- 3
+  titanic.env.mep.code_length =  130;  // <-- 1
+  titanic.env.individuals     = 3000;  // <-- 2
+  titanic.env.generations     =  200;  // <-- 3
 
   vita::src_search<> s(titanic, vita::metric_flags::accuracy);
   const auto summary(s.run(10));
@@ -258,28 +264,26 @@ int main()
 *(the above code is in the [examples/titanic03.cc][11] file)*
 
 1. `titanic.env.mep.code_length = 130;`
-  30% longer individuals. There is more space for a complex solution but also a higher risk of over-fitting.
+   longer individuals. There is more space for a complex solution but also a higher risk of over-fitting.
 
-2. `titanic.env.individuals = 1000;`
-  a three-times larger population. Probably a better exploration of the search space (more computing power / memory are required to support a larger population).
+2. `titanic.env.individuals = 3000;`
+   a larger population probably permits a broader exploration of the search space (large populations require more computing power / memory).
 
 3. `titanic.env.generations = 200;`
-  more time to improve a candidate solution but also higher risk of overfitting and a possible waste of resources in case of premature convergence.
+   more time to improve a candidate solution but also higher risk of [overfitting][17] and a possible waste of resources in case of [premature convergence][18].
 
 ```Shell
-$ make examples/titanic03
+$ make titanic03
 
 ... compiling ...
 
-$ cd build
+$ cd examples
 $ ./titanic03
 ```
 
 ```
-[INFO] DSS set to 1
-[INFO] Number of layers set to 6
-[INFO] Validation percentage set to 20%
-Run 0.     0 (  0%): fitness (-137)
+[INFO] Number of layers set to 1
+Run 0.     0 (  0%): fitness (-248.699)
 ...
 ...
 Run 9.   200 ( 35%): fitness (-110.844)
@@ -305,7 +309,7 @@ Run 9.   200 ( 49%): fitness (-105.997)
 
 It seems a marginally better model (accuracy is now 83.71%, anyway further analysis is required to confirm an effective improvement).
 
----
+# How to make predictions
 
 Now let's backtrack a little bit. Somehow we have obtained an interesting individual, the accuracy and/or other performance measurements are promising and we would like to use it to make predictions.
 
@@ -337,8 +341,43 @@ Even better it has the `tag` member functions:
 const auto result(model->tag(example));
 ```
 
-`result` is a `struct` containing the predicted class (`result.label`) and the *sureness* of the prediction (`result.sureness`, varies in the `[0, 1]` interval).
+`result` is a `struct` containing the predicted class (`result.label`) and the *sureness* of the prediction (`result.sureness`, varies in the `[0, 1]` interval):
 
+```C++
+std::cout << "Correct class: " << label(example)
+          << "   Prediction: " << result.label
+          << "   Sureness: " << result.sureness << '\n';
+```
+
+The model can be made persistent:
+
+```C++
+std::stringstream ss;
+serialize::save(ss, model);
+
+// ... and reload it when needed.
+const auto model2(serialize::lambda::load(ss, titanic.sset));
+const auto result2(model2->tag(example));
+std::cout << "   Prediction: " << result2.label
+          << "   Sureness: " << result2.sureness << '\n';
+assert(result.label == result.label);
+```
+
+The individual at the core of the model can be exported in several languages:
+
+```C++
+std::cout << "\nC LANGUAGE\n" << std::string(40, '-') << '\n'
+          << out::print_format(out::c_language_f) << summary.best.solution
+          << "\nC LANGUAGE\n" << std::string(40, '-') << '\n'
+          << out::print_format(out::c_language_f) << summary.best.solution
+          << "\n\nGRAPHVIZ FORMAT\n" << std::string(40, '-') << '\n'
+          << out::print_format(out::graphviz_f) << summary.best.solution
+          << "\n\nLIST (DEBUG) FORMAT\n" << std::string(40, '-') << '\n'
+          << out::print_format(out::list_f) << summary.best.solution
+          << '\n';
+```
+
+but in this case it's not so useful. In effect the individual acts as a discriminant function and so it's just a part of the classification model.
 
 [1]: dataset_format
 [2]: http://www.kaggle.com/
@@ -356,3 +395,5 @@ const auto result(model->tag(example));
 [14]: https://github.com/morinim/vita/blob/master/src/examples/titanic04.cc
 [15]: https://github.com/morinim/vita/blob/master/src/kernel/src/search.h
 [16]: https://github.com/morinim/vita/wiki/validation
+[17]: https://en.wikipedia.org/wiki/Overfitting
+[18]: https://en.wikipedia.org/wiki/Premature_convergence
