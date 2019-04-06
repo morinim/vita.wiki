@@ -288,32 +288,41 @@ $ ./titanic03
 Run 0.     0 (  0%): fitness (-248.699)
 ...
 ...
-Run 9.   200 ( 35%): fitness (-110.844)
-Run 9.   200 ( 49%): fitness (-105.997)
-[INFO] Elapsed time: 51.217s
-[INFO] Validation fitness: (-63.6899)
-[INFO] Validation accuracy: 83.7079%
+Run 4.   182 ( 46%): fitness (-180.113)
+Run 4.   187 ( 23%): fitness (-178.686)
+[INFO] Elapsed time: 626.656s          
+[INFO] Training fitness: (-178.686)
+[INFO] Training accuracy: 82.716%
+[000,0] FLN [020,0]
+[020,0] FMUL [071,0] [043,0]
+[043,0] FLN [057,0]
+[057,0] FSUB [083,0] [058,0]
+[058,0] FSUB 9.0 [115,0]
+[071,0] FADD [101,0] [072,0]
+[072,0] FDIV [084,0] [102,0]
+[083,0] SIFE "male" X2 [100,0] [099,0]
+[084,0] SIFE "B" X8 X7 X4
+[099,0] FMUL X1 [116,0]
+[100,0] SIFE "D" X8 X5 X3
+[101,0] FADD [104,0] [107,0]
+[102,0] SIFE X8 "E" [115,0] [112,0]
+[104,0] FMUL [109,0] [118,0]
+[107,0] FADD 8.0 [109,0]
+[109,0] FADD X5 8.0
+[112,0] SIFE "male" X2 [119,0] X7
+[115,0] FMUL X1 X4
+[116,0] FABS X5
+[118,0] FMUL X1 7.0
+[119,0] FSUB 6.0 7.0
 
-[000,0] SIFE X2 "female" [015,0] [122,0]
-[015,0] FADD X1 [035,0]
-[035,0] FMOD [037,0] X1
-[037,0] FMOD [065,0] [059,0]
-[059,0] FABS X7
-[065,0] SIFE "S" X9 [093,0] [124,0]
-[093,0] FABS 8.0
-[122,0] SIFE "E" X8 [125,0] [124,0]
-[124,0] FMOD 6.0 [128,0]
-[125,0] FMOD X3 6.0
-[128,0] FADD X3 X3
-
-0.857419
+0.837262
 ```
 
 As expected the search now spans over multiple runs (i.e. independent evolution cycles).
 
-The solution of every run is checked against the validation set and the best of the candidate solutions is selected as "winner" (in the example it has an accuracy ≅ 82.04%).
+The solution of every run is checked against the training set and the best of the candidate solutions is selected as "winner".
 
-It seems a marginally better model (accuracy is now 85.74%, anyway further analysis is required to confirm an effective improvement).
+In the example it has an accuracy ≅ 83.72% and seems a marginally better model (anyway further analysis is required to confirm an effective improvement).
 
 # How to make predictions
 
