@@ -340,7 +340,7 @@ std::cout << "Correct class: " << label(example)
           << "   Sureness: " << result.sureness << '\n';
 ```
 
-The [`vita::src_search`][15] class has the `lambdify(individual)` member function which returns a functor exploitable for symbolic regression and classification tasks.
+The [`vita::src_search`][15] class provides `lambdify(individual)` member function which returns a functor exploitable for symbolic regression and classification tasks.
 
 The key definition is:
 
