@@ -25,6 +25,7 @@ Modifications are due to:
 
 # Start to code
 This is the basic code for a search:
+
 ```C++
 
 #include "kernel/vita.h"
@@ -40,7 +41,7 @@ int main()
 }
 ```
 
-All the Vita classes and functions are placed into the _vita_ `namespace`.
+All the classes and functions are placed into the _vita_ `namespace`.
 
 Now compiling and executing the example (for your ease the above code is in the [examples/titanic01.cc][6] file):
 
