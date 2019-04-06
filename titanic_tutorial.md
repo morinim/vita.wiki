@@ -101,7 +101,7 @@ At last we have a program to classify training examples! Not too difficult, but 
                             vita::src_problem::default_symbols);
 ```
 
-`src_problem` class is a specialization of the `problem` class for [symbolic regression][12] and classification tasks. The constructor reads a dataset (file `titanic_train.csv`) and automatically sets up the standard dictionary for classification tasks.
+`src_problem` class is a specialization of the `problem` class for [symbolic regression][12] and classification tasks. The constructor reads a dataset (file `titanic_train.csv`) and automatically sets up the standard dictionary for classification tasks (the assembly-like `SIFE`, `FADD`, `FMUL`... instructions).
 
 ---
 
