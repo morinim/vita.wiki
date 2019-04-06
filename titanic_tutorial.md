@@ -201,11 +201,11 @@ $ ./titanic02
 Run 0.     0 (  0%): fitness (-534.676)
 ...
 ...
-Run 4.    99 ( 53%): fitness (-195.418)
-Run 4.   100 ( 40%): fitness (-194.893)
-[INFO] Elapsed time: 126.172s          
-[INFO] Training fitness: (-194.893)
-[INFO] Training accuracy: 81.1448%
+Run 0.    97 ( 57%): fitness (-185.236)
+Run 0.    98 ( 47%): fitness (-185.232)
+[INFO] Elapsed time: 158.849s          
+[INFO] Training fitness: (-185.232)
+[INFO] Training accuracy: 82.0426%
 [00,0] SIFE "male" "male" [22,0] [74,0]
 [22,0] FMOD 1.0 [52,0]
 [52,0] SIFE X8 "E" [55,0] [59,0]
@@ -223,6 +223,8 @@ Run 4.   100 ( 40%): fitness (-194.893)
 
 0.820426
 ```
+
+The candidate solution has an accuracy ≅ 82.04%.
 
 ## How good is the candidate solution?
 
