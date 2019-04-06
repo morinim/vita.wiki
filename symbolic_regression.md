@@ -104,7 +104,7 @@ Here data points, in the `f(X), X` format, are stored in the `training` input st
 8.989358,8.000000
 ```
 
-In general they're in a [generic CSV file][3].
+In general they're in a [CSV file][3].
 
 ---
 
