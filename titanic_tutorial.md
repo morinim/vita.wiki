@@ -120,7 +120,7 @@ const auto summary(s.run());
 ```
 
 The run method performs the search and returns a summary including the best program found (it can be an individual or a team, depending on the `src_search` template parameters).
-Since we do not specify any environment parameter (e.g. population size, number of runs...) they're automatically tuned (see the output line `[INFO] Population size set to 1880`).
+Since we do not specify any environment parameter (e.g. population size, number of runs...) they're automatically tuned (e.g. see the information line `[INFO] Population size set to 1880`).
 
 ---
 
