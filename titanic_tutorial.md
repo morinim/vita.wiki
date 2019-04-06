@@ -331,7 +331,7 @@ Now let's backtrack a little bit. Somehow we have obtained an interesting indivi
 Example *[examples/titanic04.cc][14]* explains how to proceed:
 
 ```C++
-const auto model(s.class_lambdify(summary.best.solution));
+const auto model(s.lambdify(summary.best.solution));
 const auto example(random::element(titanic.data()));
 const auto result(model->tag(example));
 
@@ -345,7 +345,7 @@ The [`vita::src_search`][15] class provides `lambdify(individual)` member functi
 The key definition is:
 
 ```C++
-const auto model(s.class_lambdify(summary.best.solution));
+const auto model(s.lambdify(summary.best.solution));
 ```
 
 The `model` object is a `std::unique_ptr<some strange object>` smart pointer but this isn't very important. Rather it accepts an example (`dataframe::example`) and gives the predicted class (`(*model)(example)`).
@@ -364,6 +364,8 @@ std::cout << "Correct class: " << label(example)
           << "   Sureness: " << result.sureness << '\n';
 ```
 
+---
+
 The model can be made persistent:
 
 ```C++
@@ -377,6 +379,8 @@ std::cout << "   Prediction: " << result2.label
           << "   Sureness: " << result2.sureness << '\n';
 assert(result2.label == result.label);
 ```
+
+---
 
 The individual at the core of the model can be exported in several languages:
 
