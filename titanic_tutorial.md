@@ -109,7 +109,7 @@ At last we have a program to classify training examples! Not too difficult, but 
 vita::src_search<> s(titanic);
 ```
 
-The search of solutions is driven entirely by the master `vita::src_search` class, that uses `titanic` to access data and specific parameters/constraints. `src_search` is a template class, its template parameters allow to choose various search algorithms. For now we stick with the default (`<>`).
+The search of solutions is entirely driven by the master `vita::src_search` class, that uses `titanic` to access data and specific parameters/constraints. `src_search` is a template class, its template parameters allow to choose various search algorithms. For now we stick with the default (`<>`).
 
 ---
 
