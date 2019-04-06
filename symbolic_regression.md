@@ -153,3 +153,4 @@ Here we:
 [6]: https://github.com/morinim/vita/blob/master/src/kernel/src/primitive/real.h
 
 [comment]: # "On the last line, we declare an Ephemeral constant. This is a special terminal type, which does not have a fixed value. When the program appends an ephemeral constant terminal to a tree, the function it contains is executed, and its result is inserted as a constant terminal. In this case, those constant terminals can take the values -1, 0 or 1."
+[comment]: # "Once fitted, one can inspect the best solution via the attribute _program. Note that there are multiple hyperparameters that enable customization of all major parts of the evolution."
