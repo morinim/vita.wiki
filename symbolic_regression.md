@@ -145,9 +145,11 @@ Here we:
 - choose some primitives among the ones available;
 - insert them in the used symbol set (e.g. `prob.sset.insert<vita::real::sin>();`).
 
-[1]: /
+[1]: #
 [2]: https://en.wikipedia.org/wiki/Symbolic_regression
 [3]: dataset_format
 [4]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression.cc
 [5]: https://github.com/morinim/vita/blob/master/src/kernel/src/dataframe.h
 [6]: https://github.com/morinim/vita/blob/master/src/kernel/src/primitive/real.h
+
+[comment]: # "On the last line, we declare an Ephemeral constant. This is a special terminal type, which does not have a fixed value. When the program appends an ephemeral constant terminal to a tree, the function it contains is executed, and its result is inserted as a constant terminal. In this case, those constant terminals can take the values -1, 0 or 1."
