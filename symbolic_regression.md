@@ -145,7 +145,7 @@ Here we:
 - choose some primitives among the ones available;
 - insert them in the used symbol set (e.g. `prob.sset.insert<vita::real::sin>();`).
 
-[1]: 
+[1]: /
 [2]: https://en.wikipedia.org/wiki/Symbolic_regression
 [3]: dataset_format
 [4]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression.cc
