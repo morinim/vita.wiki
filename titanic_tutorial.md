@@ -154,7 +154,7 @@ For example in an optimal control problem, one may be trying to minimize some co
 
 Because raw fitness is so loosely-defined, what is calculated and used in Vita is the **standardized fitness**. The only requirement for standardized fitness is that **bigger values represent better individuals** (this may differ in other frameworks).
 
-Many of the fitness functions available in Vita (see class `evaluator` and the many specializations) define the optimal fitness as value `0` / vector `(0, ... 0)` and use negative values for sub-optimal solutions but this is not mandatory (e.g. see [examples/example6.cc][8] for a different range).
+Many of the fitness functions available in Vita (see class `evaluator` and the many specializations) define the optimal fitness as scalar value `0` / vector `(0, ... 0)` and use negative values for sub-optimal solutions but this is not mandatory (e.g. see [examples/example6.cc][8] for a different range).
 
 In the above example, fitness is improving from `fitness (-534.676)` to `fitness (-185.232)` toward `0`. Usually it's a steady increase until the search finds the optimal solution or gets stuck in local optima (enabling specific algorithms, e.g. [DSS][13], you'd see periods of steady increase followed by a 'fall').
 
