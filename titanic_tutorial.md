@@ -394,7 +394,7 @@ std::cout << "\nC LANGUAGE\n" << std::string(40, '-') << '\n'
           << '\n';
 ```
 
-but in this case it's not so useful. In effect the individual acts as a discriminant function and so it's just a part of the classification model.
+but in this case it's not so useful: the individual acts as a discriminant function and so it's just a part of the classification model.
 
 [1]: dataset_format
 [2]: https://www.kaggle.com/
