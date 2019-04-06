@@ -101,7 +101,7 @@ At last we have a program to classify training examples! Not too difficult, but 
                             vita::src_problem::default_symbols);
 ```
 
-`src_problem` class is a specialization of the `problem` class for [symbolic regression][12] and classification tasks. The constructor reads a dataset (file `titanic_train.csv`) and automatically sets up the standard dictionary for classification tasks (the assembly-like `SIFE`, `FADD`, `FMUL`... instructions).
+`src_problem` class is a specialization of the `problem` class for [symbolic regression][12] and classification tasks. The constructor reads a dataset (file `titanic_train.csv`) and automatically sets up the standard dictionary (`vita::src_problem::default_symbols`) for classification tasks (the assembly-like `SIFE`, `FADD`, `FMUL`... instructions).
 
 ---
 
@@ -165,28 +165,24 @@ It's clear that, excluding the simplest cases, fitness alone is not enough to un
 ```C++
 int main()
 {
-  vita::src_problem titanic("titanic_train.csv");
+  vita::src_problem titanic("titanic_train.csv", src_problem::default_symbols);
 
   vita::src_search<> s(titanic, vita::metric_flags::accuracy);  // <-- 1
-  const auto summary(s.run(10));                                // <-- 2
+  const auto summary(s.run());
 
   std::cout << summary.best.solution << '\n'
-            << summary.best.score.accuracy << '\n';             // <-- 3
+            << summary.best.score.accuracy << '\n';             // <-- 2
 }
 ```
 *(the above code is in the [examples/titanic02.cc][9] file)*
 
-There are three changes:
+There are two changes:
 
 1. `vita::src_search<> s(titanic, vita::metric_flags::accuracy)`
    
-     The program must perform accuracy calculation during the search. Additional metrics aren't enabled by default since many of them require expensive computations.
+     We're asking the program to perform accuracy calculation during the search. Additional metrics aren't enabled by default since many of them require expensive computations.
 
-2. `s.run(5)`
-
-     We want a five-runs search.
-
-3. The program now prints the accuracy of the classification.
+2. The program now prints the accuracy of the classification.
 
 So:
 
@@ -228,16 +224,12 @@ Run 4.   100 ( 40%): fitness (-194.893)
 0.820426
 ```
 
-As expected the search now spans over multiple runs (i.e. independent evolution cycles).
-
-The solution of every run is checked against the validation set and the best of the ten individuals found is selected as "winner" (in the example it has an accuracy ≅ 82.04%).
-
 ## How good is the candidate solution?
 
 There are some points about accuracy you should consider:
 
-1. it's just one of many evaluation metrics and sometimes it's quite misleading but since this an introduction, we'll consider higher accuracy as a better result... at least accuracy seems more understandable than fitness;
-2. for simplicity it's calculated on the training set. This is far from optimal (Vita also supports [validation strategies][16]).
+- it's just one of many evaluation metrics and sometimes it's quite misleading but since this an introduction, we'll consider higher accuracy as a better result... at least accuracy seems more understandable than fitness;
+- for simplicity it's calculated on the training set. This is far from optimal (Vita also supports [validation strategies][16]).
 
 ## How to find a better candidate solution?
 
@@ -248,16 +240,14 @@ Searching longer (more generations), increasing the number of runs, increasing t
 ```C++
 int main()
 {
-  vita::src_problem titanic("titanic_train.csv");
-  if (!titanic)
-    return EXIT_FAILURE;
+  vita::src_problem titanic("titanic_train.csv", src_problem::default_symbols);
 
   titanic.env.mep.code_length =  130;  // <-- 1
   titanic.env.individuals     = 3000;  // <-- 2
   titanic.env.generations     =  200;  // <-- 3
 
   vita::src_search<> s(titanic, vita::metric_flags::accuracy);
-  const auto summary(s.run(10));
+  const auto summary(s.run(5));        // <-- 4
 
   std::cout << summary.best.solution << '\n'
             << summary.best.score.accuracy << '\n';
@@ -267,15 +257,20 @@ int main()
 
 1. `titanic.env.mep.code_length = 130;`
 
-     i.e. longer individuals. There is more space for a complex solution but also a higher risk of [over-fitting][17].
+     I.e. longer individuals. There is more space for a complex solution but also a higher risk of [over-fitting][17].
 
 2. `titanic.env.individuals = 3000;`
 
-     a larger population probably permits a broader exploration of the search space (large populations require more computing power / memory).
+     A larger population probably permits a broader exploration of the search space (large populations require more computing power / memory).
 
 3. `titanic.env.generations = 200;`
 
-     more time to improve a candidate solution but also higher risk of over-fitting and a possible waste of resources in case of [premature convergence][18].
+     More time to improve a candidate solution but also higher risk of over-fitting and a possible waste of resources in case of [premature convergence][18].
+
+4. `s.run(5)`
+
+     We want a five-runs search.
+
 
 ```Shell
 $ make titanic03
@@ -311,6 +306,10 @@ Run 9.   200 ( 49%): fitness (-105.997)
 
 0.857419
 ```
+
+As expected the search now spans over multiple runs (i.e. independent evolution cycles).
+
+The solution of every run is checked against the validation set and the best of the candidate solutions is selected as "winner" (in the example it has an accuracy ≅ 82.04%).
 
 It seems a marginally better model (accuracy is now 85.74%, anyway further analysis is required to confirm an effective improvement).
 
