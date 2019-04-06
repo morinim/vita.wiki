@@ -57,7 +57,7 @@ int main()
             << "\n\nFITNESS\n" << result.best.score.fitness << '\n';
 }
 ```
-*(for your ease the above code is in the [examples/symbolic_regression.cc][4] file).
+*(for your ease the above code is in the [examples/symbolic_regression.cc][4] file)*
 
 All the classes and functions are placed into the _vita_ `namespace`.
 
