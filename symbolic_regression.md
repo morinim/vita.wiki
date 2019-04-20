@@ -36,17 +36,16 @@ int main()
 
   vita::src_problem prob;
 
-  // SETTING REFERENCE DATA
-  prob.data().read_csv(training);
+  // READING INPUT DATA
+  vita::src_problem prob(training);
 
-  // SETTING SYMBOLS
-  prob.sset.insert<vita::real::sin>();
-  prob.sset.insert<vita::real::cos>();
-  prob.sset.insert<vita::real::add>();
-  prob.sset.insert<vita::real::sub>();
-  prob.sset.insert<vita::real::div>();
-  prob.sset.insert<vita::real::mul>();
-  prob.setup_terminals();
+  // SETTING UP SYMBOLS
+  prob.insert<vita::real::sin>();
+  prob.insert<vita::real::cos>();
+  prob.insert<vita::real::add>();
+  prob.insert<vita::real::sub>();
+  prob.insert<vita::real::div>();
+  prob.insert<vita::real::mul>();
 
   // SEARCH & RESULT
   vita::src_search<> s(prob);
@@ -109,41 +108,25 @@ In general they're in a [CSV file][3].
 ---
 
 ```C++
-vita::src_problem prob;
+vita::src_problem prob(training);
 ```
 
-The `src_problem` object contains everything needed during evolution: parameters, dataset... Here we use the default constructor which initilizes almost all we sensible values.
+The `src_problem` object contains everything needed during evolution: parameters, dataset... Here we use the constructor which initilizes almost all the sensible values and the training set.
 
 ---
 
-...almost all... but something remains to be done:
+...almost all... but something remains to be done. Input variables are already been inserted when reading the input data. The remaining building blocks for individuals / formulae / programs have to be specified:
 
 ```C++
-prob.data().read_csv(training);
+  prob.insert<vita::real::sin>();
+  prob.insert<vita::real::cos>();
+  prob.insert<vita::real::add>();
+  prob.insert<vita::real::sub>();
+  prob.insert<vita::real::div>();
+  prob.insert<vita::real::mul>();
 ```
-
-`data()` gives access to the active `dataframe` and `dataframe::read_csv` imports the data.
-
----
-
-```C++
-  prob.sset.insert<vita::real::sin>();
-  prob.sset.insert<vita::real::cos>();
-  prob.sset.insert<vita::real::add>();
-  prob.sset.insert<vita::real::sub>();
-  prob.sset.insert<vita::real::div>();
-  prob.sset.insert<vita::real::mul>();
-  prob.setup_terminals();
-```
-
-`sset` contains the building blocks for individuals / formulae / programs.
 
 Vita comes with batteries included: `vita::real::sin`, `vita::real::cos`, `vita::real::add` are part of a [predefined primitive set][6].
-
-Here we:
-
-- choose some primitives among the ones available;
-- insert them in the used symbol set (e.g. `prob.sset.insert<vita::real::sin>();`).
 
 [1]: #
 [2]: https://en.wikipedia.org/wiki/Symbolic_regression
