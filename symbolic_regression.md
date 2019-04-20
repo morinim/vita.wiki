@@ -33,9 +33,6 @@ int main()
     sample(-10) + sample(-8) + sample(-6) + sample(-4) + sample(-2)
     + sample(0) + sample( 2) + sample( 4) + sample( 6) + sample( 8));
 
-
-  vita::src_problem prob;
-
   // READING INPUT DATA
   vita::src_problem prob(training);
 
