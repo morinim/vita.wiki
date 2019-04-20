@@ -108,7 +108,7 @@ In general they're in a [CSV file][3].
 vita::src_problem prob(training);
 ```
 
-The `src_problem` object contains everything needed during evolution: parameters, dataset... Here we use the constructor which initilizes almost all the sensible values and the training set.
+The `src_problem` object contains everything needed for evolution: parameters, datasets... Here we use the constructor which initilizes almost all the sensible values and the training set.
 
 ---
 
