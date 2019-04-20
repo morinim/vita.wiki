@@ -112,7 +112,7 @@ The `src_problem` object contains everything needed for evolution: parameters, d
 
 ---
 
-...almost all... but something remains to be done. Input variables are already been inserted when reading the input data. The remaining building blocks for individuals / formulae / programs have to be specified:
+...*almost all*, something remains to be done. Input variables are automatically inserted reading the input data. The remaining building blocks for individuals / formulae / programs have to be specified:
 
 ```C++
   prob.insert<vita::real::sin>();
