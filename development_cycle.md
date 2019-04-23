@@ -12,7 +12,7 @@ More or less the [GitHub flow](https://guides.github.com/introduction/flow/):
 - To work on something new, create a descriptively named branch off of `master`.
 - Commit to that branch locally.
 - When you need feedback or help, or you think the branch is ready for merging, open a pull request.
-- After someone else has reviewed and signed off on the feature, you can merge it into master.
+- After someone else has reviewed and signed off on the feature, you can merge it into `master`.
 - Once it's merged and pushed to `master`, your local branch can be deleted and master pulled again.
 
 That is the entire flow. It's very simple, effective and works for fairly large teams.
