@@ -43,8 +43,8 @@ For further details you can read:
     * `[REF]` refactoring that doesn't include any changes in features;
     * `[CHG]` changes to code that do affect its behavior;
     * `[FMT]` formatting only (spacing...);
-    * `[TEST]` related to test code only.
-    * `[MAK]` repository related changes (e.g. changes in the ignore list)
+    * `[TEST]` related to test code only;
+    * `[MAK]` repository related changes (e.g. changes in the ignore list).
 
     These tags are always the first thing in the commit message and are followed by a brief description and/or the issue-id from the issue tracking system, if it exists.
 
