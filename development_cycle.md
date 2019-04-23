@@ -41,6 +41,7 @@ For further details you can read:
     * `[ADD]` new feature or extended functionality;
     * `[DOC]` for all kinds of documentation-only related commits;
     * `[REF]` refactoring that doesn't include any changes in features;
+    * `[CHG]` changes to code that do affect its behavior;
     * `[FMT]` formatting only (spacing...);
     * `[TEST]` related to test code only.
     * `[MAK]` repository related changes (e.g. changes in the ignore list)
