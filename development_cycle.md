@@ -20,7 +20,7 @@ The first requirement is that either you and/or your employer needs to sign the 
 For further details you can read:
 
 - [Scott Chacon's great article](http://scottchacon.com/2011/08/31/github-flow.html);
-- [Github forking](https://gist.github.com/Chaser324/ce0505fbed06b947d962)
+- [Github forking](https://gist.github.com/Chaser324/ce0505fbed06b947d962).
 
 ---
 
