@@ -9,7 +9,7 @@ The first requirement is that either you and/or your employer needs to sign the 
 More or less the [GitHub flow](https://guides.github.com/introduction/flow/):
 
 - Anything in the `master` branch should be deployable but we do not consider every commit as released/published. We mark published commits with a tag on `master` (using [semantic versioning](http://semver.org/)).
-- To work on something new, create a descriptively named branch off of master.
+- To work on something new, create a descriptively named branch off of `master`.
 - Commit to that branch locally.
 - When you need feedback or help, or you think the branch is ready for merging, open a pull request.
 - After someone else has reviewed and signed off on the feature, you can merge it into master.
