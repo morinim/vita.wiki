@@ -9,15 +9,18 @@ The first requirement is that either you and/or your employer needs to sign the 
 [GitHub flow](https://guides.github.com/introduction/flow/)!
 
 > - Anything in the `master` branch is deployable
-> - To work on something new, create a descriptively named branch off of master (i.e. `new-oauth2-scopes`)
-> - Commit to that branch locally and regularly push your work to the same named branch on the server
+> - To work on something new, create a descriptively named branch off of master
+> - Commit to that branch locally
 > - When you need feedback or help, or you think the branch is ready for merging, open a pull request
 > - After someone else has reviewed and signed off on the feature, you can merge it into master
-> - Once it is merged and pushed to `master`, you can and _should_ deploy immediately
+> - Once it's merged and pushed to `master`, your local branch can be deleted and master pulled again
 >
 > That is the entire flow. It is very simple, very effective and works for fairly large teams.
 
-(read [Scott Chacon's great article](http://scottchacon.com/2011/08/31/github-flow.html) for further details)
+For further details you can read:
+
+- [Scott Chacon's great article](http://scottchacon.com/2011/08/31/github-flow.html);
+- [Github forking](https://gist.github.com/Chaser324/ce0505fbed06b947d962)
 
 ---
 
