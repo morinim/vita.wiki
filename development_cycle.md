@@ -8,7 +8,7 @@ The first requirement is that either you and/or your employer needs to sign the 
 
 More or less the [GitHub flow](https://guides.github.com/introduction/flow/).
 
-> - Anything in the `master` branch is deployable... but only an artifact which was really deployed is tagged (using [semantic versioning](http://semver.org/).
+> - Anything in the `master` branch is deployable... but only an artifact which was really deployed is tagged (using [semantic versioning](http://semver.org/)).
 > - To work on something new, create a descriptively named branch off of master.
 > - Commit to that branch locally.
 > - When you need feedback or help, or you think the branch is ready for merging, open a pull request.
