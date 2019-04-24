@@ -21,13 +21,13 @@ The fitness function that drives the evolution can take into account not only er
 int main()
 {
   // TARGET FUNCTION
-  const auto function([](double x) { return x + std::sin(x); });
+  const auto function = [](double x) { return x + std::sin(x); };
 
   // DATA SAMPLE
-  const auto sample([&function](double x) { return std::to_string(function(x))
-                                                   + ","
-                                                   + std::to_string(x)
-                                                   + "\n"; });
+  const auto sample = [&function](double x) { return std::to_string(function(x))
+                                                     + ","
+                                                     + std::to_string(x)
+                                                     + "\n"; };
   std::istringstream training(
     sample(-10) + sample(-8) + sample(-6) + sample(-4) + sample(-2)
     + sample(0) + sample( 2) + sample( 4) + sample( 6) + sample( 8));
@@ -67,22 +67,20 @@ All the classes and functions are placed into the _vita_ `namespace`.
 ---
 
 ```C++
-const auto function([](double x) { return x + std::sin(x); });
+const auto function = [](double x) { return x + std::sin(x); };
 ```
 
-The reconstruction of this function (the target / original function) having information about its values in some specific points:
+The reconstruction of this function (the target / original function) having information about its values in some specific points, is our goal:
 
 ```C++
-  const auto sample([&function](double x) { return std::to_string(function(x))
-                                                   + ","
-                                                   + std::to_string(x)
-                                                   + "\n"; });
+  const auto sample = [&function](double x) { return std::to_string(function(x))
+                                                     + ","
+                                                     + std::to_string(x)
+                                                     + "\n"; };
   std::istringstream training(
     sample(-10) + sample(-8) + sample(-6) + sample(-4) + sample(-2)
     + sample(0) + sample( 2) + sample( 4) + sample( 6) + sample( 8));
 ```
-
-is our goal.
 
 Here data points, in the `f(X), X` format, are stored in the `training` input stream:
 
@@ -107,7 +105,7 @@ In general they're in a [CSV file][3].
 vita::src_problem prob(training);
 ```
 
-The `src_problem` object contains everything needed for evolution: parameters, datasets... Here we use the constructor which initilizes almost all the sensible values and the training set.
+The `src_problem` object contains everything needed for evolution: parameters, datasets... Here we use the constructor that initilizes almost all the sensible values and the training set.
 
 ---
 
