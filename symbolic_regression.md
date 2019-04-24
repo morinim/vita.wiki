@@ -6,7 +6,7 @@
 
 # Genetic programming
 
-While Genetic Programming (GP) can be used to perform a wide variety of tasks, symbolic regression is probably one of the most frequent area of application.
+While Genetic Programming (GP) can be used to perform a wide variety of tasks, symbolic regression is probably one of the most frequent area of application (the term *symbolic regression* stems from earlier work by [John Koza][1] on genetic programming).
 
 GP builds a population of simple random formulae to represent relationships among independent variables in order to predict new data. Successive generations of formulae (aka individuals / programs) are evolved from the previous one by selecting the fittest individuals from the population to undergo genetic operations.
 
@@ -125,7 +125,7 @@ The `src_problem` object contains everything needed for evolution: parameters, d
 
 Vita comes with batteries included: `vita::real::sin`, `vita::real::cos`, `vita::real::add` are part of a [predefined primitive set][6].
 
-[1]: #
+[1]: https://en.wikipedia.org/wiki/John_Koza
 [2]: https://en.wikipedia.org/wiki/Symbolic_regression
 [3]: dataset_format
 [4]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression.cc
