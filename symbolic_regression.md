@@ -23,7 +23,6 @@ int main()
   // TARGET FUNCTION
   const auto function([](double x) { return x + std::sin(x); });
 
-
   // DATA SAMPLE
   const auto sample([&function](double x) { return std::to_string(function(x))
                                                    + ","
