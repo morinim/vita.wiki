@@ -6,7 +6,7 @@
 
 # Genetic programming
 
-While Genetic Programming (GP) can be used to perform a wide variety of tasks, symbolic regression is probably one of the most frequent area of application (the term *symbolic regression* stems from earlier work by [John Koza][1] on genetic programming).
+While Genetic Programming (GP) can be used to perform a wide variety of tasks, symbolic regression is probably one of the most frequent area of application (the term *symbolic regression* stems from earlier work by [John Koza][1] on GP).
 
 GP builds a population of simple random formulae to represent relationships among independent variables in order to predict new data. Successive generations of formulae (aka individuals / programs) are evolved from the previous one by selecting the fittest individuals from the population to undergo genetic operations.
 
