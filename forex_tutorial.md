@@ -15,7 +15,7 @@ Here we use Genetic Programming to evolve a simple software agent, more specific
 Besides the Vita framework we need two additional programs:
 
 - [Metatrader 5](https://www.metatrader5.com/) (MT5) for back-testing. It's a well known trading platform that supports demo-accounts and has a built-in strategy tester;
-- a working [Python v3.6](https://www.python.org/downloads/) environment.
+- a working [Python v3.x](https://www.python.org/downloads/) environment.
 
 ## How to build and run the example
 
