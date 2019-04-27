@@ -1,8 +1,8 @@
 |Level            | Genetic Programming            | Genetic Algorithms   | Differential Evolution |
 |-----------------|--------------------------------|----------------------|------------------------|
-|**Introductory** | [Classification - Titanic][1]  | [String guessing][5] | [Scheduling][3]        |
+|**Introductory** | [Symbolic regression][10]      | [String guessing][5] | [Scheduling][3]        |
 |                 |                                | [Pathfinding][2]     |                        |
-|**Intermediate** |                                | [Polyomino][6]       |                        |
+|**Intermediate** | [Classification - Titanic][1]  | [Polyomino][6]       |                        |
 |                 |                                | [Nonogram][9]        |                        |
 |**Advanced**     | [Software agent - Forex EA][4] |                      |                        |
 
@@ -19,3 +19,4 @@ Also consider:
 [7]: terminology
 [8]: bibliography
 [9]: nonogram_tutorial
+[10]: symbolic_regression
