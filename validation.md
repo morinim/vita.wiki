@@ -6,16 +6,16 @@ Vita supports the [hold-out strategy][tvt] (aka *one round cross-validation* or 
 
 This quite low level (but very flexible). You have to:
 
-1. set the **evaluator** (a.k.a fitness) function via the `search::set_training_evaluator` member function;
-2. possibly set the **validation function** via the `search::set_validation_evaluator` member function (usually this is the same function used for training). If you don't specify a validation function no validation is performed even if a validation strategy is specified (see point 3);
-3. possibly set the specific **validation strategy** via the `search::set_validator` member function. If you don't specify a validation strategy, the default behavior is `as_is_validation`: use the validation function without other *tricks*.
+1. set the **evaluator** (a.k.a fitness) function via the `search::training_evaluator` member function;
+2. possibly set the **validation function** via the `search::validation_evaluator` member function (usually this is the same function used for training). If you don't specify a validation function no validation is performed even if a validation strategy is specified (see point 3);
+3. possibly set the specific **validation strategy** via the `search::validation_strategy` member function. If you don't specify a validation strategy, the default behavior is `as_is_validation`: use the validation function without other *tricks*.
 
 ## Symbolic regression / classification taks (working with the `src_search` class)
 
 The `src_search` class offers a simpler interface but can only be used for symbolic regression / classification tasks. You have to:
 
-1. choose one of the available **evaluator** (`binary_evaluator`, `dyn_slot_evaluator`, `gaussian_evaluator`) via the `src_search::set_evaluator` member function (which, internally, calls `search::set_training_evaluator` and `search::set_validation_evaluator` tied to the appropriate datasets);
-2. possibly set the specific **validation strategy** via the `src_search::set_validator` member function.
+1. choose one of the available **evaluator** (`binary_evaluator`, `dyn_slot_evaluator`, `gaussian_evaluator`) via the `src_search::evaluator` member function (which, internally, calls `search::training_evaluator` and `search::validation_evaluator` tied to the appropriate datasets);
+2. possibly set the specific **validation strategy** via the `src_search::validation_strategy` member function.
 
 ## Validation strategies
 
