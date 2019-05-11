@@ -70,7 +70,9 @@ All the classes and functions are placed into the _vita_ `namespace`.
 const auto function = [](double x) { return x + std::sin(x); };
 ```
 
-The reconstruction of this function (the target / original function) having information about its values in some specific points, is our goal:
+The reconstruction of this function (the target / original function) having information about its values in some specific points, is our goal.
+
+---
 
 ```C++
   const auto sample = [&function](double x) { return std::to_string(function(x))
