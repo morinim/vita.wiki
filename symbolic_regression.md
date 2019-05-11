@@ -1,16 +1,16 @@
 # Symbolic regression
 
-[Symbolic regression][2] is a type of regression analysis that searches the space of mathematical expressions to find the model that *best fits* a given dataset.
+[Symbolic regression][sr] is a type of regression analysis that searches the space of mathematical expressions to find the model that *best fits* a given dataset.
 
 **No particular model is provided as a starting point to the algorithm**. Instead, initial expressions are formed by randomly combining mathematical building blocks such as operators, analytic functions, constants and state variables.
 
 # Genetic programming
 
-While Genetic Programming (GP) can be used to perform a wide variety of tasks, symbolic regression is probably one of the most frequent area of application (the term *symbolic regression* stems from earlier work by [John Koza][1] on GP).
+While Genetic Programming (GP) can be used to perform a wide variety of tasks, symbolic regression is probably one of the most frequent area of application (the term *symbolic regression* stems from earlier work by [John Koza][koza] on GP).
 
 GP builds a population of simple random formulae to represent relationships among independent variables in order to predict new data. Successive generations of formulae (aka individuals / programs) are evolved from the previous one by selecting the fittest individuals from the population to undergo genetic operations.
 
-The fitness function that drives the evolution can take into account not only error metrics (to ensure the models accurately predict the data), but also special complexity measures, thus ensuring that the resulting models reveal the data's underlying structure in a way that's understandable from a human perspective. This facilitates reasoning and favors the odds of getting insights about the data-generating system. 
+The fitness function that drives the evolution can take into account not only error metrics (to ensure the models accurately predict the data), but also special complexity measures, thus ensuring that the resulting models reveal the data's underlying structure in a way that's understandable from a human perspective. This facilitates reasoning and favors the odds of getting insights about the data-generating system.
 
 # The code
 
@@ -52,7 +52,7 @@ int main()
             << "\n\nFITNESS\n" << result.best.score.fitness << '\n';
 }
 ```
-*(for your ease the above code is in the [examples/symbolic_regression.cc][4] file)*
+*(for your ease the above code is in the [examples/symbolic_regression.cc][source] file)*
 
 All the classes and functions are placed into the _vita_ `namespace`.
 
@@ -82,7 +82,7 @@ The reconstruction of this function (the target / original function) having info
     + sample(0) + sample( 2) + sample( 4) + sample( 6) + sample( 8));
 ```
 
-Here data points, in the `f(X), X` format, are stored in the `training` input stream:
+Here data points, in the `f(X), X` format, are stored in the `training` input stream (in general they're in a [CSV file][format]):
 
 ```
 -9.455979,-10.000000
@@ -97,7 +97,9 @@ Here data points, in the `f(X), X` format, are stored in the `training` input st
 8.989358,8.000000
 ```
 
-In general they're in a [CSV file][3].
+On a graph:
+
+![Guess the function][01]
 
 ---
 
@@ -120,14 +122,14 @@ The `src_problem` object contains everything needed for evolution: parameters, d
   prob.insert<vita::real::mul>();
 ```
 
-Vita comes with batteries included: `vita::real::sin`, `vita::real::cos`, `vita::real::add` are part of a [predefined primitive set][6].
+Vita comes with batteries included: `vita::real::sin`, `vita::real::cos`, `vita::real::add` are part of a [predefined primitive set][primitive].
 
-[1]: https://en.wikipedia.org/wiki/John_Koza
-[2]: https://en.wikipedia.org/wiki/Symbolic_regression
-[3]: dataset_format
-[4]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression.cc
-[5]: https://github.com/morinim/vita/blob/master/src/kernel/src/dataframe.h
-[6]: https://github.com/morinim/vita/blob/master/src/kernel/src/primitive/real.h
+[01]: img/symbolic_regression01.png "Guess the function"
+[format]: dataset_format
+[koza]: https://en.wikipedia.org/wiki/John_Koza
+[primitive]: https://github.com/morinim/vita/blob/master/src/kernel/src/primitive/real.h
+[source]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression.cc
+[sr]: https://en.wikipedia.org/wiki/Symbolic_regression
 
 [comment]: # "On the last line, we declare an Ephemeral constant. This is a special terminal type, which does not have a fixed value. When the program appends an ephemeral constant terminal to a tree, the function it contains is executed, and its result is inserted as a constant terminal. In this case, those constant terminals can take the values -1, 0 or 1."
 [comment]: # "Once fitted, one can inspect the best solution via the attribute _program. Note that there are multiple hyperparameters that enable customization of all major parts of the evolution."
