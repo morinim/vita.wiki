@@ -105,6 +105,8 @@ Since the project was once stored in a Mercurial repository, some developers may
 
 ## Emacs related
 
+![https://xkcd.com/378/](https://imgs.xkcd.com/comics/real_programmers.png)
+
 ### Using `ediff` as `git mergetool`
 
 Add the following sections to the `.gitconfig` file (code from https://stackoverflow.com/a/1818855/3235496):
