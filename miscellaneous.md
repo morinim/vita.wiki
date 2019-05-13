@@ -1,6 +1,6 @@
 ## Git related
 
-![Git commands](https://imgs.xkcd.com/comics/git.png )
+![https://xkcd.com/1597/](https://imgs.xkcd.com/comics/git.png )
 
 ### How to find the changeset that introduced a bug
 
