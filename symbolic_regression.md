@@ -1,5 +1,7 @@
 # Symbolic regression
 
+![https://xkcd.com/1725/](https://imgs.xkcd.com/comics/linear_regression.png)
+
 [Symbolic regression][sr] is a type of regression analysis that searches the space of mathematical expressions to find the model that *best fits* a given dataset.
 
 **No particular model is provided as a starting point to the algorithm**. Instead, initial expressions are formed by randomly combining mathematical building blocks such as operators, analytic functions, constants and state variables.
