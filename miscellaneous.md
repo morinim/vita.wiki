@@ -1,5 +1,7 @@
 ## Git related
 
+![Git commands](https://imgs.xkcd.com/comics/git.png )
+
 ### How to find the changeset that introduced a bug
 
 It often happens that you realize that something is broken and that it has been broken for a while. With `git bisect`, you can figure out exactly when it became broken. When you know that, it is often much easier to fix the problem.
