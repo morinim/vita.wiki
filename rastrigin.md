@@ -1,6 +1,6 @@
 # Find the global minimum of Rastring test function
 
-![Rastrigin function][rastrigin]
+![Rastrigin graph](img/rastrigin.png)
 
 In mathematical optimization, the [Rastrigin function][rastrigin_wiki] is a non-[convex function][convex_function] used as a performance [test problem for optimization algorithms][test_functions]. It's a typical example of non-linear [multimodal][multimodal] function. It was first proposed by Rastrigin (*Systems of extremal control* Mir, Moscow 1974) as a 2-dimensional function and has been generalized by Mühlenbein, Schomisch and Born (*The Parallel Genetic Algorithm as Function Optimizer* Parallel Computing 17, 1991).
 
@@ -8,7 +8,7 @@ Finding the minimum of this function is a fairly difficult problem due to its la
 
 On an `n`-dimensional domain it's defined by:
 
-![f (x) = A n + \sum_{i=1}^{n} \left[ x_i^2 -A \cos(2 \pi x_i) \right]][rastrigin_equation]
+![f (x) = A n + \sum_{i=1}^{n} \left[ x_i^2 -A \cos(2 \pi x_i) \right]](img/rastrigin01.svg)
 
 where `A=10` and `xᵢ ∈ [-5.12, 5.12]`. It has a global minimum at `x = 0` where `f(x) = 0`.
 
@@ -185,7 +185,5 @@ The eventual solution (graph above) meets all the constraints. Time is the horiz
 
 [convex_function]: https://en.wikipedia.org/wiki/Convex_function
 [multimodal]: https://en.wikipedia.org/wiki/Evolutionary_multimodal_optimization
-[rastrigin]: rastrigin.png
-[rastrigin_equation]: img/rastrigin01.svg
 [rastrigin_wiki]: https://en.wikipedia.org/wiki/Rastrigin_function
 [test_functions]: https://en.wikipedia.org/wiki/Test_functions_for_optimization
