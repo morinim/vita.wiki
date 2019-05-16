@@ -39,7 +39,7 @@ double neg_rastrigin(const std::vector<double> &x)
 }
 ```
 
-Observe how we have defined the *negation* of the Rastrigin function. **Vita always tries to maximize a function**, if we want the minimum we must consider the negation of that function ([maximizing a function is equivalent to minimizing its negative][maxmin]).
+Observe how we have defined the *negation* of the Rastrigin function. **Vita always tries to maximize a function**, if you want the minimum of a function you must consider the negation of that function ([maximizing a function is equivalent to minimizing its negative][maxmin]).
 
 ---
 
