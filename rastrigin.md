@@ -12,7 +12,7 @@ On an `n`-dimensional domain it's defined by:
 
 where `A=10`. The function is usually evaluated on the hypercube `xᵢ ∈ [-5.12, 5.12]`.
 
-As the plot shows, Rastrigin's function has many local minima. However, there is just one global minimum, which occurs at `x = 0`, where the value of the function is `0`. At any local minimum other than `0`, the value of Rastrigin's function is greater than `0`. The farther the local minimum is from the origin, the larger the value of the function is at that point.
+As the plot shows, Rastrigin's function has many local minima. However there is just one global minimum which occurs at `x = 0`, where the value of the function is `0`. At any local minimum other than `0`, the value of Rastrigin's function is greater than `0`. The farther the local minimum is from the origin, the larger the value of the function is at that point.
 
 Rastrigin's function is often used to test the genetic algorithm, because its many local minima make it difficult for standard, gradient-based methods to find the global minimum.
 
