@@ -8,7 +8,7 @@ Finding the minimum of this function is a fairly difficult problem due to its la
 
 On an `n`-dimensional domain it's defined by:
 
-![f (x) = A n + \sum_{i=1}^{n} \left[ x_i^2 -A \cos(2 \pi x_i) \right]](img/rastring01.svg?sanitize=true)
+![f (x) = A n + \sum_{i=1}^{n} \left[ x_i^2 -A \cos(2 \pi x_i) \right]](img/rastrigin01.svg)
 
 where `A=10` and `xi` is in the `[-5.12, 5.12]` range. It has a global minimum at `x = 0` where `f(x) = 0`.
 
