@@ -183,7 +183,7 @@ The full source for this example is contained in the [examples/scheduling.cc](ht
 
 The eventual solution (graph above) meets all the constraints. Time is the horizontal axis. The vertical axis simply records which of the jobs is being shown at that height. In simple geometric terms, the number of active jobs at a given time is found by slicing with a vertical line and counting the number of horizontal bars hit.
 
-[convex_function: https://en.wikipedia.org/wiki/Convex_function
+[convex_function]: https://en.wikipedia.org/wiki/Convex_function
 [multimodal]: https://en.wikipedia.org/wiki/Evolutionary_multimodal_optimization
 [rastrigin]: rastrigin.png
 [rastrigin_equation]: img/rastrigin01.svg
