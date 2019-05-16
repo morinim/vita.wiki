@@ -10,180 +10,82 @@ On an `n`-dimensional domain it's defined by:
 
 ![f (x) = A n + \sum_{i=1}^{n} \left[ x_i^2 -A \cos(2 \pi x_i) \right]](img/rastrigin01.svg)
 
-where `A=10` and `xᵢ ∈ [-5.12, 5.12]`. It has a global minimum at `x = 0` where `f(x) = 0`.
+where `A=10`. The function is usually evaluated on the hypercube `xᵢ ∈ [-5.12, 5.12]`.
 
+As the plot shows, Rastrigin's function has many local minima. However, there is just one global minimum, which occurs at `x = 0`, where the value of the function is `0`. At any local minimum other than `0`, the value of Rastrigin's function is greater than `0`. The farther the local minimum is from the origin, the larger the value of the function is at that point.
 
+Rastrigin's function is often used to test the genetic algorithm, because its many local minima make it difficult for standard, gradient-based methods to find the global minimum.
 
-Our variables will be the starting times for each job; the total time period will be one day.
+---
+
+We will use Differential Evolution to find out the global minimum of the five-dimensional Rastrigin function.
+
+The function can be written as:
 
 ```C++
-const int n_jobs = 50;
-std::vector<std::chrono::hours> job_duration(n_jobs);
-
-int main()
+double neg_rastrigin(const std::vector<double> &x)
 {
-  std::generate(job_duration.begin(), job_duration.end(),
-                []
-                {
-                  return std::chrono::hours(random::between(1, 4));
-                });
+  constexpr double  A = 10.0;
+  constexpr double PI =  3.141592653589793;
 
-  de_problem prob(n_jobs, {-0.5, 23.5});
+  const double rastrigin =
+    A * x.size() + std::accumulate(x.begin(), x.end(), 0.0,
+                                   [](double sum, double xi)
+                                   {
+                                     return sum + xi*xi - A*std::cos(2*PI*xi);
+                                   });
+
+  return -rastrigin;
 }
 ```
 
-The random range for starting times is slightly larger than the feasible one (`[0.0, 23.0]`). This is intentional and improves DE results.
+Observe how we have defined the *negation* of the Rastrigin function. **Vita always tries to maximize a function**, if we want the minimum we must consider the negation of that function ([maximizing a function is equivalent to minimizing its negative][maxmin]).
 
-Two alternatives to specify the parameters of the problem are:
+---
 
-```C++
-de_problem prob({{-0.5, 23.5}, ... {-0.5, 23.5}});
-```
-
-or, in equivalent manner:
+We specify the search space:
 
 ```C++
-de_problem prob;
+const unsigned dimensions(5);  // 5D - Rastrigin function
 
-// Problem's parameters.
-for (unsigned i(0); i < n_jobs; ++i)
-  prob.insert( range(-0.5, 23.5) );
+vita::de_problem prob(dimensions, {-5.12, 5.12});
 ```
 
-Both forms are more flexible since they allow to use a different range for each parameter.
-
-An obvious constraints is that all jobs start at a nonnegative time and that they start more than their length prior to the 24 hour limit.
-
-So a first approximation of our objective function is:
+and some of the Differential Evolution parameters:
 
 ```C++
-double f(std::vector<double> start)
-{
-  double ret(0.0);
-
-  for (unsigned i(0); i < start.size(); ++i)
-  {
-    if (start[i] < 0.0)
-      ret += start[i];
-
-    const auto end(start[i] + job_duration[i].count());
-    if (end >= 24.0)
-      ret -= end - 24.0;
-  }
-
-  return ret
-}
+prob.env.individuals =   50;
+prob.env.generations = 1000;
 ```
 
-Moreover we are not allowed to have more jobs than available machines at any one time. To check this we must test, at each starting time, that there is at least one machine free.
-
-This is coded as follows. We have a summation constraint for every job variable. The sum is over all other jobs. Each contributes a value of one precisely if it starts before and ends after the start time of the one under consideration, else zero. It is these sums, one such for each job, that must be at least one less than the total number of machines.
+The `vita::de_search` class constructor links the search space to the objective function and the `de_search::run` member function starts the search:
 
 ```C++
-double f(std::vector<double> start)
-{
-  double ret(0.0);
+vita::de_search<decltype(neg_rastrigin)> search(prob, neg_rastrigin);
 
-  for (unsigned i(0); i < start.size(); ++i)
-  {
-    // ...
-
-    int occupied(1);
-    for (unsigned j(0); j < start.size(); ++j)
-    if (j != i &&
-        start[j] <= start[i] &&
-        start[j] + job_duration[j].count() > start[i])
-      ++occupied;
-
-    if (occupied > n_machines)
-      ret -= occupied - n_machines;
-  }
-
-  return ret;
-}
+const auto res(search.run());
 ```
 
-DE was originally formulated in the context of continuous optimization, but here we must enforce integrality.
+The default is to perform a single evolutionary run. EAs are stochastic processes, there is no guarantee they will discover the global optimum. In general it's a good idea to perform multiple runs (`search.run(n)`).
 
-For this there are (at least) two viable approaches. One is to allow variables to take on values in a continuum, but use penalty functions to push them toward integrality.
-
-For example, one could add, for each variable `start[i]`, a penalty term of the form `std::pow(start[i] - std::round(start[i]), 2.0)` (perhaps multiplied by some suitably large constant).
-
-Another method, the one actually used here, is to explicitly round all (real-valued) variables before evaluating in the objective function (experience indicates this is typically the more successful approach).
-
-So after the last touch the objective function is:
+The remaining code just prints the candidate solution:
 
 ```C++
-double f(std::vector<double> start)
-{
-  double ret(0.0);
+const auto solution(  res.best.solution);
+const auto value(res.best.score.fitness);
 
-  for (auto &s : start)
-    s = std::round(s);
+std::cout << "Minimum: " <<  value << '\n';
 
-  for (unsigned i(0); i < start.size(); ++i)
-  {
-    // A job starts at a nonnegative time.
-    if (start[i] < 0.0)
-      ret += start[i];
-
-    // A job starts more than its length prior to the 24 hour limit.
-    const auto end(start[i] + job_duration[i].count());
-    if (end >= 24.0)
-      ret -= end - 24.0;
-
-    int occupied(1);
-    for (unsigned j(0); j < start.size(); ++j)
-      if (j != i &&
-          start[j] <= start[i] &&
-          start[j] + job_duration[j].count() > start[i])
-        ++occupied;
-
-    if (occupied > n_machines)
-      ret -= occupied - n_machines;
-  }
-
-  return ret;
-}
+std::cout << "Coordinates: [ ";
+for (auto xi : solution)
+  std::cout << xi << ' ';
+std::cout << "]\n";
 ```
 
-We generated 50 jobs of random time lengths from 1 to 3 hours. We allow five machines and have a full 24 hour period. The scheduling is by no means trivial.
-
-```C++
-int main()
-{
-  std::generate(job_duration.begin(), job_duration.end(),
-                []
-                {
-                  return std::chrono::hours(random::between(1, 4));
-                });
-
-  std::cout << "Total time required: "
-            << std::accumulate(job_duration.begin(), job_duration.end(),
-                               std::chrono::hours(0)).count()
-            << '\n';
-
-  de_problem prob(n_jobs, {-0.5, 23.5});
-  prob.env.individuals =  250;
-  prob.env.generations = 2000;
-
-  de_search<decltype(f)> search(prob, f);
-
-  const auto res(search.run().best.solution);
-
-  for (unsigned i(0); i < n_jobs; ++i)
-    std::cout << i << ' ' << std::round(res[i]) << ' '
-              << job_duration[i].count() << '\n';
-}
-```
-
-The full source for this example is contained in the [examples/scheduling.cc](https://github.com/morinim/vita/blob/master/src/examples/scheduling.cc) file.
-
-![A possible scheduling](img/scheduling01.png)
-
-The eventual solution (graph above) meets all the constraints. Time is the horizontal axis. The vertical axis simply records which of the jobs is being shown at that height. In simple geometric terms, the number of active jobs at a given time is found by slicing with a vertical line and counting the number of horizontal bars hit.
+Differential Evolution is a general purpose, "black box" optimization algorithm so you can easily adapt this example to different functions.
 
 [convex_function]: https://en.wikipedia.org/wiki/Convex_function
+[maxmin]: https://math.stackexchange.com/q/333623
 [multimodal]: https://en.wikipedia.org/wiki/Evolutionary_multimodal_optimization
 [rastrigin_wiki]: https://en.wikipedia.org/wiki/Rastrigin_function
 [test_functions]: https://en.wikipedia.org/wiki/Test_functions_for_optimization
