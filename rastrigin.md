@@ -2,7 +2,7 @@
 
 ![Rastrigin graph](img/rastrigin.png)
 
-In mathematical optimization, the [Rastrigin function][rastrigin_wiki] is a non-[convex function][convex_function] used as a performance [test problem for optimization algorithms][test_functions]. It's a typical example of non-linear [multimodal][multimodal] function. It was first proposed by Rastrigin (*Systems of extremal control* Mir, Moscow 1974) as a 2-dimensional function and has been generalized by Mühlenbein, Schomisch and Born (*The Parallel Genetic Algorithm as Function Optimizer* Parallel Computing 17, 1991).
+In mathematical optimization, the [Rastrigin function][rastrigin_wiki] is a non-[convex function][convex_function] used as a performance [test problem for optimization algorithms][test_functions]. It's a typical example of non-linear [multimodal][multimodal] function. It was first proposed by Rastrigin (*Systems of extremal control* Mir, Moscow 1974) as a 2-dimensional function and has been generalized by Mühlenbein, Schomisch and Born (*The Parallel Genetic Algorithm as Function Optimizer*, Parallel Computing 17, 1991).
 
 Finding the minimum of this function is a fairly difficult problem due to its large search space and its large number of local minima.
 
