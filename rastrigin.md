@@ -2,13 +2,13 @@
 
 ![Rastrigin function](img/rastrigin.png)
 
-In mathematical optimization, the Rastrigin function is a non-convex function used as a performance test problem for optimization algorithms. It's a typical example of non-linear multimodal function. It was first proposed by Rastrigin (*Systems of extremal control* Mir, Moscow 1974) as a 2-dimensional function and has been generalized by Mühlenbein, Schomisch and Born (*The Parallel Genetic Algorithm as Function Optimizer* Parallel Computing 17, 1991).
+In mathematical optimization, the Rastrigin function is a non-convex function used as a performance test problem for optimization algorithms. It's a typical example of non-linear multimodal function. It was first proposed by Rastrigin (*Systems of extremal control* Mir, Moscow 1974) as a 2-dimensional function and has been generalized by MÃ¼hlenbein, Schomisch and Born (*The Parallel Genetic Algorithm as Function Optimizer* Parallel Computing 17, 1991).
 
 Finding the minimum of this function is a fairly difficult problem due to its large search space and its large number of local minima.
 
 On an `n`-dimensional domain it's defined by:
 
-![f (x) = A n + \sum_{i=1}^{n} \left[ x_i^2 -A \cos(2 \pi x_i) \right]](img/rastring01.svg)
+![f (x) = A n + \sum_{i=1}^{n} \left[ x_i^2 -A \cos(2 \pi x_i) \right]](img/rastring01.svg?sanitize=true)
 
 where `A=10` and `xi` is in the `[-5.12, 5.12]` range. It has a global minimum at `x = 0` where `f(x) = 0`.
 
