@@ -1,14 +1,14 @@
 # Find the global minimum of Rastring test function
 
-![Rastrigin function](img/rastrigin.png)
+![Rastrigin function][rastrigin]
 
-In mathematical optimization, the Rastrigin function is a non-convex function used as a performance test problem for optimization algorithms. It's a typical example of non-linear multimodal function. It was first proposed by Rastrigin (*Systems of extremal control* Mir, Moscow 1974) as a 2-dimensional function and has been generalized by Mühlenbein, Schomisch and Born (*The Parallel Genetic Algorithm as Function Optimizer* Parallel Computing 17, 1991).
+In mathematical optimization, the [Rastrigin function][rastrigin_wiki] is a non-[convex function][convex_function] used as a performance [test problem for optimization algorithms][test_functions]. It's a typical example of non-linear [multimodal][multimodal] function. It was first proposed by Rastrigin (*Systems of extremal control* Mir, Moscow 1974) as a 2-dimensional function and has been generalized by Mühlenbein, Schomisch and Born (*The Parallel Genetic Algorithm as Function Optimizer* Parallel Computing 17, 1991).
 
 Finding the minimum of this function is a fairly difficult problem due to its large search space and its large number of local minima.
 
 On an `n`-dimensional domain it's defined by:
 
-![f (x) = A n + \sum_{i=1}^{n} \left[ x_i^2 -A \cos(2 \pi x_i) \right]](img/rastrigin01.svg)
+![f (x) = A n + \sum_{i=1}^{n} \left[ x_i^2 -A \cos(2 \pi x_i) \right]][rastrigin_equation]
 
 where `A=10` and `xᵢ ∈ [-5.12, 5.12]`. It has a global minimum at `x = 0` where `f(x) = 0`.
 
@@ -182,3 +182,10 @@ The full source for this example is contained in the [examples/scheduling.cc](ht
 ![A possible scheduling](img/scheduling01.png)
 
 The eventual solution (graph above) meets all the constraints. Time is the horizontal axis. The vertical axis simply records which of the jobs is being shown at that height. In simple geometric terms, the number of active jobs at a given time is found by slicing with a vertical line and counting the number of horizontal bars hit.
+
+[convex_function: https://en.wikipedia.org/wiki/Convex_function
+[multimodal]: https://en.wikipedia.org/wiki/Evolutionary_multimodal_optimization
+[rastrigin]: rastrigin.png
+[rastrigin_equation]: img/rastrigin01.svg
+[rastrigin_wiki]: https://en.wikipedia.org/wiki/Rastrigin_function
+[test_functions]: https://en.wikipedia.org/wiki/Test_functions_for_optimization
