@@ -84,7 +84,10 @@ std::cout << "]\n";
 
 Differential Evolution is a general purpose, "black box" optimization algorithm so you can easily adapt this example to different functions.
 
+The complete source code of the example is available [here][example].
+
 [convex_function]: https://en.wikipedia.org/wiki/Convex_function
+[example]: https://github.com/morinim/vita/blob/master/src/examples/rastrigin.cc
 [maxmin]: https://math.stackexchange.com/q/333623
 [multimodal]: https://en.wikipedia.org/wiki/Evolutionary_multimodal_optimization
 [rastrigin_wiki]: https://en.wikipedia.org/wiki/Rastrigin_function
