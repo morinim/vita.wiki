@@ -84,6 +84,8 @@ std::cout << "]\n";
 
 Differential Evolution is a general purpose, "black box" optimization algorithm so you can easily adapt this example to different functions.
 
+---
+
 The complete source code of the example is available [here][example].
 
 [convex_function]: https://en.wikipedia.org/wiki/Convex_function
