@@ -1,4 +1,4 @@
-# Find the global minimum of Rastring test function
+# Find the global minimum of Rastring function
 
 ![Rastrigin graph](img/rastrigin.png)
 
