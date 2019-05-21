@@ -26,7 +26,7 @@ This is the way we build and test the framework.
    cd build
    cmake -G "MinGW Makefiles" ..
    ```
-   The default generator for Windows is set to `NMake`. The `"MinGW Makefiles"` generator produces makefiles that use `cmd.exe` as shell. They don't require a Unix shell.
+   The default generator for Windows is set to `NMake`. The `"MinGW Makefiles"` generator produces makefiles that use `cmd.exe` as shell and don't require a Unix shell.
 6. Make what you need (e.g. ```make forex```) or make all (just ```make```).
 
 ### Notes
