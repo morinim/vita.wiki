@@ -86,7 +86,7 @@ The reconstruction of this function (the target / original function) having info
     + sample(0) + sample( 2) + sample( 4) + sample( 6) + sample( 8));
 ```
 
-Here data points, in the `f(X), X` format, are stored in the `training` input stream (in general they're in a [CSV file][format]):
+Data points, in the `f(X), X` format, are stored in the `training` input stream (in general they're in a [CSV file][format]):
 
 ```
 -9.455979,-10.000000
