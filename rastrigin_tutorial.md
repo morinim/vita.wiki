@@ -86,7 +86,50 @@ Differential Evolution is a general purpose, "black box" optimization algorithm 
 
 ---
 
-The complete source code of the example is available [here][example].
+The complete source code of the example (also available [here][example]):
+
+```C++
+#include "kernel/vita.h"
+
+double neg_rastrigin(const std::vector<double> &x)
+{
+  constexpr double  A = 10.0;
+  constexpr double PI =  3.141592653589793;
+
+  const double rastrigin =
+    A * x.size() + std::accumulate(x.begin(), x.end(), 0.0,
+                                   [](double sum, double xi)
+                                   {
+                                     return sum + xi*xi - A*std::cos(2*PI*xi);
+                                   });
+
+  return -rastrigin;
+}
+
+int main()
+{
+  const unsigned dimensions(5);  // 5D - Rastrigin function
+
+  vita::de_problem prob(dimensions, {-5.12, 5.12});
+
+  prob.env.individuals =   50;
+  prob.env.generations = 1000;
+
+  vita::de_search<decltype(neg_rastrigin)> search(prob, neg_rastrigin);
+
+  const auto res(search.run());
+
+  const auto solution(  res.best.solution);
+  const auto value(res.best.score.fitness);
+
+  std::cout << "Minimum found: " <<  value << '\n';
+
+  std::cout << "Coordinates: [ ";
+  for (auto xi : solution)
+    std::cout << xi << ' ';
+  std::cout << "]\n";
+}
+```
 
 [convex_function]: https://en.wikipedia.org/wiki/Convex_function
 [example]: https://github.com/morinim/vita/blob/master/src/examples/rastrigin.cc
