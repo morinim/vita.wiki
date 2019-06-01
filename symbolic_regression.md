@@ -147,6 +147,29 @@ std::cout << "\nCANDIDATE SOLUTION\n"
 
 `vita::out::c_language` is a [manipulator][manipulators] that make it possible to control the output format. `python_language` and `mql_language` are other possibilities (see [individual.h][individual] for the full list).
 
+---
+
+What you get is something like:
+
+```
+[INFO] Reading dataset from input stream...
+[INFO] ...dataset read. Examples: 10, categories: 1, features: 1, classes: 0
+[INFO] Number of layers set to 1
+[INFO] Population size set to 72
+Run 0.     0 (  1%): fitness (-55.793)
+Run 0.     0 (  2%): fitness (-15.4303)
+Run 0.     0 ( 95%): fitness (-8.39641e-06)
+Run 0.     9 (  2%): fitness (-8.39641e-06)
+[INFO] Elapsed time: 0.074s          
+[INFO] Training fitness: (-8.39641e-06)
+
+CANDIDATE SOLUTION
+(X1+(X1+sin(X1)))-X1
+
+FITNESS
+(-8.39641e-06)
+```
+
 [01]: img/symbolic_regression01.png "Guess the function"
 [format]: dataset_format
 [individual]: https://github.com/morinim/vita/blob/master/src/kernel/individual.h
