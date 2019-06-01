@@ -128,9 +128,30 @@ The `src_problem` object contains everything needed for evolution: parameters, d
 
 Vita comes with batteries included: `vita::real::sin`, `vita::real::cos`, `vita::real::add` are part of a [predefined primitive set][primitive].
 
+---
+
+Now all that's left is to start the search:
+
+```C++
+vita::src_search<> s(prob);
+const auto result(s.run());
+```
+
+and print the results:
+
+```C++
+std::cout << "\nCANDIDATE SOLUTION\n"
+          << vita::out::c_language << result.best.solution
+          << "\n\nFITNESS\n" << result.best.score.fitness << '\n';
+```
+
+`vita::out::c_language` is a [manipulator][manipulators] that make it possible to control the output format. `python_language` and `mql_language` are other possibilities (see [individual.h][individual] for the full list).
+
 [01]: img/symbolic_regression01.png "Guess the function"
 [format]: dataset_format
+[individual]: https://github.com/morinim/vita/blob/master/src/kernel/individual.h
 [koza]: https://en.wikipedia.org/wiki/John_Koza
+[manipulators]: https://en.cppreference.com/w/cpp/io/manip
 [primitive]: https://github.com/morinim/vita/blob/master/src/kernel/src/primitive/real.h
 [source]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression.cc
 [sr]: https://en.wikipedia.org/wiki/Symbolic_regression
