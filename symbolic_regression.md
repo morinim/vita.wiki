@@ -173,7 +173,7 @@ Graphically this is what happen to the population:
 
 ![Population evolution][02]
 
-(if you're curious about the animation take a look at [symbolic_regression02.cc][source02] and [symbolic_regression02.py][pyplot02])
+(if you're curious about the animation take a look at [examples/symbolic_regression02.cc][source02] and [examples/symbolic_regression02.py][pyplot02])
 
 [01]: img/symbolic_regression01.png "Guess the function"
 [02]: img/symbolic_regression02.gif "Population evolution"
@@ -186,6 +186,3 @@ Graphically this is what happen to the population:
 [source]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression.cc
 [source02]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression02.cc
 [sr]: https://en.wikipedia.org/wiki/Symbolic_regression
-
-[comment]: # "On the last line, we declare an Ephemeral constant. This is a special terminal type, which does not have a fixed value. When the program appends an ephemeral constant terminal to a tree, the function it contains is executed, and its result is inserted as a constant terminal. In this case, those constant terminals can take the values -1, 0 or 1."
-[comment]: # "Once fitted, one can inspect the best solution via the attribute _program. Note that there are multiple hyperparameters that enable customization of all major parts of the evolution."
