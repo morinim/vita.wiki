@@ -174,7 +174,7 @@ Graphically this is what happen to the population:
 ![Population evolution][02]
 
 [01]: img/symbolic_regression01.png "Guess the function"
-[02]: img/symbolic_regression02.png "Population evolution"
+[02]: img/symbolic_regression02.gif "Population evolution"
 [format]: dataset_format
 [individual]: https://github.com/morinim/vita/blob/master/src/kernel/individual.h
 [koza]: https://en.wikipedia.org/wiki/John_Koza
