@@ -16,7 +16,7 @@ Local search algorithms typically use a **complete-state formulation**, where ea
 
 Classical GAs represent a state (here called chromosome or individual) with a string of `0`s / `1`s (it requires 24 bits to specify the position of 8 queens each in a column of 8 squares).
 
-Alternatively each individual can represented as a an eight-numbers (in the `[1,8]` interval) vector.
+Alternatively each individual can be represented as a an eight-numbers (in the `[1,8]` interval) vector.
 
 We will see that these two encodings behave differently. In Vita we adopt the second representation (with the difference that, as usual in C/C++, the interval is `[0,7]` instead of `[1,8]`):
 
