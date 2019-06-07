@@ -16,7 +16,7 @@ Local search algorithms typically use a **complete-state formulation**, where ea
 
 Classical GAs represent a state (here called chromosome or individual) with a string of `0`s / `1`s (it requires 24 bits to specify the position of 8 queens each in a column of 8 squares).
 
-Alternatively each individual can be represented as a an eight-numbers (in the `[1,8]` interval) vector.
+Alternatively each individual can be represented as an eight-numbers (in the `[1,8]` interval) vector.
 
 We will see that these two encodings behave differently. In Vita we adopt the second representation (with the difference that, as usual in C/C++, the interval is `[0,7]` instead of `[1,8]`):
 
@@ -47,4 +47,38 @@ The global minimum of this function is 0, which occurs only at perfect solutions
 
 Figure shows a state with `h = 17`. The figure also shows the values of all its successors, with the best successors having `h = 12`.
 
-A fitness function should return higher values for better states, so for this task we use `f = -h` (in general minimizing a function `g` is equivalent to maximizing `-g`).
+A fitness function should return higher values for better states, so for this task we use `f = -h` (in general [minimizing a function `g` is equivalent to maximizing `-g`][minmax]). The code is quite straight:
+
+```C++
+auto f = [](const vita::i_ga &x) -> vita::fitness_t
+{
+  double attacks(0);
+
+  for (int queen(0); queen < NQUEENS - 1; ++queen)
+  {
+    const int row(x[queen]);
+
+    for (int i(queen + 1); i < NQUEENS; ++i)  // skips the last queen
+    {
+      const int other_row(x[i]);
+
+      if (other_row == row                            // same row
+          || std::abs(other_row - row) == i - queen)  // or diagonal
+        ++attacks;
+    }
+  }
+
+  return {-attacks};
+};
+```
+
+## Evolution
+
+```C++
+vita::ga_search<decltype(f)> search(prob, f);
+auto result = search.run();
+```
+
+The `ga_search` class drives the evolution. It's interesting to note the crossover operator depends on the encoding. If a 24-bit encoding is used instead of 8-numbers, then the crossover point has a change (2/3 in case of one point crossover) of being in the middle of a digit, which results in an essentially arbitrary mutation of that digit.
+
+[minmax]: https://math.stackexchange.com/q/333623
