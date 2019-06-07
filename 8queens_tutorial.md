@@ -79,6 +79,8 @@ vita::ga_search<decltype(f)> search(prob, f);
 auto result = search.run();
 ```
 
-The `ga_search` class drives the evolution. It's interesting to note the crossover operator depends on the encoding. If a 24-bit encoding is used instead of 8-numbers, then the crossover point has a change (2/3 in case of one point crossover) of being in the middle of a digit, which results in an essentially arbitrary mutation of that digit.
+The `ga_search` class drives the evolution.
+
+It's interesting to note the crossover operator depends on the encoding. If a 24-bit encoding is used instead of 8-numbers, then the crossover point has a change (2/3 in case of one point crossover) of being in the middle of a digit, which results in an essentially arbitrary mutation of that digit.
 
 [minmax]: https://math.stackexchange.com/q/333623
