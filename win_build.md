@@ -21,10 +21,10 @@ This is the way we build and test the framework.
    ```
 5. Run CMake:
    ```PowerShell
-   cd c:\vita\src
+   cd c:\vita
    mkdir build
    cd build
-   cmake -G "MinGW Makefiles" ..
+   cmake -G "MinGW Makefiles" ..\src
    ```
    The default generator for Windows is set to `NMake`. The `"MinGW Makefiles"` generator produces makefiles that use `cmd.exe` as shell and don't require a Unix shell.
 6. Make what you need (e.g. ```make forex```) or make all (just ```make```).
@@ -54,10 +54,10 @@ This is the way we build and test the framework.
    ```
 5. Run CMake:
    ```Shell
-   cd c:\vita\src
+   cd c:\vita
    mkdir build
    cd build
-   cmake -G "MinGW Makefiles" ..
+   cmake -G "MinGW Makefiles" ..\src
    ```
 6. Make what you need (e.g. `make forex` or `make sr`).
 
