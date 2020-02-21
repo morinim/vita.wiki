@@ -2,6 +2,14 @@
 
 ![https://xkcd.com/1597/](https://imgs.xkcd.com/comics/git.png )
 
+### Create a branch from unstaged/uncommitted changes on master
+
+> Context: I'm working on master adding a simple feature. After a few minutes I realize it was not so simple and it should have been better to work into a new branch.
+>
+> This always happens to me and I have no idea how to switch to another branch and take all these uncommited changes with me leaving the master branch clean.
+
+See https://stackoverflow.com/q/2569459/3235496
+
 ### How to find the changeset that introduced a bug
 
 It often happens that you realize that something is broken and that it has been broken for a while. With `git bisect`, you can figure out exactly when it became broken. When you know that, it is often much easier to fix the problem.
