@@ -35,7 +35,7 @@ int main()
   vita::src_problem titanic("titanic_train.csv",  // training set
                             vita::src_problem::default_symbols);
 
-  vita::src_search<> s(titanic);
+  vita::src_search s(titanic);
   const auto summary(s.run());                    // go searching
   std::cout << summary.best.solution << '\n';     // print search result
 }
@@ -107,12 +107,12 @@ At last we have a program to classify training examples! Not too difficult, but 
 ---
 
 ```C++
-vita::src_search<> s(titanic);
+vita::src_search s(titanic);
 ```
 
 The search of solutions is entirely driven by the master `vita::src_search` class. It uses `titanic` to access data and specific parameters/constraints.
 
-`src_search` is a template class, its template parameters allow to choose various search algorithms. For now we stick with the default (`<>`).
+`src_search` is a template class, its template parameters allow to choose various search algorithms. For now we stick with the default.
 
 ---
 
@@ -168,18 +168,18 @@ int main()
 {
   vita::src_problem titanic("titanic_train.csv", src_problem::default_symbols);
 
-  vita::src_search<> s(titanic, vita::metric_flags::accuracy);  // <-- 1
+  vita::src_search s(titanic, vita::metric_flags::accuracy);  // <-- 1
   const auto summary(s.run());
 
   std::cout << summary.best.solution << '\n'
-            << summary.best.score.accuracy << '\n';             // <-- 2
+            << summary.best.score.accuracy << '\n';           // <-- 2
 }
 ```
 *(the above code is in the [examples/titanic02.cc][9] file)*
 
 There are two changes:
 
-1. `vita::src_search<> s(titanic, vita::metric_flags::accuracy)`
+1. `vita::src_search s(titanic, vita::metric_flags::accuracy)`
    
      We're asking the program to perform accuracy calculation during the search. Additional metrics aren't enabled by default since many of them require expensive computations.
 
@@ -249,7 +249,7 @@ int main()
   titanic.env.individuals     = 3000;  // <-- 2
   titanic.env.generations     =  200;  // <-- 3
 
-  vita::src_search<> s(titanic, vita::metric_flags::accuracy);
+  vita::src_search s(titanic, vita::metric_flags::accuracy);
   const auto summary(s.run(5));        // <-- 4
 
   std::cout << summary.best.solution << '\n'
