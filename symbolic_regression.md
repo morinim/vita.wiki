@@ -22,17 +22,20 @@ The fitness function that drives the evolution can take into account not only er
 
 int main()
 {
-  // TARGET FUNCTION
-  const auto function = [](double x) { return x + std::sin(x); };
-
   // DATA SAMPLE
-  const auto sample = [&function](double x) { return std::to_string(function(x))
-                                                     + ","
-                                                     + std::to_string(x)
-                                                     + "\n"; };
-  std::istringstream training(
-    sample(-10) + sample(-8) + sample(-6) + sample(-4) + sample(-2)
-    + sample(0) + sample( 2) + sample( 4) + sample( 6) + sample( 8));
+  // (the target function is `x + sin(x)`)
+  std::istringstream training(R"(
+    -9.456,-10.0
+    -8.989, -8.0
+    -5.721, -6.0
+    -3.243, -4.0
+    -2.909, -2.0
+     0.000,  0.0
+     2.909,  2.0
+     3.243,  4.0
+     5.721,  6.0
+     8.989,  8.0
+  )");
 
   // READING INPUT DATA
   vita::src_problem prob(training);
@@ -46,7 +49,7 @@ int main()
   prob.insert<vita::real::mul>();
 
   // SEARCH & RESULT
-  vita::src_search<> s(prob);
+  vita::src_search s(prob);
   const auto result(s.run());
 
   std::cout << "\nCANDIDATE SOLUTION\n"
@@ -68,38 +71,19 @@ All the classes and functions are placed into the _vita_ `namespace`.
 
 ---
 
-```C++
-const auto function = [](double x) { return x + std::sin(x); };
-```
-
-The reconstruction of this function (the target / original function) having information about its values in some specific points, is our goal.
-
----
-
-```C++
-  const auto sample = [&function](double x) { return std::to_string(function(x))
-                                                     + ","
-                                                     + std::to_string(x)
-                                                     + "\n"; };
-  std::istringstream training(
-    sample(-10) + sample(-8) + sample(-6) + sample(-4) + sample(-2)
-    + sample(0) + sample( 2) + sample( 4) + sample( 6) + sample( 8));
-```
-
 Data points, in the `f(X), X` format, are stored in the `training` input stream (in general they're in a [CSV file][format]):
 
+```C++
+  std::istringstream training(R"(
+    -9.456,-10.0
+    -8.989, -8.0
+    ...
+  )");
 ```
--9.455979,-10.000000
--8.989358,-8.000000
--5.720585,-6.000000
--3.243198,-4.000000
--2.909297,-2.000000
-0.000000,0.000000
-2.909297,2.000000
-3.243198,4.000000
-5.720585,6.000000
-8.989358,8.000000
-```
+
+Points come from an unknown target function `f`. The discovery of this function is our goal.
+
+---
 
 On a graph:
 
@@ -111,7 +95,7 @@ On a graph:
 vita::src_problem prob(training);
 ```
 
-The `src_problem` object contains everything needed for evolution: parameters, datasets... Here we use the constructor that initilizes almost all the sensible values and the training set.
+The `src_problem` object contains everything needed for evolution: parameters, dataset... Here we use the constructor that initilizes almost all the sensible values and the training set.
 
 ---
 
@@ -133,7 +117,7 @@ Vita comes with batteries included: `vita::real::sin`, `vita::real::cos`, `vita:
 Now all that's left is to start the search:
 
 ```C++
-vita::src_search<> s(prob);
+vita::src_search s(prob);
 const auto result(s.run());
 ```
 
