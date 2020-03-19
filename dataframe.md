@@ -1,0 +1,8 @@
+Structurally a `dataframe` is a 2D data structure with columns of potentially different types. You can think of it like a spreadsheet or a SQL table. 
+
+Functionally it recalls the corresponding [pandas](https://pandas.pydata.org/) object but:
+
+1. allows just a subset of the operations of the Python Pandas Dataframe;
+2. since it's oriented to symbolic regression / supervised learning classification tasks, it automatically splits the examples in features (input) and labels (output);
+3. adopts more fine grained data types: not just `double` but possibly multiple categories (`category_t`) that are subset of `double` (`domain_t`). This is required for Strong Typed Genetic Programming where `3 km/h` must not be mixed with `4 Kg`.
+
