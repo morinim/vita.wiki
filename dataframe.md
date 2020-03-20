@@ -14,5 +14,5 @@ To access information about the column structure, use the `columns()` member fun
 
 ```C++
 std::cout << "Name of the first column: " << d.columns()[0].name
-          << "Category of the first column << d.columns()[0].category_id << '\n';
+          << "Category of the first column: " << d.columns()[0].category_id << '\n';
 ```
