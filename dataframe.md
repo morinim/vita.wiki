@@ -14,7 +14,7 @@
 ### Import data (CSV)
 
 ```C++
-std::istringstream abalone(R"(
+std::istringstream dataset(R"(
    A,   B, C,    D
 "a0", 0.0, 0, "d0" 
 "a1", 0.1, 1, "d1"
@@ -27,7 +27,7 @@ dataframe::params p;
 p.has_header = true;
 p.output_index = 2;
 
-d.read_csv(abalone, p);
+d.read_csv(dataset, p);
 ```
 
 and now
