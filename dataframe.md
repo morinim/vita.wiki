@@ -30,7 +30,7 @@ p.output_index = 2;
 d.read_csv(dataset, p);
 ```
 
-and now
+and now:
 
 ```C++
 d.columns[0].name == "C"
@@ -39,7 +39,7 @@ d.columns[2].name == "B"
 d.columns[2].name == "D"
 ```
 
-the output column is shifted to the first position. To access label (output value) / features (input / value):
+The output column is shifted to the first position. To access label (output value) / features (input / value):
 
 ```C++
 std::cout << "Label of the first example is: " << lexical_cast<double>(d.front().output)
