@@ -39,7 +39,7 @@ d.columns[2].name == "B"
 d.columns[2].name == "D"
 ```
 
-The output column is shifted to the first position (column `0`). To access label (output value) / features (input / value):
+The output column is shifted to the first position (column `0`). To access label (output value) / features (input values):
 
 ```C++
 std::cout << "Label of the first example is: " << lexical_cast<double>(d.front().output)
