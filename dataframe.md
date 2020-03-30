@@ -9,7 +9,7 @@
    In simple cases there is only one category for each domain;
 4. is more *row oriented* (whereas Pandas Dataframe is quite column oriented).
 
-## Essential basic functionality
+## Basic functionality
 
 ### Import data (CSV)
 
