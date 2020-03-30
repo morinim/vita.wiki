@@ -21,7 +21,7 @@ The goal of a layered architecture is to neatly divide base concepts, such as th
 
 Here is the skeleton of a program using the Vita framework:
 ```C++
-vita::src_search<> s(problem_instance);
+vita::src_search s(problem_instance);
 s.run();
 ```
 
