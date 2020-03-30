@@ -45,7 +45,7 @@ The output column is shifted to the first position (column `0`). To access label
 std::cout << "Label of the first example is: " << lexical_cast<double>(d.front().output)
           << "\nFeatures are:\n"
           << "A: " << lexical_cast<std::string>(d.front().input[0])
-          << "B: " << lexical_cast<std::string>(d.front().input[1])
+          << "B: " << lexical_cast<double>(     d.front().input[1])
           << "D: " << lexical_cast<std::string>(d.front().input[2]) << '\n';
 ```
 
