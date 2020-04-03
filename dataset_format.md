@@ -1,14 +1,13 @@
 ## CSV DATASET
 
-We follow the [CSV standard](https://tools.ietf.org/html/rfc4180) with some additional conventions (and minor limitations):
+Essentially the [CSV standard](https://tools.ietf.org/html/rfc4180) with some additional conventions (and minor limitations):
 
-- **no header row** is allowed;
 - only one example is allowed per line. A single example cannot contain newlines and cannot span multiple lines;
 - columns are separated by commas. Commas inside a quoted string aren't column delimiters;
-- **the first column represents the value** (numeric or string) for that example. If the first column:
-
-  - is numeric, this model is a REGRESSION model;
-  - is a string, it's a CATEGORIZATION (i.e. classification) model.
+- the label (output value) of every example is stored in a single, fixed, column. User can specify the output column;
+- if the value contained in the output column is a:
+  - **number**, this model is a **REGRESSION** model;
+  - **string**, we have a CATEGORIZATION (i.e. classification) model.
 
   Each column must describe the same kind of information for that example;
 - the column order of features in the table does not weight the results. The first feature is not weighted any more than the last;
