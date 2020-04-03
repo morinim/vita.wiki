@@ -23,4 +23,4 @@ Essentially the [CSV standard](https://tools.ietf.org/html/rfc4180) with some ad
         - Strings: "2 12", "a 23"
 - **Test set** can have an empty output value.
 
-As a best practice, remove punctuation (other than apostrophes) from your data. This is because commas, periods and other punctuation rarely add meaning to the training data, but are treated as meaningful elements by the learning engine. For example, "end." is not matched to "end".
+As a best practice, remove punctuation (other than apostrophes) from your data. This is because commas, periods and other punctuation rarely add meaning to the training data, but are treated as meaningful elements by the learning engine. For example, `end.` is not matched to `end`.
