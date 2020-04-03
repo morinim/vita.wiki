@@ -19,7 +19,7 @@ Essentially the [CSV standard](https://tools.ietf.org/html/rfc4180) with some ad
 - **NUMERIC VALUES**
     - both integer and decimal values are supported;
     - numbers in quotes without whitespace will be treated as numbers, even if they are in quotation marks. Multiple numeric values within quotation marks in the same field will be treated as a string. For example:
-        - Numbers: "2", "12", "236"
+        - Numbers: "2", " 12", "2.36"
         - Strings: "2 12", "a 23"
 - **Test set** can have an empty output value.
 
