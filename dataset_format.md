@@ -7,8 +7,8 @@ Essentially the [CSV standard](https://tools.ietf.org/html/rfc4180) with some ad
 - the label (output value) of every example is stored in a single, fixed, column. User can specify the output column;
 - if the value contained in the output column is a:
 
-  - **number**, this model is a **REGRESSION** model;
-  - **string**, we have a CATEGORIZATION (i.e. classification) model.
+  - **number**, the model is a **REGRESSION** model;
+  - **string**, we have a **CLASSIFICATION** model.
 
 - each column must describe the same kind of information;
 - the column order of features in the table does not weight the results. The first feature is not weighted any more than the last;
