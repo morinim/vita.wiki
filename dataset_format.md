@@ -6,16 +6,16 @@ Essentially the [CSV standard](https://tools.ietf.org/html/rfc4180) with some ad
 - columns are separated by commas. Commas inside a quoted string aren't column delimiters;
 - the label (output value) of every example is stored in a single, fixed, column. User can specify the output column;
 - if the value contained in the output column is a:
+
   - **number**, this model is a **REGRESSION** model;
   - **string**, we have a CATEGORIZATION (i.e. classification) model.
 
-  Each column must describe the same kind of information for that example;
+- each column must describe the same kind of information;
 - the column order of features in the table does not weight the results. The first feature is not weighted any more than the last;
 - **TEXT STRINGS**
-    - place double quotes around all text strings;
-    - text matching is case-sensitive: "wine" is different from "Wine";
-    - if a string contains a double quote, the double quote must be escaped with another double quote, for example:
-    "sentence with a ""double"" quote inside";
+    - text matching is case-sensitive: `wine` is different from `Wine`;
+    - if a string contains a comma or a double quote, then the string must be enclosed in double quotes; the double quote must be escaped with another double quote, for example:
+      `"sentence with a ""double"" quote inside"`;
 - **NUMERIC VALUES**
     - both integer and decimal values are supported;
     - numbers in quotes without whitespace will be treated as numbers, even if they are in quotation marks. Multiple numeric values within quotation marks in the same field will be treated as a string. For example:
