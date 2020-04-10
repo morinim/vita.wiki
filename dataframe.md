@@ -56,4 +56,6 @@ To access information about the column structure, use the `columns` member funct
 ```C++
 std::cout << "Name of the first column: " << d.columns[0].name
           << "Category of the first column: " << d.columns[0].category_id << '\n';
+
+std::cout << "There are " << d.columns.size() << " columns\n";
 ```
