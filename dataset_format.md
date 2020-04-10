@@ -30,3 +30,11 @@ As a best practice, remove punctuation (other than apostrophes) from your data. 
 <img align="left" src="img/xml_format.png">
 
 ## XRFF DATASET
+
+The XRFF (*eXtensible attribute-Relation File Format*) is an XML-based file format used in [Weka][Weka]. The format is described in the [Weka Wiki][WekaWiki].
+
+
+
+
+[Weka]: https://www.cs.waikato.ac.nz/ml/weka/
+[WekaWiki]: https://waikato.github.io/weka-wiki/formats_and_processing/xrff/
