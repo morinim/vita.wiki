@@ -1,3 +1,4 @@
+<img align="left" src="img/csv_format.png">
 ## CSV DATASET
 
 CSV dataset are [CSV standard files](https://tools.ietf.org/html/rfc4180) with some additional conventions (and minor limitations):
@@ -24,3 +25,6 @@ CSV dataset are [CSV standard files](https://tools.ietf.org/html/rfc4180) with s
 - **Test set** can have an empty output value.
 
 As a best practice, remove punctuation (other than apostrophes) from your data. This is because commas, periods and other punctuation rarely add meaning to the training data, but are treated as meaningful elements by the learning engine. For example, `end.` is not matched to `end`.
+
+<img align="left" src="img/xml_format.png">
+## XRFF DATASET
