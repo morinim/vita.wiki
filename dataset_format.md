@@ -21,7 +21,7 @@ CSV dataset are [CSV standard files](https://tools.ietf.org/html/rfc4180) with s
 - **NUMERIC VALUES**
     - both integer and decimal values are supported;
     - numbers in quotes and multiple numeric values in the same field will be treated as strings. For example:
-        - Numbers: 2, ` 12`, `2.36`
+        - Numbers: `2`, ` 12`, `2.36`
         - Strings: `2 12"`, `a 23`, `"12"`
 - **Test set** can have an empty output value.
 
