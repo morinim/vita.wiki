@@ -8,7 +8,7 @@
 
 ## Basic functionality
 
-### Import data (CSV)
+### Import data ([CSV][CsvDataset])
 
 ```C++
 std::istringstream dataset(R"(
@@ -98,4 +98,8 @@ std::cout << "\nThere are " << d.columns.size() << " columns\n";
 
 ## References
 
-- [CSV dataset format](https://github.com/morinim/vita/wiki/dataset_format)
+- [CSV dataset format][CsvDataset]
+
+
+[CsvDataset]: https://github.com/morinim/vita/wiki/dataset_format
+
