@@ -30,7 +30,7 @@ d.columns[2].name == "C"
 d.columns[3].name == "D"
 ```
 
-By default the output column is the first one (column `0`). User can specify a different column:
+By default the first column (column `0`) is the **output column**. User can specify a different column:
 
 ```C++
 std::istringstream dataset(R"(
@@ -42,7 +42,7 @@ std::istringstream dataset(R"(
 d.read_csv(dataset, dataframe::params().header().output(2));
 ```
 
-The output is shifted to the first column (`0`) and now:
+The output column is shifted to the first position, so:
 
 ```C++
 d.columns[0].name == "C"
@@ -61,7 +61,7 @@ std::cout << "Label of the first example is: " << lexical_cast<double>(d.front()
           << "\nD: " << lexical_cast<std::string>(d.front().input[2]) << '\n';
 ```
 
-For unlabeled examples use the `no_output` modifier:
+For **unlabeled examples** use the `no_output` modifier:
 
 ```C++
 std::istringstream dataset(R"(
