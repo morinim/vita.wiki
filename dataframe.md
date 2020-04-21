@@ -83,7 +83,7 @@ d.columns[3].name == "C"
 d.columns[4].name == "D"
 ```
 
-and `d.front().output.empty() == true`.
+a surrogate empty output column is added at the beginning and `has_value(d.front().output) == false`.
 
 ### Columns
 
