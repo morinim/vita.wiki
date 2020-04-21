@@ -21,7 +21,7 @@ dataframe d;
 d.read_csv(dataset, dataframe::params().header());
 ```
 
-and now:
+Here we've:
 
 ```C++
 d.columns[0].name == "A"
@@ -38,10 +38,6 @@ std::istringstream dataset(R"(
   a0, 0.0, 0, d0
   a1, 0.1, 1, d1
   a2, 0.2, 2, d2)");
-
-dataframe::params p;
-p.has_header = true;
-p.output_index = 2;
 
 d.read_csv(dataset, dataframe::params().header().output(2));
 ```
