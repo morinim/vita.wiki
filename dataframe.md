@@ -55,10 +55,10 @@ To access label (output value) / features (input values):
 
 ```C++
 std::cout << "Label of the first example is: " << lexical_cast<double>(d.front().output)
-          << "\nFeatures are:\n"
-          << "A: " << lexical_cast<std::string>(d.front().input[0])
-          << "B: " << lexical_cast<double>(     d.front().input[1])
-          << "D: " << lexical_cast<std::string>(d.front().input[2]) << '\n';
+          << "\nFeatures are:"
+          << "\nA: " << lexical_cast<std::string>(d.front().input[0])
+          << "\nB: " << lexical_cast<double>(     d.front().input[1])
+          << "\nD: " << lexical_cast<std::string>(d.front().input[2]) << '\n';
 ```
 
 For unlabeled examples use the `no_output` modifier:
