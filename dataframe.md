@@ -95,3 +95,7 @@ std::cout << "Name of the first column: " << d.columns[0].name
 
 std::cout << "\nThere are " << d.columns.size() << " columns\n";
 ```
+
+## References
+
+- [CSV dataset format](https://github.com/morinim/vita/wiki/dataset_format)
