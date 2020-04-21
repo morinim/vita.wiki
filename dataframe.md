@@ -42,7 +42,7 @@ std::istringstream dataset(R"(
 d.read_csv(dataset, dataframe::params().header().output(2));
 ```
 
-The output column is shifted to the first position (column `0`) and now:
+The output is shifted to the first column (`0`) and now:
 
 ```C++
 d.columns[0].name == "C"
