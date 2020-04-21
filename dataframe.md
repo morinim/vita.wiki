@@ -12,31 +12,50 @@
 
 ```C++
 std::istringstream dataset(R"(
-   A,   B, C,    D
-"a0", 0.0, 0, "d0" 
-"a1", 0.1, 1, "d1"
-...
-)");
+   A,   B, C,  D
+  a0, 0.0, 0, d0
+  a1, 0.1, 1, d1
+  a2, 0.2, 2, d2)");
 
 dataframe d;
-
-dataframe::params p;
-p.has_header = true;
-p.output_index = 2;
-
-d.read_csv(dataset, p);
+d.read_csv(dataset, dataframe::params().header());
 ```
 
 and now:
 
 ```C++
+d.columns[0].name == "A"
+d.columns[1].name == "B"
+d.columns[2].name == "C"
+d.columns[3].name == "D"
+```
+
+By default the output column is the first one (column `0`). User can specify a different column:
+
+```C++
+std::istringstream dataset(R"(
+   A,   B, C,  D
+  a0, 0.0, 0, d0
+  a1, 0.1, 1, d1
+  a2, 0.2, 2, d2)");
+
+dataframe::params p;
+p.has_header = true;
+p.output_index = 2;
+
+d.read_csv(dataset, dataframe::params().header().output(2));
+```
+
+The output column is shifted to the first position (column `0`) and now:
+
+```C++
 d.columns[0].name == "C"
 d.columns[1].name == "A"
 d.columns[2].name == "B"
-d.columns[2].name == "D"
+d.columns[3].name == "D"
 ```
 
-The output column is shifted to the first position (column `0`). To access label (output value) / features (input values):
+To access label (output value) / features (input values):
 
 ```C++
 std::cout << "Label of the first example is: " << lexical_cast<double>(d.front().output)
