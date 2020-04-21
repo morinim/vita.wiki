@@ -61,6 +61,30 @@ std::cout << "Label of the first example is: " << lexical_cast<double>(d.front()
           << "D: " << lexical_cast<std::string>(d.front().input[2]) << '\n';
 ```
 
+For unlabeled examples use the `no_output` modifier:
+
+```C++
+std::istringstream dataset(R"(
+   A,   B, C,  D
+  a0, 0.0, 0, d0
+  a1, 0.1, 1, d1
+  a2, 0.2, 2, d2)");
+
+d.read_csv(dataset, dataframe::params().header().no_output());
+```
+
+In this case:
+
+```C++
+d.columns[0].name == ""
+d.columns[1].name == "A"
+d.columns[2].name == "B"
+d.columns[3].name == "C"
+d.columns[4].name == "D"
+```
+
+and `d.front().output.empty() == true`.
+
 ### Columns
 
 To access information about the column structure, use the `columns` member function:
