@@ -34,16 +34,6 @@ As a best practice, remove punctuation (other than apostrophes) from your data. 
 
 The XRFF (*eXtensible attribute-Relation File Format*) is an XML-based file format used in [Weka][Weka]. The format is described in the [Weka Wiki][WekaWiki].
 
-We extend it with the additional (non-standard) attribute `category`:
-
-```XML
-<attribute name="vehicle length" type="numeric" category="length" />
-<attribute name="vehicle width" type="numeric" category="length" />
-<attribute name="vehicle weight" type="numeric" category="weight" />
-```
-
-This feature is used to constrain the search (Strongly Typed Genetic Programming).
-
 ### Warning
 To date we don't support compressed and sparse format XRFF files.
 
