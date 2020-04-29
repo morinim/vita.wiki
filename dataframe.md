@@ -18,7 +18,7 @@ std::istringstream dataset(R"(
   a2, 0.2, 2, d2)");
 
 dataframe d;
-d.read_csv(dataset, dataframe::params().header());
+d.read_csv(dataset);
 ```
 
 Here we've:
@@ -39,7 +39,7 @@ std::istringstream dataset(R"(
   a1, 0.1, 1, d1
   a2, 0.2, 2, d2)");
 
-d.read_csv(dataset, dataframe::params().header().output(2));
+d.read_csv(dataset, dataframe::params().output(2));
 ```
 
 The output column is shifted to the first position, so:
@@ -50,6 +50,8 @@ d.columns[1].name == "A"
 d.columns[2].name == "B"
 d.columns[3].name == "D"
 ```
+
+The parser *sniffs* the presence of column headers. In case of error (CSV is a textbook example of how not to design a textual file format), user can signal the correct situation via the `params::header()` / `params::no_header` member functions.
 
 To access label (output value) / features (input values):
 
@@ -70,7 +72,7 @@ std::istringstream dataset(R"(
   a1, 0.1, 1, d1
   a2, 0.2, 2, d2)");
 
-d.read_csv(dataset, dataframe::params().header().no_output());
+d.read_csv(dataset, dataframe::params().no_output());
 ```
 
 In this case:
