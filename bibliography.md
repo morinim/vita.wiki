@@ -80,21 +80,28 @@
 
 #### 12
 - **Multiclass Object Classification Using Genetic Programming**[&rarr;](http://www.mcs.vuw.ac.nz/comp/Publications/archive/CS-TR-04/CS-TR-04-2.pdf)
-- *Mengjie Zhang, Will Smart*, 2004, Victoria University of Wellington, Technical Report CS-TR-04/2
+- *Mengjie Zhang, Will Smart, 2004, Victoria University of Wellington, Technical Report CS-TR-04/2*
 - DOI: https://doi.org/10.1007/978-3-540-24653-4_38
 
 > We describe an approach to the use of genetic programming for multi-class object classification problems. Rather than using fixed static thresholds as boundaries to distinguish between different classes, this approach introduces two methods of classification where the boundaries between different classes can be dynamically determined during the evolutionary process. The two methods are centred dynamic class boundary determination and slotted dynamic class boundary determination. The two methods are tested on four object classification problems of increasing difficulty and are compared with the commonly used static class boundary method. The results suggest that, while the static class boundary method works well on relatively easy object classification problems, the two dynamic class boundary determination methods outperform the static method for more difficult, multiple class object classification problems.
 
 #### 13
 - **Using Gaussian distribution to construct fitness functions in genetic programming for multiclass object classification**[&rarr;](http://www.mcs.vuw.ac.nz/comp/Publications/archive/CS-TR-05/CS-TR-05-5.pdf)
-- *Mengjie Zhang, Will Smart*, 2006, Victoria University of Wellington, Technical Report CS-TR-05/5
+- *Mengjie Zhang, Will Smart, 2006, Victoria University of Wellington, Technical Report CS-TR-05/5*
 - DOI: https://doi.org/10.1016/j.patrec.2005.07.024
 
 > This paper describes a new approach to the use of Gaussian distribution in genetic programming (GP) for multiclass object classification problems. Instead of using predefined multiple thresholds to form different regions in the program output space for different classes, this approach uses probabilities of different classes, derived from Gaussian distributions, to construct the fitness function for classification. Two fitness measures, overlap area and weighted distribution distance, have been developed. Rather than using the best evolved program in a population, this approach uses multiple programs and a voting strategy to perform classification. The approach is examined on three multiclass object classification problems of increasing difficulty and compared with a basic GP approach. The results suggest that the new approach is more effective and more efficient than the basic GP approach. Although developed for object classification, this approach is expected to be able to be applied to other classification problems.
 
 #### 14
 - **Strongly Typed Genetic Programming**[&rarr;](http://davidmontana.net/papers/stgp.pdf)
-- *David J Montana*, 2002, Evolutionary Computation vol. 3 n. 2
+- *David J Montana, 2002, Evolutionary Computation vol. 3 n. 2*
 - DOI: https://doi.org/10.1162/evco.1995.3.2.199
 
 > Genetic programming is a powerful method for automatically generating computer programs via the process of natural selection (Koza, 1992). However, in its standard form, there is no way to restrict the programs it generates to those where the functions operate on appropriate data types. In the case when the programs manipulate multiple data types and contain functions designed to operate on particular data types, this can lead to unnecessarily large search times and/or unnecessarily poor generalisation performance. Strongly typed genetic programming (STGP) is an enhanced version of genetic programming that enforces data-type constraints and whose use of generic functions and generic data types makes it more powerful than other approaches to type-constraint enforcement. After describing its operation, we illustrate its use on problems in two domains, matrix/vector manipulation and list manipulation, which require its generality. The examples are (1) the multidimensional least-squares regression problem, (2) the multidimensional Kalman filter, (3) the list manipulation function NTH, and (4) the list manipulation function MAPCAR.
+
+#### 15
+- **Discovery of Subroutines in Genetic Programming**[&rarr;](ftp://ftp.cs.rochester.edu/pub/u/rosca/gp/96.aigp2.dsgp.ps.gz)
+- *Justinian P. Rosca, Dana H. Ballard, 1996, Advances in genetic programming, volume 2, pages 177–201*
+- DOI: https://doi.org/10.7551/mitpress/1109.003.0014
+
+> A fundamental problem in learning from observation and interaction with an environment is defining a good representation, that is a representation which captures the underlying structure and functionality of the domain. This chapter discusses an extension of the genetic programming (GP) paradigm based on the idea that subroutines obtained from blocks of good representations act as building blocks and may enable a faster evolution of even better representations. This GP extension algorithm is called adaptive representation through learning (ARL). It has built-in mechanisms for (1) creation of new subroutines through discovery and generalization of blocks of code; (2) deletion of subroutines. The set of evolved subroutines extracts common knowledge emerging during the evolutionary process and acquires the necessary structure for solving the problem. ARL was successfully tested on the problem of controlling an agent in a dynamic and non-deterministic environment. Results with the automatic discovery of subroutines show the potential to better scale up the GP technique to complex problems.
