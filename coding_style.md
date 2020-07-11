@@ -223,7 +223,7 @@ int func(int arg0, int arg1, int *param)
 ### General
 - [C++ Core Guidelines][2]
 - [C++ Coding Standards: 101 Rules, Guidelines, And Best Practices][1]
-- [JSF C++ Coding Style](http://www.stroustrup.com/JSF-AV-rules.pdf): a very interesting guide. It's more for embedded use, but it shows how things should be done to be clear and functional; anyway you don't have to take anything into account: it's a guide, not an order book.
+- [JSF C++ Coding Style](http://www.stroustrup.com/JSF-AV-rules.pdf): a very interesting guide. It's more for embedded use, but it shows how things should be done to be clear and functional; anyway you don't have to take anything into account: it's a guide, not an order book
 
 ### Design by contract
 - [Design by Contract](https://wiki.c2.com/?DesignByContract)
