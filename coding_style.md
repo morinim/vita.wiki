@@ -8,7 +8,7 @@ We try to follow the [C++ Core Guidelines][2] and the [C++ Coding Standards 101 
 
 * **indent style**: we prefer the [Allman style](http://en.wikipedia.org/wiki/Indent_style#Allman_style) ([aka](http://acronyms.thefreedictionary.com/aka) ANSI-style or BSD style)
     * two spaces indentation (if you don't want to over-work your thumbs hitting the space bar, by all means use the tab key, but please, set your editor to replace tabs with spaces)
-    * against [overall consensus](http://programmers.stackexchange.com/questions/16528/single-statement-if-block-braces-or-no) and [MISRA guidelines](http://www.misra-cpp.com/) braces are omitted for simple one-statement blocks: it's more succinct, more readable, more visually appealing and easier to type
+    * against [overall consensus](http://programmers.stackexchange.com/questions/16528/single-statement-if-block-braces-or-no) and [MISRA guidelines](http://www.misra-cpp.com/) braces are omitted for **simple** one-statement blocks: it's more succinct, more readable, more visually appealing and easier to type
 
 * **raw pointers**: every object passed as a raw pointer is assumed to be owned by the caller, so that its lifetime is handled by the caller. Viewed another way: ownership transferring APIs are relatively rare compared to pointer-passing APIs, so the default is "no ownership transfer"
 
