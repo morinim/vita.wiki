@@ -83,7 +83,7 @@ Sample header:
  *  \file
  *  \remark This file is part of VITA.
  *
- *  \copyright Copyright (C) 201x-20xx EOS.
+ *  \copyright Copyright (C) 20xx-20xx EOS.
  *
  *  \license
  *  This Source Code Form is subject to the terms of the Mozilla Public
