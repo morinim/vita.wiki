@@ -186,6 +186,7 @@ int A::do_stuff(B &b, int v)
 
   return v;
 }
+```
 
 ## Doxygen comments
 
