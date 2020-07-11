@@ -163,7 +163,7 @@ public:
   {
     /* ... */
 
-    Ensures(is_valid());
+    Ensures(is_valid());  // `do_stuff` could have modified some invariant of A
   }
 
   bool is_valid() const;
