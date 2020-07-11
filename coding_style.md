@@ -146,7 +146,7 @@ Classes should specify their [invariants](https://en.wikipedia.org/wiki/Class_in
 
 `is_valid()` is the function used to check the consistency of an object.
 
-A common pattern to implement invariants in classes is for the constructor of the class to throw an exception if the invariant is not satisfied.
+A common pattern to implement invariants in classes is for the constructor of the class / non const method to ensure the invariant is preserved:
 
 ```C++
 class A
@@ -159,23 +159,30 @@ public:
     Ensures(is_valid());
   };
 
+  int do_stuff(/* ... */)
+  {
+    /* ... */
+
+    Ensures(is_valid());
+  }
+
   bool is_valid() const;
 };
 ```
 
-Since methods preserve the invariants, they can assume the validity of the invariant and need not explicitly check for it.
+Since methods preserve the invariants, functions can assume the validity of the invariant and need not explicitly check for it:
 
 ```C++
-int A::method(B &b, int v)
+int A::do_stuff(B &b, int v)
 {
-  Expects(b.debug());  // REMOVE. Redundant check
-  Expects(v > 0);      // REQUIRED
+  Expects(b.is_valid());  // REMOVE. Redundant check
+  Expects(v > 0);         // REQUIRED
 
   // ...embarrassing code...
 
-  Ensures(b.debug());   // REMOVE. Redundant check
-  Ensures(v > 0);       // REQUIRED
-  Ensures(is_valid());  // REQUIRED. The method could have modified some invariant of A
+  Ensures(b.is_valid());  // REMOVE. Redundant check
+  Ensures(v > 0);         // REQUIRED
+  Ensures(is_valid());    // REQUIRED. `do_stuff` could have modified some invariant of A
 
   return v;
 }
@@ -211,9 +218,15 @@ int func(int arg0, int arg1, int *param)
 ```
 
 ## References
-  * [C++ Core Guidelines][2]
-  * [C++ Coding Standards: 101 Rules, Guidelines, And Best Practices][1]
-  * [JSF C++ Coding Style](http://www.stroustrup.com/JSF-AV-rules.pdf): a very interesting guide. It's more for embedded use, but it shows how things should be done to be clear and functional; anyway you don't have to take anything into account: it's a guide, not an order book.
+
+### General
+- [C++ Core Guidelines][2]
+- [C++ Coding Standards: 101 Rules, Guidelines, And Best Practices][1]
+- [JSF C++ Coding Style](http://www.stroustrup.com/JSF-AV-rules.pdf): a very interesting guide. It's more for embedded use, but it shows how things should be done to be clear and functional; anyway you don't have to take anything into account: it's a guide, not an order book.
+
+### Design by contract
+- [https://wiki.c2.com/?DesignByContract](Design by Contract)
+- [http://www.eventhelix.com/RealtimeMantra/Object_Oriented/design_by_contract.htm](Design by Contract Programming in C++)
 
 ---
 
