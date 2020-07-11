@@ -140,6 +140,46 @@ namespace vita
 
 Note the final include directive (the `.tcc` file contains the implementation of templates declared in a header).
 
+## Checking class invariants
+
+Classes should specify their [invariants](https://en.wikipedia.org/wiki/Class_invariant): what is true before and after executing any public method.
+
+`is_valid()` is the function used to check the consistency of an object.
+
+A common pattern to implement invariants in classes is for the constructor of the class to throw an exception if the invariant is not satisfied.
+
+```C++
+class A
+{
+public:
+  A(/* arguments */)
+  {
+    // ...build the object...
+
+    Ensures(is_valid());
+  };
+
+  bool is_valid() const;
+};
+```
+
+Since methods preserve the invariants, they can assume the validity of the invariant and need not explicitly check for it.
+
+```C++
+int A::method(B &b, int v)
+{
+  Expects(b.debug());  // REMOVE. Redundant check
+  Expects(v > 0);      // REQUIRED
+
+  // ...embarrassing code...
+
+  Ensures(b.debug());   // REMOVE. Redundant check
+  Ensures(v > 0);       // REQUIRED
+  Ensures(is_valid());  // REQUIRED. The method could have modified some invariant of A
+
+  return v;
+}
+
 ## Doxygen comments
 
 * Prefer comment blocks starting with an additional slash (`///`). A `/** ... */` comment block doesn't nest, which is quite annoying when for testing purpose you wish to comment out a whole block of code (it isn't a issue for boilerplate).
