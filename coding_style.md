@@ -143,7 +143,7 @@ Note the final include directive (the `.tcc` file contains the implementation of
 ## Doxygen comments
 
 * Prefer comment blocks starting with an additional slash (`///`). A `/** ... */` comment block doesn't nest, which is quite annoying when for testing purpose you wish to comment out a whole block of code (it isn't a issue for boilerplate).
-* Use [Markdown-formatted comment block](http://www.stack.nl/~dimitri/doxygen/manual/markdown.html).
+* Use [Markdown-formatted comment block](https://www.doxygen.nl/manual/markdown.html).
 * The first sentence of each comment should be a summary sentence, containing a concise but complete description of the item (member, class, interface or package description).
 * Use 3rd person (descriptive: "gets the label") not 2nd person (prescriptive / imperative: "get the label").
 * Avoid `\author`, `\date` and `\version` tag (they're handled by the revision control system).
