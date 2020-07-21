@@ -61,6 +61,10 @@ This is the way we build and test the framework.
    ```
 6. Make what you need (e.g. `make forex` or `make sr`).
 
+## Visual Studio 2019 (or newer) and CMake
+
+Visual Studio doesn't require special tricks. See the general instructions for [setting up the build](https://github.com/morinim/vita#setting-up-the-build).
+
 [1]: https://nuwen.net/mingw.html
 [2]: https://cmake.org/download/
 [3]: https://msdn.microsoft.com/commandline/wsl/install_guide
