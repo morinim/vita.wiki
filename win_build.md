@@ -6,7 +6,7 @@ There're many possibilities:
 
 - [MinGW + CMake](#mingw-and-cmake)
 - [Windows Subsystem for Linux](#windows-subsystem-for-linux)
-- Visual Studio + CMake
+- [Visual Studio + CMake]()
 
 ## MinGW and CMake
 
