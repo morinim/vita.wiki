@@ -123,6 +123,12 @@ and now save the file with its new buffer coding system:
 C-x C-s
 ```
 
+### Code completion via Irony-Server
+
+- To generate the required `compile_commands.json` file use `cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=ON --build src/`
+- After CLang / Irony-package upgrades re-run `M-x irony-install-server RET`
+- Insights: http://cachestocaches.com/2015/8/c-completion-emacs/ and https://github.com/CachesToCaches/emacs_cpp_completion
+
 ## Other areas
 
 ### How to use static analysis tools
@@ -150,17 +156,13 @@ Note that we follow just a few of Google's recommendations.
 It's generally best to do an *out of source* build. From the `vita/src` directory:
 
 ```Shell
-$ mkdir release
-$ cd release
-$ cmake -DCMAKE_BUILD_TYPE=Release ..
-$ make
+$ cmake -DCMAKE_BUILD_TYPE=Release -B build/ src/
+$ cmake --build build/
 ```
 
 and for Debug:
 
 ```Shell
-$ mkdir debug
-$ cd debug
-$ cmake -DCMAKE_BUILD_TYPE=Debug ..
-$ make
+$ cmake -DCMAKE_BUILD_TYPE=Debug -B build/ src/
+$ cmake --build build/
 ```
