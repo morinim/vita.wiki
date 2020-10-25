@@ -30,7 +30,7 @@
 
 ## Source
 
-* Completely ISO C++14 compliant.
+* Completely ISO C++17 compliant.
 * Structured object oriented architecture.
 * Strict const-correctness.
 * Limited use of 3rd party libraries.
