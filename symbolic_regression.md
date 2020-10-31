@@ -144,7 +144,7 @@ Run 0.     0 (  1%): fitness (-55.793)
 Run 0.     0 (  2%): fitness (-15.4303)
 Run 0.     0 ( 95%): fitness (-8.39641e-06)
 Run 0.     9 (  2%): fitness (-8.39641e-06)
-[INFO] Elapsed time: 0.074s          
+[INFO] Elapsed time: 0.074s
 [INFO] Training fitness: (-8.39641e-06)
 
 CANDIDATE SOLUTION
