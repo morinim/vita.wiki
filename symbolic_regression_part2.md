@@ -113,7 +113,7 @@ const double f(vita::has_value(ret) ? std::get<vita::D_DOUBLE>(ret)
 
 `std::get<vita::D_DOUBLE>(ret)` extracts the real number from the variant.
 
-The user **must** check the value (`vita::has_value(ret)`): it's required since the evolution process generates many *nefarious* individuals that could blow up for specific input values.
+The user **must** check the variant is not empty (`vita::has_value(ret)`): it's required since the evolution process generates many *nefarious* individuals that could blow up for specific input values.
 
 ```C++
 const double model_output(b * f);
