@@ -2,11 +2,9 @@
 
 ![https://xkcd.com/1725/](https://imgs.xkcd.com/comics/linear_regression.png)
 
-[Symbolic regression][sr] is a type of regression analysis that searches the space of mathematical expressions to find the model that *best fits* a given dataset.
+Oh yeah, that is great but my problem needs a particular evaluator / requires a unique data access technique / has a peculiar way of doing things.
 
-Oh yeah, this is great but my problem needs a particular evaluator / requires a unique data access technique / has a peculiar way of doing things.
-
-No problem at all, just customize the evaluator!
+No problem at all, you can customize the evaluator!
 
 # Toy problem
 
