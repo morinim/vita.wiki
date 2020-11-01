@@ -121,15 +121,15 @@ const double model_output(b * f);
 const double delta(std::fabs(a - model_output));
 ```
 
-`delta` a measure of the error based on the absolute value. Different norms may give better results (problem dependent).
+`delta` is a measure of the error based on the absolute value. Different norms may give better results (problem dependent).
 
 ```C++
 return {-delta};
 ```
 
-
-
 *(for your ease the above code is in the [examples/symbolic_regression03.cc][source03] file)*
+
+TO BE FINISHED
 
 
 [01]: img/symbolic_regression01.png "Guess the function"
