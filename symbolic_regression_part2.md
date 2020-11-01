@@ -92,7 +92,7 @@ public:
 };
 ```
 
-`candidate_solution` is just an alias for `i_mep`; `i_mep` (Multi Expression Programming) is a kind of (linear) representation for Genetic Programming individuals.
+`candidate_solution` is just an alias for `i_mep`; `i_mep` ([Multi Expression Programming][mep]) is a kind of (linear) representation for Genetic Programming individuals.
 
 A line by line description of the evaluation process follows:
 
@@ -133,6 +133,7 @@ return {-delta};
 
 
 [01]: img/symbolic_regression01.png "Guess the function"
+[mep]: https://github.com/morinim/vita/wiki/bibliography#1
 [stdvariant]: https://en.cppreference.com/w/cpp/utility/variant
 [source03]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression03.cc
 [value_t]: https://github.com/morinim/vita/blob/master/src/kernel/value.h
