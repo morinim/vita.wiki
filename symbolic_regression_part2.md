@@ -102,7 +102,7 @@ const auto ret(vita::run(x));
 
 Simply gets and stores the output of the candidate_solution.
 
-`ret` is a [`std::variant`][stdvariant] (see [`value_t`][value_t] for further details).
+`ret` is a [`std::variant`][stdvariant] (see [`vita::value_t`][value_t] for further details).
 
 Variants allow efficent manipulation of different data types: here we are working with real numbers but Vita also supports integers and strings.
 
@@ -111,7 +111,7 @@ const double f(vita::has_value(ret) ? std::get<vita::D_DOUBLE>(ret)
                                     : 0.0);
 ```
 
-`std::get<vita::D_DOUBLE>(ret)` extracts the real number from the variant but extraction is not enough.
+`std::get<vita::D_DOUBLE>(ret)` extracts the real number from the variant.
 
 The user **must** check the value (`vita::has_value(ret)`): it's required since the evolution process generates many *nefarious* individuals that could blow up for specific input values.
 
