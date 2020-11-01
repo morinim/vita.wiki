@@ -102,7 +102,7 @@ const auto ret(vita::run(x));
 
 Simply gets and stores the output of the candidate_solution.
 
-`ret` is a [`std::variant`][variant] (see [`value_t`][value_t] for further details).
+`ret` is a [`std::variant`][stdvariant] (see [`value_t`][value_t] for further details).
 
 Variants allow efficent manipulation of different data types: here we are working with real numbers but Vita also supports integers and strings.
 
