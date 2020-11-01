@@ -23,7 +23,7 @@ const double b = vita::random::between(-10.0, 10.0);
 
 `c` is somewhat different: it's a **terminal**. Terminal and function sets are the alphabet of the function to be found (`f`). The terminal set consists of the variables and the constants of the *to-be-evolved-program*.
 
-For our problem `c` is the only terminal required (in general we also add some numbers).
+For our problem `c` is the only terminal required (in general we also add some numbers):
 
 ```C++
 class c : public vita::terminal
@@ -39,7 +39,7 @@ public:
 };
 ```
 
-The constructor gets the name of the terminal (used for displaying purpose).
+The constructor (`c() : vita::terminal("c") {}`) gets the name of the terminal (used for displaying purpose).
 
 The `eval` function returns a fixed random value.
 
