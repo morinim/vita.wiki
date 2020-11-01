@@ -92,7 +92,7 @@ public:
 };
 ```
 
-`candidate_solution` is just an alias for `i_mep`; `i_mep` ([Multi Expression Programming][mep]) is a kind of (linear) representation for Genetic Programming individuals.
+`candidate_solution` is just an alias for `i_mep`; `i_mep` ([Multi Expression Programming][mep]) is a kind of linear representation used for Genetic Programming.
 
 A line by line description of the evaluation process follows:
 
