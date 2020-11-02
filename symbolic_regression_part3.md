@@ -96,13 +96,9 @@ double delta(std::inner_product(phi.begin(), phi.end(), model.begin(), 0.0,
                                 }));
 ```
 
+As before `delta` is a measure of the error based on the absolute value. Mathematically:
 
-
-```C++
-const double delta(std::fabs(a - model_output));
-```
-
-`delta` is a measure of the error based on the absolute value. Different norms may give better results (problem dependent).
+![delta][equation03]
 
 ```C++
 return {-delta};
@@ -143,5 +139,6 @@ The search object (`s`) is instructed to use our evaluator (`s.training_evaluato
 
 [equation01]: img/symbolic_regression03.svg "\begin{bmatrix}a_1 \\ a_2 \\ \vdots \\ a_n\end{bmatrix}=\begin{bmatrix}b_{11} & b_{12} & \cdots & b_{1n} \\ b_{21} & b_{22} & \cdots & b_{2n} \\ \vdots & \vdots & \vdots & \vdots \\ b_{n1} & b_{n2} & \cdots & b_{nn} \end{bmatrix} \cdot \begin{bmatrix}f_1(c) \\ f_2(c) \\ \vdots \\ f_n(c) \end{bmatrix}"
 [equation02]: img/symbolic_regression04.svg "model[i] = \sum^{N}_{j=0} b_{ij} \cdot f_j(c)"
+[equation03]: img/symbolic_regression05.svg "delta = \sum^{N}_{i=0} \left\lvert a_i - model[i] \right\rvert"
 [source04]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression04.cc
 [team]: https://github.com/morinim/vita/blob/master/src/kernel/team.h
