@@ -26,53 +26,71 @@ Once again the the evaluator needs various remarks:
 ```C++
 using candidate_solution = vita::team<vita::i_mep>;
 
-// Given an individual (i.e. a candidate solution of the problem), returns an
-// score measuring how good it is.
 class my_evaluator : public vita::evaluator<candidate_solution>
 {
 public:
   vita::fitness_t operator()(const candidate_solution &x) override
   {
-    const auto ret(vita::run(x));
+    std::vector<double> f(DIM);
+    std::transform(x.begin(), x.end(), f.begin(),
+                   [](const auto &prg)
+                   {
+                     const auto ret(vita::run(prg));
 
-    const double f(vita::has_value(ret) ? std::get<vita::D_DOUBLE>(ret)
-                                        : 0.0);
+                     return vita::has_value(ret) ? std::get<vita::D_DOUBLE>(ret)
+                                                 : 0.0;
+                   });
 
-    const double model_output(b * f);
+    std::vector<double> model(DIM, 0.0);
+    for (unsigned i(0); i < DIM; ++i)
+      for (unsigned j(0); j < DIM; ++j)
+        model[i] += b(i, j) * f[j];
 
-    const double delta(std::fabs(a - model_output));
+    double delta(std::inner_product(phi.begin(), phi.end(), model.begin(), 0.0,
+                                    std::plus<>(),
+                                    [](auto v1, auto v2)
+                                    {
+                                      return std::fabs(v1 - v2);
+                                    }));
 
     return {-delta};
   }
 };
 ```
 
-`candidate_solution` is just an alias for `i_mep`; `i_mep` ([Multi Expression Programming][mep]) is a kind of linear representation used for Genetic Programming.
+The `candidate_solution` is a [team][team] of individuals/programs. The members of a team undergo a coevolutionary process because they are always selected, evaluated and varied simultaneously.
 
 A line by line description of the evaluation process follows:
 
 ```C++
-const auto ret(vita::run(x));
+std::vector<double> f(DIM);
+std::transform(x.begin(), x.end(), f.begin(),
+               [](const auto &prg)
+               {
+                 const auto ret(vita::run(prg));
+
+                 return vita::has_value(ret) ? std::get<vita::D_DOUBLE>(ret)
+                                             : 0.0;
+               });
 ```
 
-Simply gets and stores the output of the candidate_solution.
-
-`ret` is a [`std::variant`][stdvariant] (see [`vita::value_t`][value_t] for further details).
-
-Variants allow efficent manipulation of different data types: here we are working with real numbers but Vita also supports integers and strings.
+This time `f` is a vector where we store the results of the components of the team/candidate_solution.
 
 ```C++
-const double f(vita::has_value(ret) ? std::get<vita::D_DOUBLE>(ret)
-                                    : 0.0);
+std::vector<double> model(DIM, 0.0);
+for (unsigned i(0); i < DIM; ++i)
+  for (unsigned j(0); j < DIM; ++j)
+    model[i] += b(i, j) * f[j];
+
+double delta(std::inner_product(phi.begin(), phi.end(), model.begin(), 0.0,
+                                std::plus<>(),
+                                [](auto v1, auto v2)
+                                {
+                                  return std::fabs(v1 - v2);
+                                }));
 ```
 
-`std::get<vita::D_DOUBLE>(ret)` extracts the real number from the variant.
-
-The user **must** check the variant is not empty (`vita::has_value(ret)`): it's required since the evolution process generates many *nefarious* individuals that could blow up for specific input values.
-
-```C++
-const double model_output(b * f);
-
+The prediction of the
 const double delta(std::fabs(a - model_output));
 ```
 
