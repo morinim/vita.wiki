@@ -154,7 +154,7 @@ int main()
 }
 ```
 
-The search object (`s`) is instructed to use our evaluator (`my_evaluator`) before being launched (`s.run()`).
+The search object (`s`) is instructed to use our evaluator (`s.training_evaluator<my_evaluator>()`) before being launched (`s.run()`).
 
 *(for your ease all the code is in the [examples/symbolic_regression03.cc][source03] file)*
 
