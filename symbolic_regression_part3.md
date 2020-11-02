@@ -8,83 +8,25 @@ Yes, it can. You can use a team.
 
 ![Not so toy problem][equation]
 
-Given `A`, `B` and `c` find a function `f` such that `a = b * f(c)`.
-
-```
-⎡a₁⎤
-⎢a₂⎥
-⎢⋮ |
-⎢aₙ⎥
-⎢  
-⎣
-a1a2⋮an⎦⎥⎥=⎡⎣⎢⎢⎢⎢b11b21⋮bn1b12b22⋮bn2⋯⋯⋮⋯b1nb2n⋮bnn⎤⎦⎥⎥⎥⎥⋅⎡⎣⎢⎢⎢⎢⎢f1(c)f2(c)⋮fn(c)⎤⎦⎥⎥⎥⎥⎥
-| a_1 |   | b_11 b_12 ... b_1n | | f1(c) |
-| a_2 |   | b_21 b_22 ... b_2n | | f2(c) |
-| ... | = |  .    .    .   .   | |  .    |
-| ... |   |  .    .    .   .   | |  .    |
-| a_n |   | b_n1 b_n2 ... b_nn | | fn(c) |
-```
-
-Probably this is not of immediate interest, yet is useful illustrate a trait that may be shared by other, more complicated, problems and as a way to explain a more general problem solving techniques.
+This is similar to the previous problem but requires the evolution of multiple candidate solutions at the same time.
 
 # Setting up code
 
 ```C++
-const double a = vita::random::between(-10.0, 10.0);
-const double b = vita::random::between(-10.0, 10.0);
+const auto a = get_vector();  // DIM-dimensional vector
+const auto b = get_matrix();  // DIMxDIM matrix
 ```
 
-`a` and `b` get two fixed, random values.
+This time `a` and `b` aren't scalar. We use two support functions to generate a random vector and a random matrix of the appropriate dimensions.
 
-`c` is somewhat different: it's a **terminal**. Terminal and function sets are the alphabet of the function to be found (`f`). The terminal set consists of the variables and the constants of the *to-be-evolved-program*.
-
-For our problem `c` is the only terminal required (in general we also add some numbers):
-
-```C++
-class c : public vita::terminal
-{
-public:
-  c() : vita::terminal("c") {}
-
-  vita::value_t eval(vita::core_interpreter *) const override
-  {
-    static const double val(vita::random::between(-10.0, 10.0));
-    return val;
-  }
-};
-```
-
-The constructor (`c() : vita::terminal("c") {}`) gets the name of the terminal (used for displaying purpose).
-
-The `eval` function returns a fixed random value.
+`c` doesn't change
 
 ---
 
-```C++
-int main()
-{
-  vita::problem prob;
-
-  // SETTING UP SYMBOLS
-  prob.sset.insert<c>();
-  prob.insert<vita::real::add>();
-  prob.insert<vita::real::sub>();
-  prob.insert<vita::real::mul>();
-
-  // ...
-}
-```
-
-Note how the base `problem` class is used instead of the derived `src_problem`. `src_problem` has a lot of ready-to-be-used functionalities (dataframes for training and validation, evaluator functions for scoring the goodness of a candidate solution...) but `problem` is more flexible and adaptable different tasks (not only symbolic regression).
-
-Besides the terminal `c` we use the functions `add`, `sub`, `mul` as building blocks.
-
----
-
-Now what is missing is the evaluator (aka fitness function):
+Once again the the evaluator requires various remarks:
 
 ```C++
-using candidate_solution = vita::i_mep;
+using candidate_solution = vita::team<vita::i_mep>;
 
 // Given an individual (i.e. a candidate solution of the problem), returns an
 // score measuring how good it is.
