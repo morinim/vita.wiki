@@ -1,7 +1,5 @@
 # Symbolic regression - Custom evaluator
 
-![https://xkcd.com/1725/](https://imgs.xkcd.com/comics/linear_regression.png)
-
 Oh yeah, that is great but my problem needs a particular evaluator / requires a unique data access technique / has a peculiar way of doing things.
 
 No problem at all, you can customize the evaluator!
@@ -65,6 +63,8 @@ Note how the base `problem` class is used instead of the derived `src_problem`. 
 Besides the terminal `c` we use the functions `add`, `sub`, `mul` as building blocks.
 
 ---
+
+![https://xkcd.com/534/](https://imgs.xkcd.com/comics/genetic_algorithms.png)
 
 Now what is missing is the evaluation function:
 
@@ -144,7 +144,7 @@ int main()
   // ...
 
   // AD HOC EVALUATOR
-  vita::search<candidate_solution, vita::std_es> s(prob);
+  vita::search<candidate_solution> s(prob);
   s.training_evaluator<my_evaluator>();
 
   // SEARCHING
