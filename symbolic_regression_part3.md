@@ -13,8 +13,8 @@ This is similar to the previous problem but requires the evolution of multiple c
 # Setting up code
 
 ```C++
-const auto a = get_vector();  // DIM-dimensional vector
-const auto b = get_matrix();  // DIMxDIM matrix
+const auto a = get_vector();  // N-dimensional vector
+const auto b = get_matrix();  // NxN matrix
 ```
 
 This time `a` and `b` aren't scalar. We use two support functions to generate a random vector and a random matrix of the appropriate dimensions.
@@ -31,7 +31,7 @@ class my_evaluator : public vita::evaluator<candidate_solution>
 public:
   vita::fitness_t operator()(const candidate_solution &x) override
   {
-    std::vector<double> f(DIM);
+    std::vector<double> f(N);
     std::transform(x.begin(), x.end(), f.begin(),
                    [](const auto &prg)
                    {
@@ -41,9 +41,9 @@ public:
                                                  : 0.0;
                    });
 
-    std::vector<double> model(DIM, 0.0);
-    for (unsigned i(0); i < DIM; ++i)
-      for (unsigned j(0); j < DIM; ++j)
+    std::vector<double> model(N, 0.0);
+    for (unsigned i(0); i < N; ++i)
+      for (unsigned j(0); j < N; ++j)
         model[i] += b(i, j) * f[j];
 
     double delta(std::inner_product(phi.begin(), phi.end(), model.begin(), 0.0,
@@ -63,7 +63,7 @@ The `candidate_solution` is a [team][team] of individuals/programs. The members 
 A line by line description of the evaluation process follows:
 
 ```C++
-std::vector<double> f(DIM);
+std::vector<double> f(N);
 std::transform(x.begin(), x.end(), f.begin(),
                [](const auto &prg)
                {
@@ -77,9 +77,9 @@ std::transform(x.begin(), x.end(), f.begin(),
 This time `f` is a vector where we store the results of the components of the team/candidate_solution.
 
 ```C++
-std::vector<double> model(DIM, 0.0);
-for (unsigned i(0); i < DIM; ++i)
-  for (unsigned j(0); j < DIM; ++j)
+std::vector<double> model(N, 0.0);
+for (unsigned i(0); i < N; ++i)
+  for (unsigned j(0); j < N; ++j)
     model[i] += b(i, j) * f[j];
 
 double delta(std::inner_product(phi.begin(), phi.end(), model.begin(), 0.0,
