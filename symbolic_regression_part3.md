@@ -19,11 +19,9 @@ const auto b = get_matrix();  // DIMxDIM matrix
 
 This time `a` and `b` aren't scalar. We use two support functions to generate a random vector and a random matrix of the appropriate dimensions.
 
-`c` doesn't change
-
 ---
 
-Once again the the evaluator requires various remarks:
+Once again the the evaluator needs various remarks:
 
 ```C++
 using candidate_solution = vita::team<vita::i_mep>;
