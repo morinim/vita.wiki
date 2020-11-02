@@ -132,8 +132,6 @@ The last instruction can be confusing, so let's see some details:
 - `-delta` instead of `delta`. Vita uses **standardized fitness** not **raw fitness** (greater is better). See the comments in [`fitness.h`][fitness];
 - `{-delta}` instead of `-delta`. Fitness is a **vector type**. Here it's just a one dimension vector; in general it could have more dimensions (side note, by default evolution uses a lexicographic comparison for fitness).
 
-*(for your ease the above code is in the [examples/symbolic_regression03.cc][source03] file)*
-
 ---
 
 Now all that remains is to put the pieces together:
@@ -156,6 +154,8 @@ int main()
 }
 
 The search object (`s`) is instructed to use our evaluator (`my_evaluator`) before being launched (`s.run()`).
+
+*(for your ease all the code is in the [examples/symbolic_regression03.cc][source03] file)*
 
 [01]: img/symbolic_regression01.png "Guess the function"
 [fitness]: https://github.com/morinim/vita/blob/master/src/kernel/fitness.h
