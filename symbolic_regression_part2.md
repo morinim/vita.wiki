@@ -64,8 +64,6 @@ Besides the terminal `c` we use the functions `add`, `sub`, `mul` as building bl
 
 ---
 
-![https://xkcd.com/534/](https://imgs.xkcd.com/comics/genetic_algorithms.png)
-
 Now what is missing is the evaluation function:
 
 ```C++
