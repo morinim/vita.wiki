@@ -127,12 +127,38 @@ const double delta(std::fabs(a - model_output));
 return {-delta};
 ```
 
+The last instruction can be confusing, so let's see some details:
+
+- `-delta` instead of `delta`. Vita uses **standardized fitness** not **raw fitness** (greater is better). See the comments in [`fitness.h`][fitness];
+- `{-delta}` instead of `-delta`. Fitness is a **vector type**. Here it's just a one dimension vector; in general it could have more dimensions (side note, by default evolution uses a lexicographic comparison for fitness).
+
 *(for your ease the above code is in the [examples/symbolic_regression03.cc][source03] file)*
 
-TO BE FINISHED
+---
 
+Now all that remains is to put the pieces together:
+
+```C++
+int main()
+{
+  // ...
+
+  // AD HOC EVALUATOR
+  vita::search<candidate_solution, vita::std_es> s(prob);
+  s.training_evaluator<my_evaluator>();
+
+  // SEARCHING
+  const auto result(s.run());
+
+  std::cout << "\nCANDIDATE SOLUTION\n"
+            << vita::out::c_language << result.best.solution
+            << "\n\nFITNESS\n" << result.best.score.fitness << '\n';
+}
+
+The search object (`s`) is instructed to use our evaluator (`my_evaluator`) before being launched (`s.run()`).
 
 [01]: img/symbolic_regression01.png "Guess the function"
+[fitness]: https://github.com/morinim/vita/blob/master/src/kernel/fitness.h
 [mep]: https://github.com/morinim/vita/wiki/bibliography#1
 [stdvariant]: https://en.cppreference.com/w/cpp/utility/variant
 [source03]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression03.cc
