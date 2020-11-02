@@ -6,7 +6,7 @@ Yes, it can. You can use a team.
 
 # (Not so) toy problem
 
-![Not so toy problem][equation]
+![Not so toy problem][equation01]
 
 This is similar to the previous problem but requires the evolution of multiple candidate solutions at the same time.
 
@@ -74,14 +74,20 @@ std::transform(x.begin(), x.end(), f.begin(),
                });
 ```
 
-This time `f` is a vector where we store the results of the components of the team/candidate_solution.
+This time `f` is a vector (where we store the results of the components of the team/candidate_solution).
 
 ```C++
 std::vector<double> model(N, 0.0);
 for (unsigned i(0); i < N; ++i)
   for (unsigned j(0); j < N; ++j)
     model[i] += b(i, j) * f[j];
+```
 
+Mathematically this is equivalent to:
+
+![Model i][equation02]
+
+```C++
 double delta(std::inner_product(phi.begin(), phi.end(), model.begin(), 0.0,
                                 std::plus<>(),
                                 [](auto v1, auto v2)
@@ -90,7 +96,9 @@ double delta(std::inner_product(phi.begin(), phi.end(), model.begin(), 0.0,
                                 }));
 ```
 
-The prediction of the
+
+
+```C++
 const double delta(std::fabs(a - model_output));
 ```
 
@@ -133,7 +141,7 @@ The search object (`s`) is instructed to use our evaluator (`s.training_evaluato
 
 *(for your ease all the code is in the [examples/symbolic_regression04.cc][source04] file)*
 
-[equation01]: img/symbolic_regression03.svg "$\begin{bmatrix}a_1 \\ a_2 \\ \vdots \\ a_n\end{bmatrix}=\begin{bmatrix}b_{11} & b_{12} & \cdots & b_{1n} \\ b_{21} & b_{22} & \cdots & b_{2n} \\ \vdots & \vdots & \vdots & \vdots \\ b_{n1} & b_{n2} & \cdots & b_{nn} \end{bmatrix} \cdot \begin{bmatrix}f_1(c) \\ f_2(c) \\ \vdots \\ f_n(c) \end{bmatrix} $"
+[equation01]: img/symbolic_regression03.svg "\begin{bmatrix}a_1 \\ a_2 \\ \vdots \\ a_n\end{bmatrix}=\begin{bmatrix}b_{11} & b_{12} & \cdots & b_{1n} \\ b_{21} & b_{22} & \cdots & b_{2n} \\ \vdots & \vdots & \vdots & \vdots \\ b_{n1} & b_{n2} & \cdots & b_{nn} \end{bmatrix} \cdot \begin{bmatrix}f_1(c) \\ f_2(c) \\ \vdots \\ f_n(c) \end{bmatrix}"
 [equation02]: img/symbolic_regression04.svg "model[i] = \sum^{N}_{j=0} b_{ij} \cdot f_j(c)"
 [source04]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression04.cc
 [team]: https://github.com/morinim/vita/blob/master/src/kernel/team.h
