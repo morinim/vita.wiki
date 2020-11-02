@@ -100,40 +100,16 @@ As before `delta` is a measure of the error based on the absolute value. Mathema
 
 ![delta][equation03]
 
-```C++
-return {-delta};
-```
-
-The last instruction can be confusing, so let's see some details:
-
-- `-delta` instead of `delta`. Vita uses **standardized fitness** not **raw fitness** (greater is better). See the comments in [`fitness.h`][fitness];
-- `{-delta}` instead of `-delta`. Fitness is a **vector type**. Here it's just a one dimension vector; in general it could have more dimensions (side note, by default evolution uses a lexicographic comparison for fitness).
-
-![https://xkcd.com/534/](https://imgs.xkcd.com/comics/genetic_algorithms.png)
-
 ---
 
-All that remains is to put the pieces together:
+Only one line of the `main()` function varies:
+
 
 ```C++
-int main()
-{
-  // ...
-
-  // AD HOC EVALUATOR
-  vita::search<candidate_solution> s(prob);
-  s.training_evaluator<my_evaluator>();
-
-  // SEARCHING
-  const auto result(s.run());
-
-  std::cout << "\nCANDIDATE SOLUTION\n"
-            << vita::out::c_language << result.best.solution
-            << "\n\nFITNESS\n" << result.best.score.fitness << '\n';
-}
+prob.env.team.individuals = N;
 ```
 
-The search object (`s`) is instructed to use our evaluator (`s.training_evaluator<my_evaluator>()`) before being launched (`s.run()`).
+to inform the search engine of the team size.
 
 *(for your ease all the code is in the [examples/symbolic_regression04.cc][source04] file)*
 
