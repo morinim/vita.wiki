@@ -64,7 +64,7 @@ Besides the terminal `c` we use the functions `add`, `sub`, `mul` as building bl
 
 ---
 
-Now what is missing is the evaluation function:
+Now what is missing is the evaluator (aka fitness function):
 
 ```C++
 using candidate_solution = vita::i_mep;
@@ -134,7 +134,7 @@ The last instruction can be confusing, so let's see some details:
 
 ---
 
-Now all that remains is to put the pieces together:
+All that remains is to put the pieces together:
 
 ```C++
 int main()
