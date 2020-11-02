@@ -159,12 +159,17 @@ Graphically this is what happen to the population:
 
 (if you're curious about the animation take a look at [examples/symbolic_regression02.cc][source02] and [examples/symbolic_regression02.py][pyplot02])
 
+---
+
+### [GO ON ON TO PART 2][part2]
+
 [01]: img/symbolic_regression01.png "Guess the function"
 [02]: img/symbolic_regression02.gif "Population evolution"
 [format]: dataset_format
 [individual]: https://github.com/morinim/vita/blob/master/src/kernel/individual.h
 [koza]: https://en.wikipedia.org/wiki/John_Koza
 [manipulators]: https://en.cppreference.com/w/cpp/io/manip
+[part2]: symbolic_regression_part2
 [primitive]: https://github.com/morinim/vita/blob/master/src/kernel/src/primitive/real.h
 [pyplot02]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression02.py
 [source]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression.cc
