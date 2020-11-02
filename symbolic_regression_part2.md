@@ -102,7 +102,7 @@ Simply gets and stores the output of the candidate_solution.
 
 `ret` is a [`std::variant`][stdvariant] (see [`vita::value_t`][value_t] for further details).
 
-Variants allow efficent manipulation of different data types: here we are working with real numbers but Vita also supports integers and strings.
+Variants allow efficient manipulation of different data types: here we are working with real numbers but Vita also supports integers and strings.
 
 ```C++
 const double f(vita::has_value(ret) ? std::get<vita::D_DOUBLE>(ret)
