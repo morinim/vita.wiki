@@ -83,9 +83,7 @@ for (unsigned i(0); i < N; ++i)
     model[i] += b(i, j) * f[j];
 ```
 
-Mathematically this is equivalent to:
-
-![Model i][equation02]
+Mathematically the code is equivalent to ![Model i][equation02]
 
 ```C++
 double delta(std::inner_product(phi.begin(), phi.end(), model.begin(), 0.0,
