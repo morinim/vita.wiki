@@ -2,7 +2,7 @@
 
 We look forward to your patches. Before we can accept them, you must sign a Contributor License Agreement. This a one-time requirement for this project. You can read more about Contribution License Agreements on [Wikipedia][wikipedia].
 
-However, you don't have to do this up-front. You can simply clone, fork and submit your pull-request as usual.
+However, you don't have to do this up-front. You can simply clone, fork and submit your pull-request as usual. We will be asking to sign CLA before merging pull requests.
 
 Signing the CLA might sound scary but it's actually very simple and can be done in a few minutes.
 
@@ -20,8 +20,6 @@ No. This is one of the reasons we require a CLA. No individual contributor can h
 People and companies can therefore use Vita, confident that they will not be asked to stop using pieces of the code at a later date.
 
 ## Can I submit patches without having signed the CLA?
-No. We will be asking all new contributors to sign before merging pull requests.
-
 Trivial patches like spelling fixes or missing words in the documentation won't require an agreement, since anybody could do those. However, almost anything will require a CLA.
 
 ## What about your CLA?
