@@ -1,6 +1,10 @@
 # Contributor License Agreement
 
-We look forward to your patches. Before we can accept them, you must sign a Contributor License Agreement (a copy of the one used by Microsoft for all contributions to their projects and jurisdiction changed from State of Washington to Italy).
+We look forward to your patches. Before we can accept them, you must sign a Contributor License Agreement. This a one-time requirement for this project. You can read more about Contribution License Agreements on [Wikipedia][wikipedia].
+
+However, you don't have to do this up-front. You can simply clone, fork and submit your pull-request as usual.
+
+Signing the CLA might sound scary but it's actually very simple and can be done in a few minutes.
 
 ## Why is a signed CLA required?
 The license agreement is a legal document in which you state you are entitled to contribute the code /documentation / translation and are willing to have it used in distributions and derivative works.
@@ -16,14 +20,18 @@ No. This is one of the reasons we require a CLA. No individual contributor can h
 People and companies can therefore use Vita, confident that they will not be asked to stop using pieces of the code at a later date.
 
 ## Can I submit patches without having signed the CLA?
-No. We will be asking all new contributors and patch submitters to sign before they submit anything substantial.
+No. We will be asking all new contributors to sign before merging pull requests.
 
 Trivial patches like spelling fixes or missing words in the documentation won't require an agreement, since anybody could do those. However, almost anything will require a CLA.
+
+## What about your CLA?
+
+It's a copy of the one used by Microsoft for all contributions to their projects. Jurisdiction has been changed from State of Washington to Italy.
 
 ## So where do I sign? What's next?
 
 1. Download a copy of the [Contributor License Agreement][cla].
-3. Sign the CLA in a PDF editor; or print, sign and scan it.
+3. Complete and sign the CLA in a PDF editor; or print, sign and scan it.
 4. Email the CLA to EOS at cla@eosdev.it
    
    If you wish to, you may also file the CLA in paper form sending it to:
@@ -36,3 +44,4 @@ Trivial patches like spelling fixes or missing words in the documentation won't 
       ```
 
 [cla]: doc/cla.pdf
+[wikipedia]: https://en.wikipedia.org/wiki/Contributor_License_Agreement
