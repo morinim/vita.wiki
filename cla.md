@@ -24,7 +24,7 @@ Trivial patches like spelling fixes or missing words in the documentation won't 
 
 1. Download a copy of the [Contributor License Agreement][cla].
 3. Sign the CLA in a PDF editor; or print, sign and scan it.
-4. Email the CLA to the EOS at cla@eosdev.it
+4. Email the CLA to EOS at cla@eosdev.it
    
    If you wish to, you may also file the CLA in paper form sending it to:
 
