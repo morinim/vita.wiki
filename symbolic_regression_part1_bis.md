@@ -21,7 +21,7 @@ std::istringstream training(R"(
 )");
 ```
 
-and add a function to the function set:
+and a function to the function set:
 
 ```C++
 prob.insert<vita::real::ln>();
