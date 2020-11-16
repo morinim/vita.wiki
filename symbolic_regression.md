@@ -169,7 +169,7 @@ Graphically this is what happen to the population:
 [individual]: https://github.com/morinim/vita/blob/master/src/kernel/individual.h
 [koza]: https://en.wikipedia.org/wiki/John_Koza
 [manipulators]: https://en.cppreference.com/w/cpp/io/manip
-[part1]: symbolic_regression_part1_bis.md"
+[part1bis]: symbolic_regression_part1_bis.md"
 [primitive]: https://github.com/morinim/vita/blob/master/src/kernel/src/primitive/real.h
 [pyplot02]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression02.py
 [source]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression.cc
