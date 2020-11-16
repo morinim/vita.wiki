@@ -4,7 +4,7 @@ Extension to multiple variables is straight-forward.
 
 For example consider the `f(x,y) = ln(x*x + y*y)` function:
 
-![][06]
+![ln(x·x + y·y)][06]
 
 We only need to add a column to the input data:
 
