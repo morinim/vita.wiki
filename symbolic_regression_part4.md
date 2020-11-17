@@ -116,7 +116,7 @@ public:
 };
 ```
 
-Writing `ERRF::operator()` isn't hard since we can extract the appropriate code from the previous example:
+Implementing `ERRF::operator()` isn't hard since the code from the previous example is already good:
 
 ```C++
 class error_functor
