@@ -20,7 +20,29 @@ Again this is similar to the previous problem (requiring the evolution of multip
 
 A painstaking extension of the [previous example][source04] is technically viable but we have a better option.
 
-We can model the training case with a simple structure:
+Instead of a `c` user-defined terminal, we can use the `vita::variable` terminal. Variables are convenient placeholders filled at the beginning of program/individual execution with user-provided values.
+
+In the `main()` function:
+
+```C++
+prob.sset.insert<c>();
+```
+
+has been replaced with:
+
+```C++
+prob.sset.insert<vita::variable>("x1", 0);
+prob.sset.insert<vita::variable>("x2", 1);
+prob.sset.insert<vita::variable>("x3", 2);
+```
+
+The constructor of a variables takes two parameters:
+1. the name of the variable (e.g. `"x1"`);
+2. an index used to retrieve the value of the variable at execution time (more about this point follows below).
+
+---
+
+A training case / example can be represented with a simple structure:
 
 ```C++
 struct example
@@ -38,19 +60,29 @@ struct example
 };
 ```
 
-Almost every iterable container could be used to store the training set, in the example we use a `std::vector`:
+`x` contains the value of the variables for a given example (`x[i]` is the value of the `i`-th variable).
+
+Real numbers are enough for the proposed problem (`ex_a`, `ex_b`, `ex_x` are a vectors of `double`s) but, in general, different types are required.
+
+Vita supports many use-cases adopting `vita::value_t` for storing / passing the value of variables. This however force a conversion from a vector of `double`s (`ex_x`) to a vector of `value_t`s (`x`).
+
+`std::copy` performs the conversion once and for all.
+
+The training set is a collection of examples:
 
 ```C++
 using training_set = std::vector<example>;
 ```
 
+Almost every iterable container could be used (e.g. `std::list` insted of `std::vector`).
+
 ---
 
 Now we can take advantage of the existing `sum_of_errors_evaluator` (see [`src/evaluator.h`][src_evaluator]) class to quickly write our evaluator.
 
-`sum_of_errors_evaluator` is a template class that, given an error functor (`ERRF`) and a training set (`DAT`), calculates the sum of the errors of a model/program over the training set and converts the total error in a standardized fitness:
+`sum_of_errors_evaluator` is a template class that, given an error [functor][functor] (`ERRF`) and a training set (`DAT`), calculates the sum of the errors of a model/program over the training set and converts the total error in a standardized fitness:
 
-```
+```C++
 template<class T, class ERRF, class DAT>
 class sum_of_errors_evaluator : public src_evaluator<T, DAT>
 {
@@ -67,12 +99,11 @@ public:
 };
 ```
 
-The `std::vector<example>` container is iterable and can be used as `DAT` parameter.
+`DAT` must be an iterable container.
 
-The error functor (`ERRF`) is an object that acquires a program via its constructor and calculates the error of the program given on a specific example:
+The error functor object (`ERRF`) acquires a program via its constructor and calculates the error of the program on a specific example:
 
 ```C++
-template<class PROGRAM, class EXAMPLE>
 class error_functor
 {
 public:
@@ -84,7 +115,7 @@ public:
 };
 ```
 
-We extract the appropriate code from the previous example:
+Writing `ERRF::operator()` isn't hard since we can extract the appropriate code from the previous example:
 
 ```C++
 class error_functor
@@ -125,15 +156,15 @@ private:
 };
 ```
 
-Two imporant remarks:
+Two important remarks are:
 
-- vita::run(i, ex.x)
-- fitness
-
+- `vita::run(i)` has been changed with `vita::run(i, ex.x)` to enable value passing from a specific example;
+- the functor returns `delta` directly, leaving to `sum_of_errors_evaluator` the burden of the conversion to a standardized fitness.
 
 *(for your ease all the code is in the [examples/symbolic_regression05.cc][source05] file)*
 
 [equation06]: img/symbolic_regression07.svg "\begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{bmatrix} = \begin{bmatrix} b_{11} & b_{12} & \cdots & b_{1n} \\ b_{21} & b_{22} & \cdots & b_{2n} \\ \vdots & \vdots & \vdots & \vdots \\ b_{n1} & b_{n2} & \cdots & b_{nn} \end{bmatrix} \cdot \begin{bmatrix} f_1(x_1,x_2,x_3) \\ f_2(x_1,x_2,x_3) \\ \vdots \\ f_n(x_1,x_2,x_3) \end{bmatrix}"
+[functor]: https://en.wikipedia.org/wiki/Function_object
 [part1bis]: symbolic_regression_part1_bis
 [source01]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression01.cc
 [source04]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression04.cc
