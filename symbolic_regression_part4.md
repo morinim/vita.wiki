@@ -18,7 +18,7 @@ The case of multiple variables **and** multiple programs cannot be supported in 
 
 A painstaking extension of the [previous example][source04] is technically viable but we have a better option.
 
-Instead of a user-defined terminal (`c`), we can use the pre-defined `vita::variable` terminal. Variables are convenient placeholders filled at the beginning of program/individual execution with user-provided values.
+Instead of a user-defined terminal (`c`), we can use the predefined `vita::variable` terminal. Variables are convenient placeholders filled at the beginning of program/individual execution with user-provided values.
 
 In the `main()` function:
 
