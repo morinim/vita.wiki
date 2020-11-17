@@ -34,7 +34,7 @@ prob.sset.insert<vita::variable>("x2", 1);
 prob.sset.insert<vita::variable>("x3", 2);
 ```
 
-The constructor of a variables takes two parameters:
+The constructor of a variable takes two parameters:
 1. the name of the variable (e.g. `"x1"`);
 2. an index used to retrieve the value of the variable at execution time (more about this point follows below).
 
