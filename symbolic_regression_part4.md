@@ -64,7 +64,9 @@ Our problem crunches real numbers so the constructor takes vectors of `double`s.
 
 Vita however tries to support many use-cases adopting `vita::value_t` for storing / passing values. This forces a conversion from a vector of `double`s (`ex_x`) to a vector of `value_t`s (`x`).
 
-`std::copy` performs the conversion once and for all.
+[`std::copy`][copy] performs the conversion once and for all. Delaying the conversion at parameter-passing-time is way more 
+
+---
 
 The training set is a collection of examples:
 
@@ -161,6 +163,7 @@ Two important remarks are:
 
 *(for your ease all the code is in the [examples/symbolic_regression05.cc][source05] file)*
 
+[copy]: https://en.cppreference.com/w/cpp/algorithm/copy
 [equation06]: img/symbolic_regression07.svg "\begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{bmatrix} = \begin{bmatrix} b_{11} & b_{12} & \cdots & b_{1n} \\ b_{21} & b_{22} & \cdots & b_{2n} \\ \vdots & \vdots & \vdots & \vdots \\ b_{n1} & b_{n2} & \cdots & b_{nn} \end{bmatrix} \cdot \begin{bmatrix} f_1(x_1,x_2,x_3) \\ f_2(x_1,x_2,x_3) \\ \vdots \\ f_n(x_1,x_2,x_3) \end{bmatrix}"
 [functor]: https://en.wikipedia.org/wiki/Function_object
 [part1bis]: symbolic_regression_part1_bis
