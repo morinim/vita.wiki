@@ -10,7 +10,7 @@ In general try to use `src_search` because it directly supports model metrics an
 
 # Complex problem
 
-The case of multiple variables **and** multiple programs cannot be supported in a unique way and the user has to customize the generic `search` class to match his requirements.
+The case of multiple variables **and** multiple programs cannot be supported in a unique way and the user is forced to customize the generic `search` class to match his requirements.
 
 ![Complex problem][equation06]
 
