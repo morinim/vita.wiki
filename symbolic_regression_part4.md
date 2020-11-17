@@ -159,7 +159,7 @@ private:
 
 Two important remarks are:
 
-- `vita::run(i)` has been changed with `vita::run(i, ex.x)` to enable value passing from a specific example;
+- `vita::run(i)` has been changed with `vita::run(i, ex.x)` thus enabling the passage of values from the training case to the variables;
 - the functor returns `delta` directly, leaving to `sum_of_errors_evaluator` the burden of the conversion to a standardized fitness.
 
 *(for your ease all the code is in the [examples/symbolic_regression05.cc][source05] file)*
