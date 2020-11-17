@@ -63,4 +63,4 @@ FITNESS
 
 [06]: img/symbolic_regression06.png
 [part2]: symbolic_regression_part2
-[source]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression01.cc
+[source01]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression01.cc
