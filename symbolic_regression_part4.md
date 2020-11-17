@@ -38,7 +38,7 @@ struct example
 };
 ```
 
-and the training set is a container of examples:
+Almost every iterable container could be used to store the training set, here we use a `std::vector`:
 
 ```C++
 using training_set = std::vector<example>;
