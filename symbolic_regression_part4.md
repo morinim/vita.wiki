@@ -74,7 +74,7 @@ The training set is a collection of examples:
 using training_set = std::vector<example>;
 ```
 
-Almost every iterable container could be used (e.g. `std::list` insted of `std::vector`).
+Almost every iterable container could be used (e.g. `std::list` instead of `std::vector`).
 
 ---
 
