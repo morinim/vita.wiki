@@ -6,7 +6,11 @@ No problem at all, you can customize the evaluator!
 
 # Toy problem
 
-Given `a`, `b` and `c` find a function `f` such that `a = b * f(c)`.
+Given `a`, `b` and `c` find a function `f` such that
+
+```
+a = b * f(c)
+```
 
 Probably this is not of immediate interest, yet is useful to illustrate a trait that may be shared by other, more complicated, problems and as a way to explain a more general problem solving techniques.
 
