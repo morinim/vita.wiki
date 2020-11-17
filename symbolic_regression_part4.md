@@ -80,7 +80,10 @@ Almost every iterable container could be used (e.g. `std::list` instead of `std:
 
 Now we can take advantage of the existing `sum_of_errors_evaluator` (see [`src/evaluator.h`][src_evaluator]) class to quickly write our evaluator.
 
-`sum_of_errors_evaluator` is a template class that, given an error [functor][functor] (`ERRF`) and a training set (`DAT`), calculates the sum of the errors of a model/program over the training set and converts the total error in a standardized fitness:
+`sum_of_errors_evaluator` is a template class that, given an error [functor][functor] (`ERRF`) and a training set (`DAT`):
+
+- calculates the sum of the errors of a model/program over the training set;
+- converts the total error in a standardized fitness.
 
 ```C++
 template<class T, class ERRF, class DAT>
