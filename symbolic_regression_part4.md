@@ -60,9 +60,9 @@ struct example
 
 `x` contains the value of the variables for a given example (`x[i]` is the value of the `i`-th variable).
 
-Real numbers are enough for the proposed problem (`ex_a`, `ex_b`, `ex_x` are a vectors of `double`s) but, in general, different types are required.
+Our problem crunches real numbers so the constructor takes vectors of `double`s.
 
-Vita supports many use-cases adopting `vita::value_t` for storing / passing the value of variables. This however force a conversion from a vector of `double`s (`ex_x`) to a vector of `value_t`s (`x`).
+Vita however tries to support many use-cases adopting `vita::value_t` for storing / passing values. This forces a conversion from a vector of `double`s (`ex_x`) to a vector of `value_t`s (`x`).
 
 `std::copy` performs the conversion once and for all.
 
