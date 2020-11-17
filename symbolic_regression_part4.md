@@ -102,8 +102,6 @@ public:
 };
 ```
 
-`DAT` must be an iterable container.
-
 The error functor object (`ERRF`) acquires a program via its constructor and calculates the error of the program on a specific example:
 
 ```C++
