@@ -46,7 +46,7 @@ using training_set = std::vector<example>;
 
 ---
 
-We can take advantage of the `sum_of_errors_evaluator` (see [`src/evaluator.h`][src_evaluator]) class to quickly write our evaluator.
+Now we can take advantage of the existing `sum_of_errors_evaluator` (see [`src/evaluator.h`][src_evaluator]) class to quickly write our evaluator.
 
 `sum_of_errors_evaluator` is a template class that, given an error functor (`ERRF`) and a training set (`DAT`), calculates the sum of the errors of a model/program over the training set and converts the total error in a standardized fitness:
 
