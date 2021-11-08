@@ -28,12 +28,6 @@ We try to follow the [C++ Core Guidelines][2] and the [C++ Coding Standards 101 
 
 * **parameter names in function declaration**: don't use any name in the declaration, unless it adds info, as you don't need to.
 
-To check part of these guidelines run:
-```Shell
-make check_cpplint
-```
-(calls `cpplint.py` with the appropriate switches)
-
 Also, please consider that *there are situations in which we prefer public data members*. Widespread opinion is that public data members are evil, because if you have to change the way the data is stored in your class you have to break the code accessing it.
 On the other hand code that uses:
 ```C++
