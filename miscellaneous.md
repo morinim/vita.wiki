@@ -90,7 +90,6 @@ Add the following sections to the `.gitconfig` file (code from https://stackover
 [merge]
     tool = ediff
 [mergetool.ediff]
-# See https://stackoverflow.com/a/1818855/3235496
     cmd = emacs --eval \"\
 (progn\
   (defun ediff-write-merge-buffer ()\
@@ -135,6 +134,8 @@ C-x C-s
 
 It's generally best to do an *out of source* build. From the `vita/src` directory:
 
+#### Unix
+
 ```Shell
 $ cmake -DCMAKE_BUILD_TYPE=Release -B build/ src/
 $ cmake --build build/
@@ -145,4 +146,20 @@ and for Debug:
 ```Shell
 $ cmake -DCMAKE_BUILD_TYPE=Debug -B build/ src/
 $ cmake --build build/
+```
+
+#### Visual Studio
+
+For multi-configuration generators `CMAKE_BUILD_TYPE` doesn't work, build type must be specified at build time:
+
+```Shell
+$ cmake -B build/ src/
+$ cmake --build build/ --config Release
+```
+
+and for Debug:
+
+```Shell
+$ cmake -B build/ src/
+$ cmake --build build/ --config Debug
 ```
