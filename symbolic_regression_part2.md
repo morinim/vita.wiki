@@ -132,7 +132,7 @@ return {-delta};
 The last instruction can be confusing, so let's see some details:
 
 - `-delta` instead of `delta`. Vita uses **standardized fitness** (greater is better) not **raw fitness**. See the comments in [`fitness.h`][fitness];
-- `{-delta}` instead of `-delta`. Fitness is a **vector type**. Here it's just a one dimension vector; in general it could have more dimensions (side note, by default evolution uses a lexicographic comparison for fitness).
+- `{-delta}` instead of `-delta`. Fitness is a **vector type**. Here it's just a one dimensional vector; in general it could have more dimensions (side note, by default evolution uses a lexicographic comparison for fitness).
 
 ![https://xkcd.com/534/](https://imgs.xkcd.com/comics/genetic_algorithms.png)
 
