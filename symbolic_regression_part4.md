@@ -64,7 +64,7 @@ Our problem crunches real numbers so the constructor takes vectors of `double`s.
 
 Vita however tries to support many use-cases adopting `vita::value_t` for storing / passing values. This forces a conversion from a vector of `double`s (`ex_x`) to a vector of `value_t`s (`x`).
 
-[`std::copy`][copy] performs the conversion once and for all. Delaying the conversion at parameter-passing-time but it's less efficient. 
+[`std::copy`][copy] performs the conversion once and for all (delaying the conversion at parameter-passing-time is less efficient).
 
 ---
 
