@@ -122,4 +122,4 @@ to inform the search engine of the team size.
 [part4]: symbolic_regression_part4
 [stdinner_product]: https://en.cppreference.com/w/cpp/algorithm/inner_product
 [source04]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression04.cc
-[team]: https://github.com/morinim/vita/blob/master/src/kernel/team.h
+[team]: https://github.com/morinim/vita/blob/master/src/kernel/gp/team.h
