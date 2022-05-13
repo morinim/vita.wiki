@@ -41,7 +41,7 @@ public:
 };
 ```
 
-The constructor (`c() : vita::terminal("c") {}`) gets the name of the terminal (used for displaying purpose).
+The constructor (`c() : vita::terminal("c") {}`) sets the name of the terminal (used for displaying purpose).
 
 The `eval` function returns a fixed random value.
 
