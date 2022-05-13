@@ -171,5 +171,5 @@ Two important remarks are:
 [source01]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression01.cc
 [source04]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression04.cc
 [source05]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression05.cc
-[src_evaluator]: https://github.com/morinim/vita/blob/master/src/kernel/src/evaluator.h
-[variable]: https://github.com/morinim/vita/blob/master/src/kernel/src/variable.h
+[src_evaluator]: https://github.com/morinim/vita/blob/master/src/kernel/gp/src/evaluator.h
+[variable]: https://github.com/morinim/vita/blob/master/src/kernel/gp/src/variable.h
