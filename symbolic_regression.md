@@ -16,6 +16,8 @@ The fitness function that drives the evolution can take into account not only er
 
 # The code
 
+https://github.com/morinim/vita/blob/4f2927638043044ba7bf427e17840e56308f4488/src/examples/symbolic_regression.cc
+
 ```C++
 
 #include "kernel/vita.h"
