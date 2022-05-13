@@ -133,7 +133,7 @@ If you take a look at the solution you can see terminals (`X1`, `X2`, `X3` are f
 
 The solution can be simplified (e.g. `FABS 6.0` is just `6.0` as well as `SIFE "T" "T" 6.0 X1`). This is typical of evolutionary algorithms (it's a sort of protection against dangerous mutations). The framework provides some functions to carry out part of this simplification but, in general, user intervention is worthwhile before the system is put into production.
 
-The framework has autonomously chosen a basic symbol set for the classification task (see `setup_symbols` method in [kernel/src/problem.cc][7]).
+The framework has autonomously chosen a basic symbol set for the classification task (see `setup_symbols` method in [kernel/src/problem.cc][src_problem]).
 
 
 ## Fitness
@@ -405,7 +405,7 @@ but in this case it's not so useful: the individual acts as a discriminant funct
 [4]: img/titanic.jpg
 [5]: https://github.com/morinim/vita/blob/master/src/examples/titanic_train.csv
 [6]: https://github.com/morinim/vita/blob/master/src/examples/titanic01.cc
-[7]: https://github.com/morinim/vita/blob/master/src/kernel/src/problem.cc
+[src_problem]: https://github.com/morinim/vita/blob/master/src/kernel/gp/src/problem.cc
 [8]: https://github.com/morinim/vita/blob/master/src/examples/example6.cc
 [9]: https://github.com/morinim/vita/blob/master/src/examples/titanic02.cc
 [10]: https://github.com/morinim/vita/blob/master/src/kernel/environment.h
