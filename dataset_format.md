@@ -28,6 +28,10 @@ CSV dataset are [CSV standard files](https://tools.ietf.org/html/rfc4180) with s
 
 As a best practice, remove punctuation (other than apostrophes) from your data. This is because commas, periods and other punctuation rarely add meaning to the training data, but are treated as meaningful elements by the learning engine. For example, `and,` is not matched to `and`.
 
+### NOTES
+
+The CSV parser has been improved and now it can detect headers and identify delimiters (take a look at [pocket_csv.h][pocket_csv] for further details). Anyway the above suggestions guarantee a hassle-free experience.
+
 <img align="left" src="img/xml_format.png">
 
 ## XRFF DATASET
@@ -43,5 +47,6 @@ To date we don't support compressed and sparse format XRFF files.
 
 
 
+[pocket_csv]: https://github.com/morinim/vita/blob/master/src/utility/pocket_csv.h
 [Weka]: https://www.cs.waikato.ac.nz/ml/weka/
 [WekaWiki]: https://waikato.github.io/weka-wiki/formats_and_processing/xrff/
