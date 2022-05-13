@@ -95,7 +95,7 @@ On a graph:
 vita::src_problem prob(training);
 ```
 
-The `src_problem` object contains everything needed for evolution: parameters, dataset... Here we use the constructor that initilizes almost all the sensible values and the training set.
+The `src_problem` object contains everything needed for evolution: parameters, dataset... and the constructor initializes almost all the sensible values and the training set.
 
 ---
 
