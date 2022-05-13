@@ -64,7 +64,7 @@ int main()
 
 Note how the base `problem` class is used instead of the derived `src_problem`. `src_problem` has a lot of ready-to-be-used functionalities (dataframes for training and validation, evaluator functions for scoring the goodness of a candidate solution...) but `problem` is more general and adaptable to different tasks (not only symbolic regression).
 
-Besides the terminal `c` we use the functions `add`, `sub`, `mul` as building blocks.
+Besides the terminal `c` we use the functions `add`, `sub`, `mul` as building blocks (function set).
 
 ---
 
