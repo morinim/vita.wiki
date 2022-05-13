@@ -46,7 +46,7 @@ public:
       for (unsigned j(0); j < N; ++j)
         model[i] += b(i, j) * f[j];
 
-    double delta(std::inner_product(phi.begin(), phi.end(), model.begin(), 0.0,
+    double delta(std::inner_product(a.begin(), a.end(), model.begin(), 0.0,
                                     std::plus<>(),
                                     [](auto v1, auto v2)
                                     {
