@@ -1,6 +1,6 @@
 # Symbolic regression - Custom evaluator
 
-Oh yeah, that is great but my problem needs a particular evaluator / requires a unique data access technique / has a peculiar way of doing things.
+...that is great BUT my problem needs a particular evaluator / requires a unique data access technique / has a peculiar way of doing things.
 
 No problem at all, you can customize the evaluator!
 
