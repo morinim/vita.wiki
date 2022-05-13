@@ -23,7 +23,7 @@ const double b = vita::random::between(-10.0, 10.0);
 
 `a` and `b` get two fixed, random values.
 
-`c` is somewhat different: it's a **terminal**. Terminal and function sets are the alphabet of the function to be found (`f`). The terminal set consists of the variables and the constants of the *to-be-evolved-program*.
+`c` is somewhat different: it's a **terminal**. Terminal and function sets are the alphabet of the to-be-found program/function (`f`). The terminal set consists of the variables and the constants of the *to-be-evolved-program*.
 
 For our problem `c` is the only terminal required (in general we also add some numbers):
 
