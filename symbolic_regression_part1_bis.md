@@ -2,7 +2,7 @@
 
 Extension to multiple variables is straight-forward.
 
-For example consider the `f(x,y) = ln(x*x + y*y)` function:
+For example consider the $f(x,y) = ln(x*x + y*y)$ function:
 
 ![ln(x·x + y·y)][06]
 
