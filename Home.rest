@@ -2,7 +2,7 @@ Welcome to the Vita wiki!
 
 This is a comprehensive source, please take your time to read the available information.
 
-Start by looking in the README_ for a summary, then continue with the TOTORIALS_. If you run into any trouble take a look at the FAQ_.
+Start by looking in the README_ for a summary, then continue with the TUTORIALS_. If you run into any trouble take a look at the FAQ_.
 
 There is a NEWS_ file with high level details about every new version. Be sure to read the Contributing_ guide before opening a pull request.
 
