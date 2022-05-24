@@ -59,7 +59,7 @@ FITNESS
 
 ---
 
-### [GO ON ON TO PART 2 →][part2]
+### [GO ON TO PART 2 →][part2]
 
 [06]: img/symbolic_regression06.png
 [part2]: symbolic_regression_part2
