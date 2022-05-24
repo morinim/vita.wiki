@@ -162,7 +162,7 @@ The search object (`s`) is instructed to use our evaluator (`s.training_evaluato
 
 *(for your ease all the code is in the [examples/symbolic_regression03.cc][source03] file)*
 
-### [GO ON ON TO PART 3 →][part3]
+### [GO ON TO PART 3 →][part3]
 
 [01]: img/symbolic_regression01.png "Guess the function"
 [fitness]: https://github.com/morinim/vita/blob/master/src/kernel/fitness.h
