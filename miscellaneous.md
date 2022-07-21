@@ -10,6 +10,16 @@
 
 See https://stackoverflow.com/q/2569459/3235496
 
+The usual sequence is:
+
+- `git switch -c new-feature` (create a new development branch)
+- [do what you have to do]
+- `git switch master`
+- `git merge --no-ff new-feature` (merge the new feature)
+- `git push origin master`
+- `git branch -d new-feature` (delete the local development branch)
+- `git push origin --delete new-feature` (possibly delete the development branch from the central repository)
+
 ### How to find the changeset that introduced a bug
 
 It often happens that you realize that something is broken and that it has been broken for a while. With `git bisect`, you can figure out exactly when it became broken. When you know that, it is often much easier to fix the problem.
