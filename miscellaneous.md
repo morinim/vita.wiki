@@ -8,7 +8,7 @@
 >
 > This always happens to me and I have no idea how to switch to another branch and take all these uncommited changes with me leaving the master branch clean.
 
-See https://stackoverflow.com/q/2569459/3235496
+See https://stackoverflow.com/q/2569459/3235496 (if the changes are already staged you have to unstage them via `git restore --staged filename` or `git restore --staged .` for all files at once).
 
 The usual sequence is:
 
