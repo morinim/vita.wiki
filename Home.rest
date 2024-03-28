@@ -15,7 +15,7 @@ EVERYONE        USERS              CONTRIBUTORS
 FAQ_            TUTORIALS_         `Coding style`_
 Features_       `Anatomy of Vita`_ `Development cycle`_
 Contributing_   NEWS_              Miscellaneous_
-Insights_       API_
+Insights_       API_                
 =============== ================== ====================
 
 
