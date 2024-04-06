@@ -103,5 +103,4 @@ std::cout << "\nThere are " << d.columns.size() << " columns\n";
 - [CSV dataset format][CsvDataset]
 
 
-[CsvDataset]: https://github.com/morinim/vita/wiki/dataset_format
-
+[CsvDataset]: dataset_format
