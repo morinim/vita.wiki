@@ -107,7 +107,7 @@
 > A fundamental problem in learning from observation and interaction with an environment is defining a good representation, that is a representation which captures the underlying structure and functionality of the domain. This chapter discusses an extension of the genetic programming (GP) paradigm based on the idea that subroutines obtained from blocks of good representations act as building blocks and may enable a faster evolution of even better representations. This GP extension algorithm is called adaptive representation through learning (ARL). It has built-in mechanisms for (1) creation of new subroutines through discovery and generalization of blocks of code; (2) deletion of subroutines. The set of evolved subroutines extracts common knowledge emerging during the evolutionary process and acquires the necessary structure for solving the problem. ARL was successfully tested on the problem of controlling an agent in a dynamic and non-deterministic environment. Results with the automatic discovery of subroutines show the potential to better scale up the GP technique to complex problems.
 
 #### 16
-- **Evolving Teams of Predictors with Linear Genetic Programming**[&rarr;](http://www.cs.mun.ca/~banzhaf/papers/teams.pdf)
+- **Evolving Teams of Predictors with Linear Genetic Programming**[&rarr;](https://www.cs.mun.ca/~banzhaf/papers/teams.pdf)
 - *Markus Brameier, Wolfgang Banzhaf, 2001, Genetic Programming and Evolvable Machines, volume 2, pages 381–407*
 -  DOI: https://doi.org/10.1023/A:1012978805372
 
