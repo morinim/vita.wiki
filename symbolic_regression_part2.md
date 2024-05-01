@@ -160,10 +160,9 @@ The search object (`s`) is instructed to use our evaluator (`s.training_evaluato
 
 ### [GO ON TO PART 3 →][part3]
 
-[01]: img/symbolic_regression01.png "Guess the function"
 [fitness]: https://github.com/morinim/vita/blob/master/src/kernel/fitness.h
 [mep]: https://github.com/morinim/vita/wiki/bibliography#1
 [part3]: symbolic_regression_part3
-[stdvariant]: https://en.cppreference.com/w/cpp/utility/variant
 [source03]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression03.cc
+[stdvariant]: https://en.cppreference.com/w/cpp/utility/variant
 [value_t]: https://github.com/morinim/vita/blob/master/src/kernel/value.h
