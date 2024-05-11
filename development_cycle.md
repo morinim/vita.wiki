@@ -17,10 +17,7 @@ More or less the [GitHub flow](https://guides.github.com/introduction/flow/):
 
 That is the entire flow. It's very simple, effective and works for fairly large teams.
 
-For further details you can read:
-
-- [Scott Chacon's great article](http://scottchacon.com/2011/08/31/github-flow.html);
-- [Github forking](https://gist.github.com/Chaser324/ce0505fbed06b947d962).
+For further details you can read [Github forking](https://gist.github.com/Chaser324/ce0505fbed06b947d962).
 
 ---
 
