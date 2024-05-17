@@ -59,7 +59,7 @@ This is the way we build and test the framework.
    cd build
    cmake -G "MinGW Makefiles" ..\src
    ```
-6. Make what you need (e.g. `make forex` or `make sr`).
+6. Make all (`cmake --build build/`) or just a valid target (`cmake --build build/ --target help`).
 
 ## Visual Studio 2019 (or newer) and CMake
 
@@ -69,4 +69,4 @@ Visual Studio doesn't require special tricks. See the general instructions for [
 [2]: https://cmake.org/download/
 [3]: https://msdn.microsoft.com/commandline/wsl/install_guide
 [4]: http://stackoverflow.com/q/8571657/3235496
-[5]: https://blogs.windows.com/buildingapps/2016/07/22/fun-with-the-windows-subsystem-for-linux/
+[5]: https://blogs.windows.com/windowsdeveloper/2016/07/22/fun-with-the-windows-subsystem-for-linux/
