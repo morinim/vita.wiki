@@ -6,7 +6,7 @@ The problem we want to solve is to get from a starting point to a goal point avo
 
 ---
 
-**NOTE**. There are many efficient, *ad-hoc* algorithms (e.g. [A*](http://www.redblobgames.com/pathfinding/a-star/introduction.html)) that should be preferred for real pathfinding tasks, but this is a good example of the flexibility of GA.
+**NOTE**. There are many efficient, *ad-hoc* algorithms (e.g. [A*](https://www.redblobgames.com/pathfinding/a-star/introduction.html)) that should be preferred for real pathfinding tasks, but this is a good example of the flexibility of GA.
 
 ---
 
