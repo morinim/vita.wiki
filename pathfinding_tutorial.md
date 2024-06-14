@@ -167,6 +167,6 @@ The modification is very effective:
 -------------------
 ```
 
-As before the solution could be sub-optimal one but it's often quite good.
+As before the solution could be sub-optimal but it's often quite good.
 
 The full source code for the improved example is contained in the [examples/pathfinding02.cc](https://github.com/morinim/vita/blob/master/src/examples/pathfinding02.cc) file.
