@@ -10,7 +10,7 @@ The problem we want to solve is to get from a starting point to a goal point avo
 
 ---
 
-The general idea is to consider an individual as a sequence of moves an a grid:
+The general idea is to consider an individual as a sequence of moves on a grid:
 
 ```
 individual = {north, north, west, south, east, south... }
