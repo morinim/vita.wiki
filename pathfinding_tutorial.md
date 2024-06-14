@@ -28,7 +28,7 @@ Now the question is: what is the maximum path length?
 
 The answer has a direct impact on the size of an individual / chromosome. The optimal solution cannot be longer than the number of cells on the grid (`m.size() * m[0].size()`).
 
-That, despite being a rough approximation, it's enough for an example:
+That, despite being a rough approximation, is enough for an example:
 
 ```C++
 const auto length(m.size() * m[0].size());
