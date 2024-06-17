@@ -416,9 +416,10 @@ However, this approach can produce very large domains for certain variables (in 
 
 - **A Reasoning Framework for Solving Nonograms** by K.Joost Batenburg and Walter A. Kosters.
 
+
 [csp]: https://en.wikipedia.org/wiki/Constraint_satisfaction_problem
 [example1]: https://github.com/morinim/vita/blob/master/src/examples/nonogram01.cc
 [example2]: https://github.com/morinim/vita/blob/master/src/examples/nonogram02.cc
-[nonograms]: http://en.wikipedia.org/wiki/Nonogram
+[nonograms]: https://en.wikipedia.org/wiki/Nonogram
 [stackoverflow]: https://stackoverflow.com/q/22966277/3235496
 [tomography]: https://en.wikipedia.org/wiki/Discrete_tomography
