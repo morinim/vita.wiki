@@ -87,7 +87,9 @@ for (unsigned i(0); i < N; ++i)
 
 Mathematically the code is equivalent to:
 
-![Model i][equation02]
+$$
+model[i] = \sum_{j=0}^{N} b_{ij} \cdot f_j(c)
+$$
 
 ```C++
 double delta(std::inner_product(a.begin(), a.end(), model.begin(), 0.0,
@@ -118,7 +120,6 @@ to inform the search engine of the team size.
 ### [GO ON ON TO PART 4 →][part4]
 
 
-[equation02]: img/symbolic_regression04.svg "model[i] = \sum^{N}_{j=0} b_{ij} \cdot f_j(c)"
 [equation03]: img/symbolic_regression05.svg "delta = \sum^{N}_{i=0} \left\lvert a_i - model[i] \right\rvert"
 [part4]: symbolic_regression_part4
 [stdinner_product]: https://en.cppreference.com/w/cpp/algorithm/inner_product
