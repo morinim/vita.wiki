@@ -23,7 +23,7 @@ This time `a` and `b` aren't scalar. We use two support functions to generate a 
 
 ---
 
-Once again the the evaluator needs various remarks:
+Once again the evaluator needs various remarks:
 
 ```C++
 using candidate_solution = vita::team<vita::i_mep>;
