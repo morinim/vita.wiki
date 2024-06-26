@@ -80,7 +80,7 @@ Almost every iterable container could be used (e.g. `std::list` instead of `std:
 
 ---
 
-Now we can take advantage of the existing `sum_of_errors_evaluator` (see [`src/evaluator.h`][src_evaluator]) class to quickly write our evaluator.
+Now we can take advantage of the existing `sum_of_errors_evaluator` (see [`src/evaluator.h`][src_evaluator]) class to quickly write your evaluator.
 
 `sum_of_errors_evaluator` is a template class that, given an error [functor][functor] (`ERRF`) and a training set (`DAT`):
 
