@@ -83,8 +83,6 @@ The `ga_search` class drives the evolution.
 
 It's interesting to note the crossover operator depends on the encoding. If a 24-bit encoding is used instead of 8-numbers, then the crossover point has a change (2/3 in case of one point crossover) of being in the middle of a digit, which results in an essentially arbitrary mutation of that digit.
 
-The source code of the complete example is contained in the [examples/8queens/8queens.cc](https://github.com/morinim/ultra/blob/main/src/examples/8queens/8queens.cc) file.
-
 This is a quite trivial puzzle for GAs (indeed brute-force algorithms to count the number of solutions are computationally manageable for `NQUEENS = 8`), but would be intractable for problems of $n ≥ 20$, as $20! = 2.433 × 1018$.
 
 [minmax]: https://math.stackexchange.com/q/333623
